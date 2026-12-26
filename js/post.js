@@ -117,8 +117,8 @@
     const banner = post.isExample
       ? el("div", { class: "example-banner", role: "note" }, [
           el("p", {}, [
-            el("strong", { text: "示例 / 草稿结构：" }),
-            "本篇为结构示例，后续将更新为真实实测数据。",
+            el("strong", { text: "示例 / 草稿结构" }),
+            " · 本篇为结构示例，后续将更新为真实实测数据。",
           ]),
         ])
       : null;
@@ -161,7 +161,9 @@
       const index = posts.findIndex((p) => p.slug === slug);
       if (index === -1) return renderNotFound(slug);
       renderPost(posts[index]);
-      renderPager(posts, index);
+      // 上一篇 / 下一篇只在同类条目之间切换：正式文章之间，或写作模板之间
+      const group = posts.filter((p) => !!p.isExample === !!posts[index].isExample);
+      renderPager(group, group.indexOf(posts[index]));
     } catch (err) {
       console.error(err);
       article.replaceChildren(el("p", { class: "notice", text: "文章加载失败，请稍后刷新。" }));

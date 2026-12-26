@@ -84,7 +84,7 @@
           </a>
           <a class="panel-row" href="#posts">
             <span class="panel-index">02</span>
-            <span class="panel-body"><span class="panel-title">AI 实测 / 笔记</span><span class="panel-desc"><span data-count="posts">2</span> 篇示例结构，待填真实实测</span></span>
+            <span class="panel-body"><span class="panel-title">AI 实测 / 笔记</span><span class="panel-desc" data-count="posts-summary">1 篇项目复盘 · 2 份写作模板</span></span>
             <span class="panel-arrow" aria-hidden="true">→</span>
           </a>
           <a class="panel-row" href="#links">
@@ -107,7 +107,7 @@
           <div class="filter-tabs" role="group" aria-label="按主要语言筛选作品" id="project-filters"></div>
         </div>
         <p class="sr-only" role="status" id="project-filter-status"></p>
-        <div class="project-grid" id="project-grid" aria-live="polite">
+        <div class="project-tiers" id="project-grid" aria-live="polite">
           <p class="loading">正在加载作品集…</p>
         </div>
         <noscript><p class="notice">作品集列表需要启用 JavaScript。也可以直接访问 <a href="https://github.com/lyx2491796415-boop">GitHub 主页</a>。</p></noscript>
@@ -120,13 +120,20 @@
           <div>
             <p class="section-kicker">Notes</p>
             <h2 id="posts-title">AI 实测 / 笔记</h2>
-            <p class="section-desc">AI 工具、模型与 Agent 工作流的实测记录。标有「示例 / 草稿结构」的条目只用于展示排版，内容待替换为真实实测。</p>
+            <p class="section-desc">AI 工具、软件测试与项目实践的记录和复盘。</p>
           </div>
           <div class="filter-tabs" role="group" aria-label="按分类筛选文章" id="post-filters"></div>
         </div>
         <div class="post-list" id="post-list">
           <p class="loading">正在加载文章…</p>
         </div>
+        <details class="template-fold" id="post-templates" hidden>
+          <summary>
+            <span class="template-fold-title">写作模板（尚未进行本机实测）</span>
+            <span class="template-fold-count" id="template-count"></span>
+          </summary>
+          <div class="post-list template-list" id="template-list"></div>
+        </details>
         <noscript><p class="notice">文章列表需要启用 JavaScript。</p></noscript>
       </div>
     </section>

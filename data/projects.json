@@ -10,7 +10,8 @@
     "stack": "技术栈标签，来自 README 或源码",
     "updatedAt": "最近推送日期 YYYY-MM-DD（UTC+8）",
     "pushedAtUtc": "GitHub API pushed_at 原始值",
-    "githubUpdatedAtUtc": "GitHub API updated_at 原始值"
+    "githubUpdatedAtUtc": "GitHub API updated_at 原始值",
+    "tier": "分层：featured = 代表项目，coursework = 课程练习"
   },
   "fetchedAt": "2026-12-26",
   "projects": [
@@ -28,9 +29,10 @@
         "阿里云百炼",
         "pytest"
       ],
-      "updatedAt": "2026-12-25",
-      "pushedAtUtc": "2026-12-25T14:16:48Z",
-      "githubUpdatedAtUtc": "2026-12-25T13:26:57Z"
+      "updatedAt": "2026-12-27",
+      "pushedAtUtc": "2026-12-26T16:57:13Z",
+      "githubUpdatedAtUtc": "2026-12-25T13:26:57Z",
+      "tier": "featured"
     },
     {
       "name": "mqtt-demo",
@@ -48,7 +50,8 @@
       ],
       "updatedAt": "2026-12-20",
       "pushedAtUtc": "2026-12-19T17:32:16Z",
-      "githubUpdatedAtUtc": "2026-12-07T15:35:30Z"
+      "githubUpdatedAtUtc": "2026-12-07T15:35:30Z",
+      "tier": "featured"
     },
     {
       "name": "particle-ultra",
@@ -65,7 +68,8 @@
       ],
       "updatedAt": "2026-12-07",
       "pushedAtUtc": "2026-12-07T13:59:27Z",
-      "githubUpdatedAtUtc": "2026-11-25T11:46:49Z"
+      "githubUpdatedAtUtc": "2026-11-25T11:46:49Z",
+      "tier": "featured"
     },
     {
       "name": "campus-idle-market",
@@ -81,7 +85,8 @@
       ],
       "updatedAt": "2026-11-21",
       "pushedAtUtc": "2026-11-21T13:38:55Z",
-      "githubUpdatedAtUtc": "2026-11-21T13:38:59Z"
+      "githubUpdatedAtUtc": "2026-11-21T13:38:59Z",
+      "tier": "coursework"
     },
     {
       "name": "naiwa-management-system",
@@ -98,11 +103,12 @@
       ],
       "updatedAt": "2026-11-21",
       "pushedAtUtc": "2026-11-21T13:14:29Z",
-      "githubUpdatedAtUtc": "2026-11-21T13:14:33Z"
+      "githubUpdatedAtUtc": "2026-11-21T13:14:33Z",
+      "tier": "coursework"
     },
     {
       "name": "naidan-mall-admin",
-      "title": "奶娃商城 · 管琎台",
+      "title": "奶娃商城 · 管理后台",
       "url": "https://github.com/lyx2491796415-boop/naidan-mall-admin",
       "language": "Vue",
       "summary": "基于 Vue 3 + Vite 的电商后台管理系统练习，包含经营概览、用户、商品、订单等模块，带纯 SVG 吉祥物「奶娃」，数据通过 localStorage 持久化。",
@@ -115,7 +121,8 @@
       ],
       "updatedAt": "2026-11-18",
       "pushedAtUtc": "2026-11-18T15:49:40Z",
-      "githubUpdatedAtUtc": "2026-11-18T15:49:45Z"
+      "githubUpdatedAtUtc": "2026-11-18T15:49:45Z",
+      "tier": "coursework"
     }
   ],
   "_事实核对": "mqtt-demo 的 README 状态表写「自动化测试 93 个，全绿」，但当前 main 分支实际 pytest 收集并通过 124 个，README 目录一节又写「14 个自动化测试」。数字互相矛盾，因此卡片不写具体数量，只写「配有自动化测试」。"

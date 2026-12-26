@@ -124,9 +124,34 @@
       langs.map((l) => ({ value: l, label: l, count: list.filter((p) => p.language === l).length }))
     );
 
+    const TIERS = [
+      { key: "featured", title: "代表项目", desc: "相对完整的个人实践项目" },
+      { key: "coursework", title: "课程练习", desc: "课程作业与前端组件练习" },
+    ];
+    const tierOf = (p) => (p.tier === "coursework" ? "coursework" : "featured");
+
     const draw = (value) => {
       const shown = value === "all" ? list : list.filter((p) => p.language === value);
-      grid.replaceChildren(...(shown.length ? shown.map(projectCard) : [el("p", { class: "empty", text: "这个分类下暂时没有作品。" })]));
+      const blocks = [];
+      for (const tier of TIERS) {
+        const items = shown.filter((p) => tierOf(p) === tier.key);
+        if (!items.length) continue; // 当前筛选下没有作品的分层，连同标题一起隐藏
+        const gridEl = el("div", { class: "project-grid" + (tier.key === "coursework" ? " project-grid-compact" : "") },
+          items.map((p) => {
+            const card = projectCard(p);
+            if (tier.key === "coursework") card.classList.add("project-card-compact");
+            return card;
+          }));
+        blocks.push(el("div", { class: "project-tier project-tier-" + tier.key, dataset: { tier: tier.key } }, [
+          el("div", { class: "tier-head" }, [
+            el("h3", { class: "tier-title", text: tier.title }),
+            el("span", { class: "tier-count", text: items.length + " 个" }),
+            el("span", { class: "tier-desc", text: tier.desc }),
+          ]),
+          gridEl,
+        ]));
+      }
+      grid.replaceChildren(...(blocks.length ? blocks : [el("p", { class: "empty", text: "这个分类下暂时没有作品。" })]));
       if (status) status.textContent = "当前显示 " + shown.length + " 个作品";
     };
     buildFilters(filters, items, draw);
@@ -152,12 +177,32 @@
     ]);
   }
 
+  function templateItem(post) {
+    const href = "./post.html?slug=" + encodeURIComponent(post.slug);
+    return el("a", { class: "template-item", href }, [
+      el("span", { class: "template-item-body" }, [
+        el("span", { class: "post-meta" }, [
+          post.category ? el("span", { class: "post-category", text: post.category }) : null,
+          el("span", { class: "badge-example", text: "示例 / 草稿结构" }),
+        ]),
+        el("span", { class: "template-item-title", text: post.title }),
+        el("span", { class: "template-item-summary", text: post.summary }),
+      ]),
+      el("span", { class: "template-item-arrow", "aria-hidden": "true", text: "→" }),
+    ]);
+  }
+
   function renderPosts(data) {
     const listEl = document.getElementById("post-list");
     const filters = document.getElementById("post-filters");
-    const list = Array.isArray(data.posts) ? data.posts : [];
-    const count = document.querySelector('[data-count="posts"]');
-    if (count) count.textContent = String(list.length);
+    const fold = document.getElementById("post-templates");
+    const templateList = document.getElementById("template-list");
+    const all = Array.isArray(data.posts) ? data.posts : [];
+    const list = all.filter((p) => !p.isExample);
+    const templates = all.filter((p) => p.isExample);
+
+    const summary = document.querySelector('[data-count="posts-summary"]');
+    if (summary) summary.textContent = list.length + " 篇项目复盘 · " + templates.length + " 份写作模板";
 
     const cats = [...new Set(list.map((p) => p.category).filter(Boolean))];
     const items = [{ value: "all", label: "全部", count: list.length }].concat(
@@ -169,6 +214,14 @@
     };
     if (cats.length > 1) buildFilters(filters, items, draw);
     draw("all");
+
+    if (fold && templateList) {
+      templateList.replaceChildren(...templates.map(templateItem));
+      const c = document.getElementById("template-count");
+      if (c) c.textContent = templates.length + " 份";
+      fold.hidden = templates.length === 0;
+      fold.open = false;
+    }
   }
 
   async function init() {

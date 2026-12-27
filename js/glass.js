@@ -20,21 +20,73 @@
     }, { passive: true });
   }
 
+  const segSprings = [];
+  let segRunning = false;
+  let segLast = 0;
+  function applySeg(s, stretch) {
+    s.thumb.style.width = (s.w + stretch) + "px";
+    s.thumb.style.height = s.h + "px";
+    s.thumb.style.transform = "translate(" + (s.x - stretch * 0.5) + "px," + s.y + "px)";
+  }
+  function stepSeg(dt) {
+    let moving = false;
+    for (const s of segSprings) {
+      if (!s.ready) continue;
+      const k = reduceMotion ? 1 : 220;
+      const damp = reduceMotion ? 1 : 21;
+      s.vx += ((s.tx - s.x) * k - s.vx * damp) * dt;
+      s.vy += ((s.ty - s.y) * k - s.vy * damp) * dt;
+      s.vw += ((s.tw - s.w) * k - s.vw * damp) * dt;
+      s.x += s.vx * dt;
+      s.y += s.vy * dt;
+      s.w += s.vw * dt;
+      s.h += (s.th - s.h) * Math.min(1, dt * 16);
+      const stretch = reduceMotion ? 0 : Math.min(28, Math.abs(s.vx) * 0.075);
+      applySeg(s, stretch);
+      if (Math.abs(s.vx) > 0.35 || Math.abs(s.vw) > 0.35 || Math.abs(s.tx - s.x) > 0.45) moving = true;
+    }
+    return moving;
+  }
+  function segFrame(t) {
+    const dt = Math.min(0.032, (t - segLast) / 1000 || 0.016);
+    segLast = t;
+    if (stepSeg(dt)) requestAnimationFrame(segFrame);
+    else segRunning = false;
+  }
+  function kickSeg() {
+    if (segRunning) return;
+    segRunning = true;
+    segLast = performance.now();
+    requestAnimationFrame(segFrame);
+  }
+
   document.querySelectorAll(".filter-tabs").forEach((group) => {
     if (group.querySelector(".seg-thumb")) return;
     const thumb = document.createElement("span");
     thumb.className = "seg-thumb";
     thumb.setAttribute("aria-hidden", "true");
     group.prepend(thumb);
+    group.classList.add("seg-live");
+    const s = { thumb, x: 0, y: 0, w: 36, h: 28, vx: 0, vy: 0, vw: 0, tx: 0, ty: 0, tw: 36, th: 28, ready: false };
+    segSprings.push(s);
     const move = () => {
       const on = group.querySelector('.filter-tab[aria-pressed="true"]');
       if (!on) { thumb.style.opacity = "0"; return; }
       const gr = group.getBoundingClientRect();
       const r = on.getBoundingClientRect();
       thumb.style.opacity = "1";
-      thumb.style.width = r.width + "px";
-      thumb.style.height = r.height + "px";
-      thumb.style.transform = "translate(" + (r.left - gr.left) + "px," + (r.top - gr.top) + "px)";
+      s.tx = r.left - gr.left;
+      s.ty = r.top - gr.top;
+      s.tw = r.width;
+      s.th = r.height;
+      if (!s.ready || reduceMotion) {
+        s.ready = true;
+        s.x = s.tx; s.y = s.ty; s.w = s.tw; s.h = s.th;
+        s.vx = s.vy = s.vw = 0;
+        applySeg(s, 0);
+        return;
+      }
+      kickSeg();
     };
     new MutationObserver(move).observe(group, {
       subtree: true, childList: true, attributes: true, attributeFilter: ["aria-pressed"],
@@ -218,14 +270,24 @@
   addEventListener("pointermove", (e) => {
     pointer.x = e.clientX;
     pointer.y = e.clientY;
-    const btn = e.target.closest(".btn, .theme-toggle");
+    const lit = e.target.closest && e.target.closest(".btn, .theme-toggle, .site-header, .tabbar, .filter-tabs, .project-card, .post-card, .link-card, .panel-row");
+    if (lit) {
+      const r = lit.getBoundingClientRect();
+      if (r.width) lit.style.setProperty("--lx", ((e.clientX - r.left) / r.width * 100) + "%");
+      if (r.height) lit.style.setProperty("--ly", ((e.clientY - r.top) / r.height * 100) + "%");
+    }
+    const btn = e.target.closest && e.target.closest(".btn, .theme-toggle");
     document.querySelectorAll(".is-hot").forEach((el) => { if (el !== btn) el.classList.remove("is-hot"); });
     if (btn) btn.classList.add("is-hot");
     kick();
   }, { passive: true });
   addEventListener("pointerdown", (e) => {
-    const el = e.target.closest(".btn, .theme-toggle, .site-nav a, .project-card, .post-card, .link-card");
-    if (el) el.classList.add("is-pressed");
+    const el = e.target.closest && e.target.closest(".btn, .theme-toggle, .site-nav a, .tabbar a, .project-card, .post-card, .link-card, .filter-tab, .panel-row");
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    if (r.width) el.style.setProperty("--lx", ((e.clientX - r.left) / r.width * 100) + "%");
+    if (r.height) el.style.setProperty("--ly", ((e.clientY - r.top) / r.height * 100) + "%");
+    el.classList.add("is-pressed");
     kick();
   }, { passive: true });
   const release = () => document.querySelectorAll(".is-pressed").forEach((el) => el.classList.remove("is-pressed"));
@@ -284,6 +346,10 @@
     const list = [];
     if (header) list.push({ el: header, rad: 32, edge: 34, refract: 2.1, aberr: 1.15, tint: [1, 1, 1], amt: 0.0 });
     if (lens) list.push({ el: lens, rad: 999, edge: 20, refract: 2.4, aberr: 1.3, tint: [1, 1, 1], amt: 0.0 });
+    const tabbar = document.querySelector(".tabbar");
+    if (tabbar) list.push({ el: tabbar, rad: 32, edge: 22, refract: 1.7, aberr: 0.9, tint: [1, 1, 1], amt: 0.0 });
+    const tabLens = document.querySelector(".tab-lens");
+    if (tabLens) list.push({ el: tabLens, rad: 18, edge: 16, refract: 2.0, aberr: 1.05, tint: [1, 1, 1], amt: 0.0 });
     document.querySelectorAll(".btn").forEach((el) => {
       const primary = el.classList.contains("btn-primary");
       const hot = el.classList.contains("is-hot") || el.classList.contains("is-pressed");

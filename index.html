@@ -27,7 +27,7 @@
   </script>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./css/style.css">
-  <link rel="stylesheet" href="./css/glass.css?v=1.9">
+  <link rel="stylesheet" href="./css/glass.css?v=2.1">
   <script>
     // 在样式生效前应用已保存的主题，避免闪烁；默认浅色。
     try { if (localStorage.getItem("lyx-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
@@ -173,15 +173,28 @@
     </div>
   </footer>
 
-  <nav class="tab-bar" aria-label="底部导航">
-    <a href="#home"><span class="tab-ico" aria-hidden="true">●</span>首页</a>
-    <a href="#projects"><span class="tab-ico" aria-hidden="true">▣</span>作品</a>
-    <a href="#posts"><span class="tab-ico" aria-hidden="true">✎</span>实测</a>
-    <a href="#links"><span class="tab-ico" aria-hidden="true">↗</span>链接</a>
+  <nav class="tabbar" aria-label="页面分区">
+    <span class="tab-lens" aria-hidden="true"></span>
+    <a href="#home" data-section="home">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4.2 10.6 12 4.2l7.8 6.4V20a1 1 0 0 1-1 1h-4.6v-6.2h-4.4V21H5.2a1 1 0 0 1-1-1z"/></svg>
+      <span>首页</span>
+    </a>
+    <a href="#projects" data-section="projects">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 5.5A1.5 1.5 0 0 1 5.5 4h5A1.5 1.5 0 0 1 12 5.5v5A1.5 1.5 0 0 1 10.5 12h-5A1.5 1.5 0 0 1 4 10.5zm8 0A1.5 1.5 0 0 1 13.5 4h5A1.5 1.5 0 0 1 20 5.5v5a1.5 1.5 0 0 1-1.5 1.5h-5A1.5 1.5 0 0 1 12 10.5zM4 13.5A1.5 1.5 0 0 1 5.5 12h5a1.5 1.5 0 0 1 1.5 1.5v5A1.5 1.5 0 0 1 10.5 20h-5A1.5 1.5 0 0 1 4 18.5zm8 0a1.5 1.5 0 0 1 1.5-1.5h5a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5h-5a1.5 1.5 0 0 1-1.5-1.5z"/></svg>
+      <span>作品</span>
+    </a>
+    <a href="#posts" data-section="posts">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M7 3.2h6.4c.3 0 .6.1.8.3l3.3 3.3c.2.2.3.5.3.8V19.8c0 .9-.7 1.6-1.6 1.6H7c-.9 0-1.6-.7-1.6-1.6V4.8c0-.9.7-1.6 1.6-1.6zm6 1.6v3.4h3.4M8.2 12.2h7.6v1.5H8.2zm0 3.3h5.2v1.5H8.2z"/></svg>
+      <span>笔记</span>
+    </a>
+    <a href="#links" data-section="links">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M10.2 13.8a4 4 0 0 1 0-5.6l2.2-2.2a4 4 0 0 1 5.6 5.6l-1.2 1.2-1.4-1.4 1.2-1.2a2 2 0 0 0-2.8-2.8l-2.2 2.2a2 2 0 0 0 0 2.8zM13.8 10.2a4 4 0 0 1 0 5.6l-2.2 2.2a4 4 0 1 1-5.6-5.6l1.2-1.2 1.4 1.4-1.2 1.2a2 2 0 1 0 2.8 2.8l2.2-2.2a2 2 0 0 0 0-2.8z"/></svg>
+      <span>链接</span>
+    </a>
   </nav>
 
   <script src="./js/main.js" defer></script>
-  <script src="./js/glass.js?v=2" defer></script>
-  <script src="./js/ios.js?v=1" defer></script>
+  <script src="./js/glass.js?v=3" defer></script>
+  <script src="./js/ios.js?v=2" defer></script>
 </body>
 </html>

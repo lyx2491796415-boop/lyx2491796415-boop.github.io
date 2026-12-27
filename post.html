@@ -15,7 +15,6 @@
   <meta name="twitter:creator" content="@LYXhwx">
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./css/style.css">
-  <link rel="stylesheet" href="./css/glass.css?v=2.1">
   <script>
     try { if (localStorage.getItem("lyx-theme") === "dark") document.documentElement.dataset.theme = "dark"; } catch (e) {}
   </script>
@@ -39,6 +38,7 @@
         <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
         <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
       </button>
+      <span class="scroll-progress" aria-hidden="true"><span class="scroll-progress-bar"></span></span>
     </div>
   </header>
 
@@ -63,8 +63,16 @@
     </div>
   </footer>
 
+
+  <nav class="dock" aria-label="快捷导航" data-dock>
+    <span class="dock-pill" aria-hidden="true"></span>
+    <a href="./index.html#home" data-dock-target="home">首页</a>
+    <a href="./index.html#projects" data-dock-target="projects">作品集</a>
+    <a href="./index.html#posts" data-dock-target="posts" aria-current="page">AI 实测</a>
+    <a href="./index.html#links" data-dock-target="links">社交链接</a>
+  </nav>
+
+  <script src="./js/glass.js" defer></script>
   <script src="./js/post.js" defer></script>
-  <script src="./js/glass.js?v=3" defer></script>
-  <script src="./js/ios.js?v=2" defer></script>
 </body>
 </html>

@@ -1,0 +1,109 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import AuroraHero from "@/components/AuroraHero.astro";
+import getUniqueCategories from "@/utils/getUniqueCategories";
+import getPostsByCategory from "@/utils/getPostsByCategory";
+import postFilter from "@/utils/postFilter";
+import { SITE } from "@/config";
+import { useTranslations } from "@/i18n/utils";
+
+const t = useTranslations("en");
+const posts = await getCollection(
+  "blog",
+  entry => postFilter(entry) && entry.id.startsWith("en/")
+);
+const categories = getUniqueCategories(posts);
+const categoriesWithCount = categories.map(({ category, categoryName }) => ({
+  category,
+  categoryName,
+  count: getPostsByCategory(posts, category).length,
+}));
+const maxCount = Math.max(1, ...categoriesWithCount.map(item => item.count));
+---
+
+<Layout title={`${t("categories.title")} | ${SITE.title}`}>
+  <Header />
+  <Breadcrumb />
+  <main id="main-content" class="app-layout pb-12">
+    <AuroraHero
+      title={t("categories.title")}
+      description={t("categories.desc")}
+      class="mb-10"
+    >
+      <div class="mt-4 flex items-center gap-2 text-sm text-foreground/50">
+        <span class="hero-badge">
+          {categoriesWithCount.length}
+          {t("categories.count")}
+        </span>
+        <span class="hero-badge">
+          {posts.length}
+          {t("categories.postsCount")}
+        </span>
+      </div>
+    </AuroraHero>
+
+    <div class="categories-grid">
+      {categoriesWithCount.map(({ category, categoryName, count }) => {
+        const intensity = count / maxCount;
+        return (
+          <a href={`/categories/${category}/`} class="category-card group">
+            <div class="flex items-center justify-between gap-3">
+              <span class="font-semibold">{categoryName}</span>
+              <span class="font-firacode text-sm text-accent">{count}</span>
+            </div>
+            <div class="category-bar">
+              <div
+                class="category-bar-fill"
+                style={`width: ${Math.max(intensity * 100, 8)}%`}
+              />
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </main>
+  <Footer />
+</Layout>
+
+<style>
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 1rem;
+  }
+  .category-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.25rem;
+    border-radius: 1rem;
+    border: 1px solid color-mix(in srgb, var(--color-foreground) 8%, transparent);
+    background: color-mix(in srgb, var(--color-foreground) 2%, var(--color-background));
+    color: var(--color-foreground);
+    text-decoration: none;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+  .category-card:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--color-accent) 35%, transparent);
+  }
+  .category-bar {
+    height: 3px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-foreground) 8%, transparent);
+    overflow: hidden;
+  }
+  .category-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-border));
+  }
+  @media (max-width: 480px) {
+    .categories-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

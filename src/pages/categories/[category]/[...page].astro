@@ -1,0 +1,56 @@
+---
+import type { GetStaticPathsOptions } from "astro";
+import { getCollection } from "astro:content";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import Card from "@/components/Card.astro";
+import Pagination from "@/components/Pagination.astro";
+import getUniqueCategories from "@/utils/getUniqueCategories";
+import getPostsByCategory from "@/utils/getPostsByCategory";
+import postFilter from "@/utils/postFilter";
+import { SITE } from "@/config";
+import { useTranslations } from "@/i18n/utils";
+
+export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
+  const posts = await getCollection(
+    "blog",
+    entry => postFilter(entry) && entry.id.startsWith("en/")
+  );
+  return getUniqueCategories(posts).flatMap(({ category, categoryName }) =>
+    paginate(getPostsByCategory(posts, category), {
+      params: { category },
+      props: { categoryName },
+      pageSize: SITE.postPerPage,
+    })
+  );
+}
+
+const { page, categoryName } = Astro.props;
+const t = useTranslations("en");
+---
+
+<Layout title={`${t("categories.category")}: ${categoryName} | ${SITE.title}`}>
+  <Header />
+  <Breadcrumb />
+  <main id="main-content" class="app-layout pb-4">
+    <h1 class="text-2xl font-semibold sm:text-3xl">
+      {t("categories.category")}：{categoryName}
+    </h1>
+    <p class="mt-2 mb-6 italic">
+      {t("categories.articlesWith")}「{categoryName}」
+    </p>
+    <ul>
+      {page.data.map((data, index) => (
+        <Card
+          {...data}
+          loading={index < 3 ? "eager" : "lazy"}
+          fetchpriority={index < 3 ? "high" : "auto"}
+        />
+      ))}
+    </ul>
+  </main>
+  <Pagination {page} />
+  <Footer noMarginTop={page.lastPage > 1} />
+</Layout>

@@ -1,69 +1,68 @@
-# LYX · 个人网站
+# LYX · AI 实践
 
-LYX 的个人网站，展示 GitHub 作品集和项目复盘文章。
+这是 LYX 个人博客的 **Devosfera 主题候选版**。站点基于开源主题 [Astro Devosfera](https://github.com/0xdres/astro-devosfera)（MIT，源自 AstroPaper）搭建，保留了原来的终端风格、网格背景和光效。
 
-- 线上地址：https://lyx2491796415-boop.github.io/
+- 预览地址（合并并改好 Pages 来源之后）：https://lyx2491796415-boop.github.io/
 - 仓库：https://github.com/lyx2491796415-boop/lyx2491796415-boop.github.io
-
-纯静态站点，使用 HTML、CSS 和原生 JavaScript，没有构建步骤。推送到 `main` 分支后由 GitHub Pages 发布。
-
-## 目录结构
-
-```
-.
-├── index.html          首页：介绍、作品集（代表项目 / 课程练习）、文章、社交链接
-├── post.html           文章页，按 ?slug= 读取 data/posts.json 中的文章
-├── 404.html            找不到页面时显示
-├── css/style.css       全部样式（默认浅色，可切换深色）
-├── js/main.js          首页渲染、分层与筛选
-├── js/post.js          文章页渲染与上一篇 / 下一篇
-├── data/profile.json   站主信息、关注方向、社交链接
-├── data/projects.json  作品集
-├── data/posts.json     文章与写作模板
-├── assets/favicon.svg  站点图标
-├── robots.txt          搜索引擎抓取规则
-├── sitemap.xml         站点地图
-└── .nojekyll           让 GitHub Pages 跳过 Jekyll 处理
-```
+- 主题来源：https://github.com/0xdres/astro-devosfera
+- 许可证：见根目录 `LICENSE`
 
 ## 本地预览
 
+需要 Node.js 22+ 和 pnpm。
+
 ```bash
-python3 -m http.server 8000
+pnpm install
+pnpm run build
+pnpm run preview
 ```
 
-然后在浏览器打开 http://localhost:8000/ 。直接用 `file://` 打开时浏览器会拦截读取 JSON，列表无法加载。
+开发时可以用 `pnpm run dev`。全文搜索依赖 Pagefind，要先 `pnpm run build` 才会生成索引。
 
-## 添加文章
+## 怎么写新文章
 
-编辑 `data/posts.json`，在 `posts` 数组最前面插入一个新对象：
+1. 复制 `src/data/blog/_template.md`，放到 `src/data/blog/en/`，文件名用小写英文和连字符，例如 `my-new-post.md`。
+2. 填写文首信息：
+   - `title`：标题
+   - `description`：摘要
+   - `pubDatetime`：发布时间，例如 `2027-01-01T08:00:00+08:00`
+   - `category`：分类
+   - `tags`：标签列表
+   - `featured`：要不要出现在首页精选
+   - `draft`：`true` 时不会出现在正式站点
+3. 正文用 Markdown。二级、三级标题会自动生成目录。代码块用三个反引号，并写上语言名。
+4. 提交后，合并到 `main` 会自动构建发布。
 
-```json
-{
-  "slug": "my-new-post",
-  "title": "文章标题",
-  "summary": "一两句话摘要",
-  "category": "项目复盘",
-  "tags": ["软件测试", "Python"],
-  "date": "2026-12-27",
-  "status": "已发布",
-  "isExample": false,
-  "sections": [
-    { "type": "heading", "text": "小标题" },
-    { "type": "paragraph", "text": "一段正文" },
-    { "type": "list", "ordered": false, "items": ["条目一", "条目二"] },
-    { "type": "table", "caption": "表格说明（可省略）", "headers": ["列1", "列2"], "rows": [["a", "b"]] },
-    { "type": "callout", "tone": "note", "title": "提示标题（可省略）", "text": "提示内容" },
-    { "type": "code", "language": "bash", "code": "保留换行的代码" }
-  ]
-}
+文章地址是 `/posts/<文件名>/`。
+
+## 启用评论
+
+评论用 [Giscus](https://giscus.app/zh-CN)，默认关闭。关闭时文章页不会加载评论，也不会请求外部服务。
+
+1. 打开本仓库的 GitHub Discussions。
+2. 安装 [Giscus GitHub App](https://github.com/apps/giscus)。
+3. 打开 https://giscus.app/zh-CN ，仓库填 `lyx2491796415-boop/lyx2491796415-boop.github.io`，选好 Discussions 分类。
+4. 把页面给出的 `data-repo`、`data-repo-id`、`data-category`、`data-category-id` 填进 `src/data/giscus.json`，并把 `enabled` 改成 `true`。
+5. 提交后重新发布。
+
+## 合并后怎么上线
+
+这个候选版不会改 GitHub Pages 设置。合并到 `main` 之后，需要你自己把 Pages 来源改成 **GitHub Actions**：
+
+1. 打开仓库 Settings → Pages。
+2. Source 选 **GitHub Actions**。
+3. 等 Actions 里的 “Deploy to GitHub Pages” 跑完。
+
+工作流文件是 `.github/workflows/deploy.yml`。站点是用户主页，路径是根路径 `/`。
+
+## 目录说明
+
 ```
-
-- `slug` 必须唯一，只用小写字母、数字和连字符，文章地址是 `post.html?slug=<slug>`。
-- `isExample: true` 的条目不会出现在文章列表里，而是收进下方的「写作模板」折叠区，文章页会显示示例说明横幅。
-- 正文按纯文本显示，不解析 Markdown。
-- 新增正式文章后，把它的地址加进 `sitemap.xml`。
-
-## 添加或更新作品
-
-编辑 `data/projects.json` 的 `projects` 数组。`tier` 为 `featured` 时显示在「代表项目」，为 `coursework` 时显示在「课程练习」。`language` 决定语言筛选归类。介绍只写仓库里能核实的内容。
+src/data/blog/en/     Markdown 文章
+src/data/blog/_template.md  写作模板
+src/pages/            页面：首页、文章、分类、标签、归档、作品、关于
+src/config.ts         站点标题、简介、功能开关
+src/data/giscus.json  评论配置，默认关闭
+data/profile.json     从旧站迁过来的站主信息
+data/projects.json    作品集
+```

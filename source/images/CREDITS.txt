@@ -1,0 +1,2 @@
+首页星空图 hero-dark.jpg / hero-light.jpg、头像 avatar.png、站点图标 favicon.png、分享图 og.jpg
+均为本站原创生成图，可商用。没有使用 Redefine 主题自带的演示壁纸。

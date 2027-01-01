@@ -1,69 +1,92 @@
-# LYX · 个人网站
+# LYX · AI 实践
 
-LYX 的个人网站，展示 GitHub 作品集和项目复盘文章。
+LYX 的个人博客。这一版用 [Hexo](https://hexo.io/) 和开源主题 [Redefine](https://github.com/EvanNotFound/hexo-theme-redefine) 搭起来，作为候选版本，方便和其他主题对比。
 
-- 线上地址：https://lyx2491796415-boop.github.io/
+- 线上地址（合并并改好 Pages 来源之后）：https://lyx2491796415-boop.github.io/
 - 仓库：https://github.com/lyx2491796415-boop/lyx2491796415-boop.github.io
-
-纯静态站点，使用 HTML、CSS 和原生 JavaScript，没有构建步骤。推送到 `main` 分支后由 GitHub Pages 发布。
-
-## 目录结构
-
-```
-.
-├── index.html          首页：介绍、作品集（代表项目 / 课程练习）、文章、社交链接
-├── post.html           文章页，按 ?slug= 读取 data/posts.json 中的文章
-├── 404.html            找不到页面时显示
-├── css/style.css       全部样式（默认浅色，可切换深色）
-├── js/main.js          首页渲染、分层与筛选
-├── js/post.js          文章页渲染与上一篇 / 下一篇
-├── data/profile.json   站主信息、关注方向、社交链接
-├── data/projects.json  作品集
-├── data/posts.json     文章与写作模板
-├── assets/favicon.svg  站点图标
-├── robots.txt          搜索引擎抓取规则
-├── sitemap.xml         站点地图
-└── .nojekyll           让 GitHub Pages 跳过 Jekyll 处理
-```
+- 主题：hexo-theme-redefine 2.9.0，许可证 GPL-3.0，作者 EvanNotFound
+- 主题许可证副本：`third_party/hexo-theme-redefine-LICENSE`
 
 ## 本地预览
 
+需要 Node.js 20 或更新版本。
+
 ```bash
-python3 -m http.server 8000
+npm install
+npx hexo server
 ```
 
-然后在浏览器打开 http://localhost:8000/ 。直接用 `file://` 打开时浏览器会拦截读取 JSON，列表无法加载。
+浏览器打开 http://localhost:4000/ 。
 
-## 添加文章
+只生成静态文件：
 
-编辑 `data/posts.json`，在 `posts` 数组最前面插入一个新对象：
-
-```json
-{
-  "slug": "my-new-post",
-  "title": "文章标题",
-  "summary": "一两句话摘要",
-  "category": "项目复盘",
-  "tags": ["软件测试", "Python"],
-  "date": "2026-12-27",
-  "status": "已发布",
-  "isExample": false,
-  "sections": [
-    { "type": "heading", "text": "小标题" },
-    { "type": "paragraph", "text": "一段正文" },
-    { "type": "list", "ordered": false, "items": ["条目一", "条目二"] },
-    { "type": "table", "caption": "表格说明（可省略）", "headers": ["列1", "列2"], "rows": [["a", "b"]] },
-    { "type": "callout", "tone": "note", "title": "提示标题（可省略）", "text": "提示内容" },
-    { "type": "code", "language": "bash", "code": "保留换行的代码" }
-  ]
-}
+```bash
+npx hexo generate
 ```
 
-- `slug` 必须唯一，只用小写字母、数字和连字符，文章地址是 `post.html?slug=<slug>`。
-- `isExample: true` 的条目不会出现在文章列表里，而是收进下方的「写作模板」折叠区，文章页会显示示例说明横幅。
-- 正文按纯文本显示，不解析 Markdown。
-- 新增正式文章后，把它的地址加进 `sitemap.xml`。
+生成结果在 `public/`。
 
-## 添加或更新作品
+## 怎么写新文章
 
-编辑 `data/projects.json` 的 `projects` 数组。`tier` 为 `featured` 时显示在「代表项目」，为 `coursework` 时显示在「课程练习」。`language` 决定语言筛选归类。介绍只写仓库里能核实的内容。
+在仓库根目录执行：
+
+```bash
+npx hexo new "文章标题"
+```
+
+会在 `source/_posts/` 里生成一篇 Markdown。打开后改这些字段：
+
+```yaml
+---
+title: 文章标题
+date: 2027-01-01
+categories:
+  - 项目复盘
+tags:
+  - 软件测试
+  - Python
+description: 一两句话摘要，会出现在列表、搜索和 RSS 里。
+---
+```
+
+正文直接写 Markdown。小标题用 `##`，代码块用三个反引号。保存后再运行 `npx hexo server` 就能看到。
+
+文章文件名会变成网址的一部分。比如 `source/_posts/my-new-post.md` 发布后地址是 `/posts/my-new-post/`。
+
+## 怎么开评论
+
+评论默认关闭。主题已经按 giscus 留好配置，但仓库还没打开 Discussions，所以现在不会加载评论框。
+
+要打开评论：
+
+1. 打开仓库 Settings，勾选 Discussions。
+2. 安装 [giscus GitHub App](https://github.com/apps/giscus)，并允许它访问这个仓库。
+3. 打开 [giscus.app](https://giscus.app/zh-CN)，仓库填 `lyx2491796415-boop/lyx2491796415-boop.github.io`，选一个 Discussion 分类（建议 Announcements）。
+4. 把页面给出的 `category` 和 `category_id` 填进 `_config.redefine.yml` 的 `comment.config.giscus`。`repo` 和 `repo_id` 已经填好：`lyx2491796415-boop/lyx2491796415-boop.github.io`、`R_kgDOWisfPQ`。
+5. 把 `comment.enable` 改成 `true`，确认 `comment.system` 是 `giscus`。
+6. 重新构建并发布。
+
+## 合并后怎么上线
+
+这个候选分支不会自动改线上网站。合并到 `main` 之后：
+
+1. 打开仓库 Settings → Pages。
+2. Build and deployment 的 Source 选 **GitHub Actions**。
+3. 等 Actions 里的 “Deploy GitHub Pages” 跑完。
+4. 打开 https://lyx2491796415-boop.github.io/ 检查首页、文章、搜索和归档。
+
+站点根路径是 `/`，对应 `https://lyx2491796415-boop.github.io/`。
+
+## 图片来源
+
+首页星空图、头像和站点图标是为本站生成的原创图，可以商用。首屏图是深色星空加青色网格，没有使用主题自带的演示壁纸。
+
+## 主题署名
+
+本站界面来自开源主题 Redefine：
+
+- 项目：https://github.com/EvanNotFound/hexo-theme-redefine
+- 作者：EvanNotFound
+- 许可证：GNU GPL-3.0
+
+主题文件通过 npm 安装，没有改主题源码。站点配置写在 `_config.redefine.yml`。

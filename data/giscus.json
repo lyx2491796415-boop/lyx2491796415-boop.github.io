@@ -1,0 +1,15 @@
+{
+  "_说明": "Giscus 评论配置。enabled 为 false，或 repo / repoId / category / categoryId 任一为空时，文章页不会加载评论，也不会请求外部服务。启用方法见 README「启用评论」。",
+  "enabled": false,
+  "repo": "",
+  "repoId": "",
+  "category": "",
+  "categoryId": "",
+  "mapping": "specific",
+  "strict": "0",
+  "reactionsEnabled": "1",
+  "emitMetadata": "0",
+  "inputPosition": "bottom",
+  "lang": "zh-CN",
+  "loading": "lazy"
+}

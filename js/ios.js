@@ -53,7 +53,7 @@
     const items = [
       ["home", "首页", '<path fill="currentColor" d="M4.2 10.6 12 4.2l7.8 6.4V20a1 1 0 0 1-1 1h-4.6v-6.2h-4.4V21H5.2a1 1 0 0 1-1-1z"/>'],
       ["projects", "作品", '<path fill="currentColor" d="M4 5.5A1.5 1.5 0 0 1 5.5 4h5A1.5 1.5 0 0 1 12 5.5v5A1.5 1.5 0 0 1 10.5 12h-5A1.5 1.5 0 0 1 4 10.5zm8 0A1.5 1.5 0 0 1 13.5 4h5A1.5 1.5 0 0 1 20 5.5v5a1.5 1.5 0 0 1-1.5 1.5h-5A1.5 1.5 0 0 1 12 10.5zM4 13.5A1.5 1.5 0 0 1 5.5 12h5a1.5 1.5 0 0 1 1.5 1.5v5A1.5 1.5 0 0 1 10.5 20h-5A1.5 1.5 0 0 1 4 18.5zm8 0a1.5 1.5 0 0 1 1.5-1.5h5a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5h-5a1.5 1.5 0 0 1-1.5-1.5z"/>'],
-      ["posts", "笔记", '<path fill="currentColor" d="M7 3.2h6.4c.3 0 .6.1.8.3l3.3 3.3c.2.2.3.5.3.8V19.8c0 .9-.7 1.6-1.6 1.6H7c-.9 0-1.6-.7-1.6-1.6V4.8c0-.9.7-1.6 1.6-1.6zm6 1.6v3.4h3.4M8.2 12.2h7.6v1.5H8.2zm0 3.3h5.2v1.5H8.2z"/>'],
+      ["posts", "文章", '<path fill="currentColor" d="M7 3.2h6.4c.3 0 .6.1.8.3l3.3 3.3c.2.2.3.5.3.8V19.8c0 .9-.7 1.6-1.6 1.6H7c-.9 0-1.6-.7-1.6-1.6V4.8c0-.9.7-1.6 1.6-1.6zm6 1.6v3.4h3.4M8.2 12.2h7.6v1.5H8.2zm0 3.3h5.2v1.5H8.2z"/>'],
       ["links", "链接", '<path fill="currentColor" d="M10.2 13.8a4 4 0 0 1 0-5.6l2.2-2.2a4 4 0 0 1 5.6 5.6l-1.2 1.2-1.4-1.4 1.2-1.2a2 2 0 0 0-2.8-2.8l-2.2 2.2a2 2 0 0 0 0 2.8zM13.8 10.2a4 4 0 0 1 0 5.6l-2.2 2.2a4 4 0 1 1-5.6-5.6l1.2-1.2 1.4 1.4-1.2 1.2a2 2 0 1 0 2.8 2.8l2.2-2.2a2 2 0 0 0 0-2.8z"/>'],
     ];
     bar.innerHTML = '<span class="tab-lens" aria-hidden="true"></span>' + items.map(([id, label, path]) => {
@@ -65,6 +65,19 @@
 
   const tabbar = document.querySelector(".tabbar");
   if (!tabbar) return;
+
+  if (matchMedia("(max-width: 720px)").matches) {
+    let lastY = scrollY;
+    addEventListener("scroll", () => {
+      const y = scrollY;
+      const goingDown = y > lastY + 6;
+      const goingUp = y < lastY - 6;
+      if (y < 24) tabbar.classList.remove("is-hidden");
+      else if (goingDown) tabbar.classList.add("is-hidden");
+      else if (goingUp) tabbar.classList.remove("is-hidden");
+      lastY = y;
+    }, { passive: true });
+  }
   const links = [...tabbar.querySelectorAll("a")];
   const lens = tabbar.querySelector(".tab-lens");
   const spring = { x: 8, w: 72, vx: 0, vw: 0, tx: 8, tw: 72 };

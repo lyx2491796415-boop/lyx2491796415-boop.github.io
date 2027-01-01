@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>LYX · AI 实践与作品集</title>
+    <link>https://lyx2491796415-boop.github.io/</link>
+    <description>LYX 的个人网站：AI 实践型大学生，关注 AI 工具与 Agent、软件测试、前端开发、物联网（IoT）和数码产品。这里展示 GitHub 作品集和 AI 实测文章。</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <item>
+      <title>测例工坊（AI Testcase Studio）：把功能需求变成可复核测试用例的本地工作台</title>
+      <link>https://lyx2491796415-boop.github.io/post.html?slug=ai-testcase-studio-review</link>
+      <guid isPermaLink="true">https://lyx2491796415-boop.github.io/post.html?slug=ai-testcase-studio-review</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <description>用 Flask、SQLite 和阿里云百炼搭建的本地测试工作台：按四种经典测试方法生成并人工复核测试用例、导出 Excel 友好的 CSV，并支持轻量 HTTP 接口测试。</description>
+      <category>软件测试</category>
+      <category>Python</category>
+      <category>Flask</category>
+      <category>AI 工具</category>
+    </item>
+  </channel>
+</rss>

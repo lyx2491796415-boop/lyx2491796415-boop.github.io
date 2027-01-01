@@ -1,58 +1,17 @@
-// 主题切换：默认浅色，用户选择保存在 localStorage。
-(function () {
-  const root = document.documentElement;
-  const btn = document.querySelector(".theme-toggle");
-  if (!btn) return;
-  const sync = () => {
-    const dark = root.dataset.theme === "dark";
-    btn.setAttribute("aria-pressed", String(dark));
-    btn.setAttribute("aria-label", dark ? "切换到浅色模式" : "切换到深色模式");
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", dark ? "#111416" : "#f7f6f2");
-  };
-  btn.addEventListener("click", () => {
-    const dark = root.dataset.theme === "dark";
-    // 切换期间关闭所有过渡，避免背景和文字颜色不同步造成的闪烁
-    root.classList.add("theme-switching");
-    if (dark) delete root.dataset.theme;
-    else root.dataset.theme = "dark";
-    try { localStorage.setItem("lyx-theme", dark ? "light" : "dark"); } catch (e) {}
-    sync();
-    // 强制重排，让新主题在无过渡状态下立即生效，再恢复过渡
-    void root.offsetHeight;
-    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("theme-switching")));
-  });
-  sync();
-})();
-
-// 首页：从 data/*.json 渲染站主信息、作品集和文章列表。所有路径都是相对路径。
+// 首页：站主信息、文章列表、作品集。主题由 js/theme.js 处理。
 (function () {
   const LANG_ORDER = ["Vue", "Python", "HTML"];
-
-  const el = (tag, props = {}, children = []) => {
-    const node = document.createElement(tag);
-    for (const [k, v] of Object.entries(props)) {
-      if (v === undefined || v === null) continue;
-      if (k === "class") node.className = v;
-      else if (k === "text") node.textContent = v;
-      else if (k === "dataset") Object.assign(node.dataset, v);
-      else node.setAttribute(k, v);
-    }
-    for (const c of [].concat(children)) if (c) node.append(c);
-    return node;
-  };
+  const blog = window.LYXBlog;
+  const el = blog.el;
 
   async function loadJSON(path) {
-    const res = await fetch(path, { cache: "no-cache" });
-    if (!res.ok) throw new Error(path + " 加载失败：" + res.status);
-    return res.json();
+    return blog.loadJSON(path);
   }
 
   function showError(container, message) {
     container.replaceChildren(el("p", { class: "notice", text: message }));
   }
 
-  // 生成筛选按钮。items 为 [{ value, label, count }]
   function buildFilters(container, items, onChange) {
     container.replaceChildren();
     items.forEach((item, i) => {
@@ -77,6 +36,8 @@
     if (headline && profile.headline) headline.textContent = profile.headline;
     const intro = document.querySelector('[data-profile="intro"]');
     if (intro && profile.intro) intro.textContent = profile.intro;
+    const name = document.querySelector('[data-profile="name"]');
+    if (name && profile.name) name.textContent = profile.name;
     const focus = document.querySelector('[data-profile="focus"]');
     if (focus && Array.isArray(profile.focus)) {
       focus.replaceChildren(...profile.focus.map((f) => el("li", { text: f })));
@@ -94,7 +55,7 @@
       el("span", { class: "project-date" }, ["最近推送 ", el("time", { datetime: p.updatedAt, text: p.updatedAt || "—" })]),
       el("span", { class: "project-link", "aria-hidden": "true" }, ["GitHub ", el("span", { text: "↗" })]),
     ]);
-    return el("article", { class: "project-card", dataset: { language: lang } }, [
+    return el("article", { class: "project-card hud-card", dataset: { language: lang } }, [
       el("div", { class: "project-top" }, [el("span", { class: "repo-name", text: p.name }), badge]),
       el("h3", {}, [el("a", {
         class: "project-title-link",
@@ -135,7 +96,7 @@
       const blocks = [];
       for (const tier of TIERS) {
         const items = shown.filter((p) => tierOf(p) === tier.key);
-        if (!items.length) continue; // 当前筛选下没有作品的分层，连同标题一起隐藏
+        if (!items.length) continue;
         const gridEl = el("div", { class: "project-grid" + (tier.key === "coursework" ? " project-grid-compact" : "") },
           items.map((p) => {
             const card = projectCard(p);
@@ -158,48 +119,14 @@
     draw("all");
   }
 
-  function postCard(post) {
-    const href = "./post.html?slug=" + encodeURIComponent(post.slug);
-    const meta = el("div", { class: "post-meta" }, [
-      post.category ? el("span", { class: "post-category", text: post.category }) : null,
-      post.isExample ? el("span", { class: "badge-example", text: "示例 / 草稿结构" }) : null,
-      post.date ? el("time", { datetime: post.date, text: post.date }) : (!post.isExample && post.status ? el("span", { text: post.status }) : null),
-    ]);
-    const tags = el("ul", { class: "tag-list", "aria-label": "标签" }, (post.tags || []).map((t) => el("li", { text: "#" + t })));
-    return el("article", { class: "post-card" }, [
-      el("div", { class: "post-card-body" }, [
-        meta,
-        el("h3", {}, [el("a", { href, text: post.title })]),
-        el("p", { class: "post-summary", text: post.summary }),
-        tags,
-      ]),
-      el("span", { class: "post-read", "aria-hidden": "true" }, ["阅读全文 ", el("span", { text: "→" })]),
-    ]);
-  }
-
-  function templateItem(post) {
-    const href = "./post.html?slug=" + encodeURIComponent(post.slug);
-    return el("a", { class: "template-item", href }, [
-      el("span", { class: "template-item-body" }, [
-        el("span", { class: "post-meta" }, [
-          post.category ? el("span", { class: "post-category", text: post.category }) : null,
-          el("span", { class: "badge-example", text: "示例 / 草稿结构" }),
-        ]),
-        el("span", { class: "template-item-title", text: post.title }),
-        el("span", { class: "template-item-summary", text: post.summary }),
-      ]),
-      el("span", { class: "template-item-arrow", "aria-hidden": "true", text: "→" }),
-    ]);
-  }
-
   function renderPosts(data) {
     const listEl = document.getElementById("post-list");
     const filters = document.getElementById("post-filters");
     const fold = document.getElementById("post-templates");
     const templateList = document.getElementById("template-list");
     const all = Array.isArray(data.posts) ? data.posts : [];
-    const list = all.filter((p) => !p.isExample);
-    const templates = all.filter((p) => p.isExample);
+    const list = blog.published(all);
+    const templates = blog.examples(all);
 
     const summary = document.querySelector('[data-count="posts-summary"]');
     if (summary) summary.textContent = list.length + " 篇项目复盘 · " + templates.length + " 份写作模板";
@@ -210,13 +137,13 @@
     );
     const draw = (value) => {
       const shown = value === "all" ? list : list.filter((p) => p.category === value);
-      listEl.replaceChildren(...(shown.length ? shown.map(postCard) : [el("p", { class: "empty", text: "这个分类下暂时没有文章。" })]));
+      listEl.replaceChildren(...(shown.length ? shown.map(blog.postCard) : [el("p", { class: "empty", text: "这个分类下暂时没有文章。" })]));
     };
     if (cats.length > 1) buildFilters(filters, items, draw);
     draw("all");
 
     if (fold && templateList) {
-      templateList.replaceChildren(...templates.map(templateItem));
+      templateList.replaceChildren(...templates.map(blog.templateItem));
       const c = document.getElementById("template-count");
       if (c) c.textContent = templates.length + " 份";
       fold.hidden = templates.length === 0;

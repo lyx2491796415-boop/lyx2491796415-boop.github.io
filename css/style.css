@@ -24,8 +24,8 @@
   --header-bg: rgba(247, 246, 242, 0.86);
   --radius: 14px;
   --radius-sm: 9px;
-  --font-sans: "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas, "Noto Sans Mono CJK SC", monospace;
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", "Noto Sans CJK SC", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, "PingFang SC", "Noto Sans Mono CJK SC", monospace;
   color-scheme: light;
 }
 
@@ -59,7 +59,8 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
-  -webkit-text-size-adjust: 100%;
+  -webkit-text-size-adjust: auto;
+  text-size-adjust: auto;
 }
 
 body {
@@ -67,7 +68,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 1rem;
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -684,7 +685,7 @@ a:hover { color: var(--accent-hover); }
   width: 100%;
   border-collapse: collapse;
   font-size: 14.5px;
-  min-width: 520px;
+  min-width: 0;
 }
 .post-body caption {
   caption-side: top;

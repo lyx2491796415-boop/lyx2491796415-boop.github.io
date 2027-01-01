@@ -1,0 +1,71 @@
+---
+import MainGridLayout from "@layouts/MainGridLayout.astro";
+import { Icon } from "astro-icon/components";
+import projectsData from "../data/projects.json";
+
+const featured = projectsData.projects.filter((item) => item.tier === "featured");
+const coursework = projectsData.projects.filter(
+	(item) => item.tier === "coursework",
+);
+---
+
+<MainGridLayout title="作品" description="LYX 的 GitHub 作品集">
+	<div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative mb-4">
+		<div class="card-base z-10 px-6 md:px-9 py-6 relative w-full">
+			<div class="font-bold text-2xl mb-2 text-black/90 dark:text-white/90">作品</div>
+			<p class="text-black/60 dark:text-white/60 mb-6">
+				这里放 GitHub 上能打开的公开项目。介绍只写仓库里能核对的内容。
+			</p>
+
+			<div class="font-bold text-lg mb-3 text-[var(--primary)]">代表项目</div>
+			<div class="grid grid-cols-1 gap-4 mb-8">
+				{featured.map((project) => (
+					<a
+						href={project.url}
+						target="_blank"
+						rel="noopener"
+						class="block rounded-xl border border-black/10 dark:border-white/10 p-4 hover:border-[var(--primary)] transition"
+					>
+						<div class="flex items-start justify-between gap-3 mb-2">
+							<div class="font-bold text-black/85 dark:text-white/85">{project.title}</div>
+							<Icon name="fa6-solid:arrow-up-right-from-square" class="text-sm text-black/30 dark:text-white/30 mt-1" />
+						</div>
+						<p class="text-sm text-black/60 dark:text-white/60 mb-3">{project.summary}</p>
+						<div class="flex flex-wrap gap-2 text-xs">
+							<span class="px-2 py-1 rounded-md bg-black/5 dark:bg-white/10">{project.language}</span>
+							{project.stack.map((tag) => (
+								<span class="px-2 py-1 rounded-md bg-black/5 dark:bg-white/10">{tag}</span>
+							))}
+							<span class="px-2 py-1 rounded-md text-black/40 dark:text-white/40">更新 {project.updatedAt}</span>
+						</div>
+					</a>
+				))}
+			</div>
+
+			<div class="font-bold text-lg mb-3 text-[var(--primary)]">课程练习</div>
+			<div class="grid grid-cols-1 gap-4">
+				{coursework.map((project) => (
+					<a
+						href={project.url}
+						target="_blank"
+						rel="noopener"
+						class="block rounded-xl border border-black/10 dark:border-white/10 p-4 hover:border-[var(--primary)] transition"
+					>
+						<div class="flex items-start justify-between gap-3 mb-2">
+							<div class="font-bold text-black/85 dark:text-white/85">{project.title}</div>
+							<Icon name="fa6-solid:arrow-up-right-from-square" class="text-sm text-black/30 dark:text-white/30 mt-1" />
+						</div>
+						<p class="text-sm text-black/60 dark:text-white/60 mb-3">{project.summary}</p>
+						<div class="flex flex-wrap gap-2 text-xs">
+							<span class="px-2 py-1 rounded-md bg-black/5 dark:bg-white/10">{project.language}</span>
+							{project.stack.map((tag) => (
+								<span class="px-2 py-1 rounded-md bg-black/5 dark:bg-white/10">{tag}</span>
+							))}
+							<span class="px-2 py-1 rounded-md text-black/40 dark:text-white/40">更新 {project.updatedAt}</span>
+						</div>
+					</a>
+				))}
+			</div>
+		</div>
+	</div>
+</MainGridLayout>

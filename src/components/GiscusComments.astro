@@ -1,0 +1,41 @@
+---
+import giscus from "@/data/giscus.json";
+
+const ready =
+  Boolean(giscus.enabled) &&
+  Boolean(giscus.repo) &&
+  Boolean(giscus.repoId) &&
+  Boolean(giscus.category) &&
+  Boolean(giscus.categoryId);
+
+const slug = Astro.url.pathname.replace(/\/$/, "") || "home";
+---
+
+{
+  ready && (
+    <section class="giscus-wrap mt-10" data-pagefind-ignore>
+      <h2 class="mb-4 font-firacode text-xs tracking-widest text-foreground/55 uppercase">
+        评论
+      </h2>
+      <script
+        is:inline
+        src="https://giscus.app/client.js"
+        data-repo={giscus.repo}
+        data-repo-id={giscus.repoId}
+        data-category={giscus.category}
+        data-category-id={giscus.categoryId}
+        data-mapping={giscus.mapping || "specific"}
+        data-term={slug}
+        data-strict={giscus.strict || "0"}
+        data-reactions-enabled={giscus.reactionsEnabled || "1"}
+        data-emit-metadata={giscus.emitMetadata || "0"}
+        data-input-position={giscus.inputPosition || "bottom"}
+        data-theme="dark"
+        data-lang={giscus.lang || "zh-CN"}
+        data-loading={giscus.loading || "lazy"}
+        crossorigin="anonymous"
+        async
+      />
+    </section>
+  )
+}

@@ -1,0 +1,65 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import Breadcrumb from "@/components/Breadcrumb.astro";
+import AuroraHero from "@/components/AuroraHero.astro";
+import { SITE } from "@/config";
+import { useTranslations } from "@/i18n/utils";
+import projectsData from "../../data/projects.json";
+
+const t = useTranslations("en");
+const featured = projectsData.projects.filter(project => project.tier === "featured");
+const coursework = projectsData.projects.filter(project => project.tier === "coursework");
+---
+
+<Layout title={`${t("projects.title")} | ${SITE.title}`} description={t("projects.desc")}>
+  <Header />
+  <Breadcrumb />
+  <main id="main-content" class="app-layout pb-12">
+    <AuroraHero title={t("projects.title")} description={t("projects.desc")} class="mb-10" />
+
+    <section class="mb-10">
+      <h2 class="mb-4 text-sm font-bold tracking-widest text-accent uppercase">
+        {t("projects.featured")}
+      </h2>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {featured.map(project => (
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-2xl border border-border/20 bg-muted/10 p-5 transition hover:border-accent/40"
+          >
+            <p class="font-firacode text-xs text-accent">{project.language}</p>
+            <h3 class="mt-2 text-lg font-semibold">{project.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed opacity-75">{project.summary}</p>
+            <p class="mt-3 font-firacode text-xs opacity-50">{project.stack.join(" · ")}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section>
+      <h2 class="mb-4 text-sm font-bold tracking-widest uppercase">
+        {t("projects.coursework")}
+      </h2>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {coursework.map(project => (
+          <a
+            href={project.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="rounded-2xl border border-border/20 bg-muted/10 p-5 transition hover:border-accent/40"
+          >
+            <p class="font-firacode text-xs text-accent">{project.language}</p>
+            <h3 class="mt-2 text-lg font-semibold">{project.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed opacity-75">{project.summary}</p>
+            <p class="mt-3 font-firacode text-xs opacity-50">{project.stack.join(" · ")}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  </main>
+  <Footer />
+</Layout>

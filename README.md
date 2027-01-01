@@ -1,69 +1,86 @@
-# LYX · 个人网站
+# LYX · AI 实践
 
-LYX 的个人网站，展示 GitHub 作品集和项目复盘文章。
+LYX 的个人博客。这是基于开源主题 [Firefly](https://github.com/CuteLeaf/Firefly) 的候选版本，方便和其他主题对比后再决定是否合并。
 
-- 线上地址：https://lyx2491796415-boop.github.io/
-- 仓库：https://github.com/lyx2491796415-boop/lyx2491796415-boop.github.io
-
-纯静态站点，使用 HTML、CSS 和原生 JavaScript，没有构建步骤。推送到 `main` 分支后由 GitHub Pages 发布。
-
-## 目录结构
-
-```
-.
-├── index.html          首页：介绍、作品集（代表项目 / 课程练习）、文章、社交链接
-├── post.html           文章页，按 ?slug= 读取 data/posts.json 中的文章
-├── 404.html            找不到页面时显示
-├── css/style.css       全部样式（默认浅色，可切换深色）
-├── js/main.js          首页渲染、分层与筛选
-├── js/post.js          文章页渲染与上一篇 / 下一篇
-├── data/profile.json   站主信息、关注方向、社交链接
-├── data/projects.json  作品集
-├── data/posts.json     文章与写作模板
-├── assets/favicon.svg  站点图标
-├── robots.txt          搜索引擎抓取规则
-├── sitemap.xml         站点地图
-└── .nojekyll           让 GitHub Pages 跳过 Jekyll 处理
-```
+- 预览地址（合并并改好 Pages 设置后）：https://lyx2491796415-boop.github.io/
+- 主题来源：https://github.com/CuteLeaf/Firefly
+- 原模板：https://github.com/saicaca/fuwari
+- 许可证：继续保留 Firefly / Fuwari 的 MIT 许可证和版权声明，见 `LICENSE`
 
 ## 本地预览
 
+需要 Node.js 22 以上，以及 pnpm。
+
 ```bash
-python3 -m http.server 8000
+pnpm install
+pnpm dev
 ```
 
-然后在浏览器打开 http://localhost:8000/ 。直接用 `file://` 打开时浏览器会拦截读取 JSON，列表无法加载。
+浏览器打开 http://localhost:4321/
 
-## 添加文章
+正式构建和预览：
 
-编辑 `data/posts.json`，在 `posts` 数组最前面插入一个新对象：
-
-```json
-{
-  "slug": "my-new-post",
-  "title": "文章标题",
-  "summary": "一两句话摘要",
-  "category": "项目复盘",
-  "tags": ["软件测试", "Python"],
-  "date": "2026-12-27",
-  "status": "已发布",
-  "isExample": false,
-  "sections": [
-    { "type": "heading", "text": "小标题" },
-    { "type": "paragraph", "text": "一段正文" },
-    { "type": "list", "ordered": false, "items": ["条目一", "条目二"] },
-    { "type": "table", "caption": "表格说明（可省略）", "headers": ["列1", "列2"], "rows": [["a", "b"]] },
-    { "type": "callout", "tone": "note", "title": "提示标题（可省略）", "text": "提示内容" },
-    { "type": "code", "language": "bash", "code": "保留换行的代码" }
-  ]
-}
+```bash
+pnpm build
+pnpm preview
 ```
 
-- `slug` 必须唯一，只用小写字母、数字和连字符，文章地址是 `post.html?slug=<slug>`。
-- `isExample: true` 的条目不会出现在文章列表里，而是收进下方的「写作模板」折叠区，文章页会显示示例说明横幅。
-- 正文按纯文本显示，不解析 Markdown。
-- 新增正式文章后，把它的地址加进 `sitemap.xml`。
+## 怎么写新文章
 
-## 添加或更新作品
+1. 复制 `templates/post.md`，放到 `src/content/posts/`，文件名用英文短横线，例如 `src/content/posts/my-new-post.md`。
+2. 改文首这些字段：
+   - `title`：标题
+   - `published`：日期，格式 `YYYY-MM-DD`
+   - `description`：摘要
+   - `tags`：标签
+   - `category`：分类
+   - `slug`：网址里的短名，建议和文件名一致
+   - `draft`：写成 `true` 时不会公开发布
+3. 正文直接写 Markdown。代码块用三个反引号。提示框可以写成：
 
-编辑 `data/projects.json` 的 `projects` 数组。`tier` 为 `featured` 时显示在「代表项目」，为 `coursework` 时显示在「课程练习」。`language` 决定语言筛选归类。介绍只写仓库里能核实的内容。
+```md
+> [!NOTE]
+> 提示内容
+```
+
+4. 本地运行 `pnpm dev` 检查效果，确认后再提交。
+
+文章列表、分类、标签、归档、搜索和 RSS 都会自动更新，不用再手写索引。
+
+## 怎么开评论
+
+评论默认关闭，页面不会加载 giscus，也不会请求外部评论服务。
+
+开启步骤：
+
+1. 打开本仓库的 GitHub Discussions。
+2. 安装 [Giscus GitHub App](https://github.com/apps/giscus)。
+3. 打开 https://giscus.app/zh-CN ，仓库填 `lyx2491796415-boop/lyx2491796415-boop.github.io`，选好 Discussions 分类。
+4. 编辑 `src/config/commentConfig.ts`：
+   - 把 `type` 从 `"none"` 改成 `"giscus"`
+   - 把页面给出的 `repoId`、`category`、`categoryId` 填进 `giscus` 那一段
+   - `repo` 已经写成 `lyx2491796415-boop/lyx2491796415-boop.github.io`
+5. 提交并重新构建发布。
+
+## 合并后怎么上线
+
+这个候选分支**不会**自动改 GitHub Pages 设置。合并到 `main` 之后，需要仓库主人自己做一步：
+
+1. 打开仓库 Settings → Pages
+2. Source 选 **GitHub Actions**
+3. 等 `.github/workflows/deploy.yml` 跑完
+
+工作流会在推送到 `main` 后构建站点，并发布到根路径 `/`，对应 https://lyx2491796415-boop.github.io/ 。
+
+在改成 GitHub Actions 之前，线上仍会继续显示现在的旧站，这是正常的。
+
+## 常用配置
+
+- 站点标题、默认深色、导航：`src/config/siteConfig.ts`
+- 头像、签名、GitHub / X：`src/config/profileConfig.ts`
+- 首页壁纸和首屏文字：`src/config/backgroundWallpaper.ts`
+- 评论：`src/config/commentConfig.ts`
+- 项目：`src/content/projects/`
+- 关于页：`src/content/spec/about.md`
+
+社交链接目前只放了 GitHub 和 X。没有加统计代码，也没有广告。

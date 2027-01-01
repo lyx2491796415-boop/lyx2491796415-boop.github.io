@@ -1,0 +1,95 @@
+/* 克制的赛博霓虹：只加描边和轻微发光，不改主题原有排版 */
+
+:root {
+	--scifi-cyan: #3ee0ff;
+	--scifi-magenta: #ff4fd8;
+	--scifi-glow: color-mix(in srgb, var(--scifi-cyan) 42%, transparent);
+}
+
+html.dark {
+	--page-bg: #070b14;
+}
+
+#starfield-canvas {
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	pointer-events: none;
+	z-index: 0;
+	opacity: 0.85;
+}
+
+html.dark #starfield-canvas {
+	opacity: 1;
+}
+
+html:not(.dark) #starfield-canvas {
+	opacity: 0.28;
+}
+
+#starfield-canvas.is-static {
+	opacity: 0.55;
+}
+
+body {
+	position: relative;
+}
+
+#banner-wrapper,
+#navbar,
+#main-grid,
+.footer,
+#floating-toc-wrapper {
+	position: relative;
+	z-index: 1;
+}
+
+html.dark .card-base,
+html.dark .card-base-transparent {
+	border: 1px solid color-mix(in srgb, var(--scifi-cyan) 28%, transparent);
+	box-shadow:
+		0 0 0 1px color-mix(in srgb, var(--scifi-magenta) 10%, transparent),
+		0 10px 28px rgba(0, 0, 0, 0.28);
+}
+
+html.dark .enable-card-border .card-base,
+html.dark .enable-card-border .card-base-transparent {
+	border-color: color-mix(in srgb, var(--scifi-cyan) 34%, transparent);
+}
+
+html.dark #navbar > div {
+	box-shadow:
+		inset 0 1px 0 rgba(62, 224, 255, 0.16),
+		0 1px 0 rgba(255, 79, 216, 0.08);
+}
+
+html.dark .btn-regular,
+html.dark a.btn-plain:hover {
+	box-shadow: 0 0 12px color-mix(in srgb, var(--scifi-cyan) 18%, transparent);
+}
+
+#banner .banner-title,
+#banner-text,
+.banner-text-title {
+	text-shadow:
+		0 0 18px rgba(62, 224, 255, 0.28),
+		0 2px 16px rgba(0, 0, 0, 0.55);
+}
+
+@media (max-width: 768px) {
+	#starfield-canvas {
+		opacity: 0.7;
+	}
+
+	html.dark .card-base,
+	html.dark .card-base-transparent {
+		box-shadow: 0 8px 18px rgba(0, 0, 0, 0.24);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	#starfield-canvas {
+		opacity: 0.5;
+	}
+}

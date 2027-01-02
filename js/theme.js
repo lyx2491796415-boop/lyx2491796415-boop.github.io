@@ -21,7 +21,7 @@
       btn.setAttribute("aria-label", dark ? "切换到浅色模式" : "切换到深色模式");
     }
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", dark ? "#111113" : "#f5f5f7");
+    if (meta) meta.setAttribute("content", dark ? "#070b14" : "#eef2f4");
   }
 
   function current() {

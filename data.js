@@ -152,7 +152,69 @@ window.SITE_DATA = {
         "Vite 5 现代化前端工程配置"
       ],
       visual: "vue"
+    },
+    {
+      id: "personal-blog",
+      name: "lyx2491796415-boop.github.io",
+      title: "个人博客 · AI LAB",
+      group: "featured",
+      lang: "HTML",
+      pushed: "2027-01-03",
+      badge: "FLAGSHIP // 04",
+      summary: "本站本身：纯静态 HTML/CSS/JS，液态玻璃卡片、粒子实验终端、⌘K 命令面板与文章档案，推送 GitHub Pages 即上线。",
+      tags: ["HTML", "CSS", "JavaScript", "液态玻璃"],
+      repo: "https://github.com/lyx2491796415-boop/lyx2491796415-boop.github.io",
+      articleSlug: "blog-redesign-notes",
+      accent: "#0ea5e9",
+      highlights: [
+        "液态玻璃：毛玻璃模糊、顶部高光、流光扫过与鼠标光晕",
+        "实验终端内置实时粒子宇宙，可切换形态与密度",
+        "文章、作品、知识地图、工具箱全部由 data.js 一份数据驱动",
+        "⌘K 命令面板搜索文章与作品"
+      ],
+      visual: "vue"
+    },
+    {
+      id: "ai-xianbao-guanjia",
+      name: "ai-xianbao-guanjia",
+      title: "AI 线报管家（进行中）",
+      group: "course",
+      lang: "Python",
+      pushed: "2026-12-07",
+      badge: "LAB // 07",
+      summary: "进行中、尚未公开仓库：在自己的 VPS 上盯开源项目与福利动态，AI 两道筛选后推到 Telegram，只推真有用的，不刷屏。",
+      tags: ["Python", "VPS", "Telegram", "AI 筛选"],
+      repo: "https://github.com/lyx2491796415-boop",
+      accent: "#f97316",
+      highlights: [
+        "目标：盯 NodeLoc/HostLoc 与 GitHub 新 AI 项目",
+        "AI 两道筛选：先粗筛相关性，再判断值不值得推",
+        "1GB 内存红线：不用无头浏览器，单服务限内存",
+        "当前阶段：入口已暂停，等重新排期再继续"
+      ],
+      visual: "mqtt"
+    },
+    {
+      id: "offline-campus-agent",
+      name: "offline-campus-agent",
+      title: "离线校园服务智能体（方案验证中）",
+      group: "course",
+      lang: "Python",
+      pushed: "2026-12-26",
+      badge: "LAB // 08",
+      summary: "方案验证中、尚未完成：探索在普通 Windows 笔记本上跑本地模型，围绕校园信息做可追溯的离线问答。",
+      tags: ["本地模型", "离线问答", "方案验证"],
+      repo: "https://github.com/lyx2491796415-boop",
+      accent: "#14b8a6",
+      highlights: [
+        "先验证普通笔记本跑本地模型的速度与内存占用",
+        "问答要能追溯来源，不编造校园信息",
+        "离线优先：没网也能查常用信息",
+        "当前状态：技术验证阶段，未写成已完成"
+      ],
+      visual: "testcase"
     }
+
   ],
 
   articles: [
@@ -294,16 +356,81 @@ const vy = new Float32Array(COUNT);`
           ]
         }
       ]
+    },
+    {
+      slug: "vue-course-projects-review",
+      index: "04",
+      title: "三个 Vue 课程项目复盘：移动端、后台与商城",
+      category: "项目复盘",
+      date: "2026-11-21",
+      readTime: "约 3 分钟",
+      featured: false,
+      tags: ["Vue 3", "Vant 4", "Element Plus", "Vite"],
+      summary: "2026 年 11 月连做三个 Vue 3 项目：校园闲置交易 App、奶娃信息管理系统、奶娃商城后台。练的不是页面数量，是三套完全不同的前端骨架。",
+      sections: [
+        { id: "mobile", heading: "校园闲置：先按手机页面选组件", body: ["校园闲置交易 App 用 Vue 3 + Vant 4 + Vite。顺序是先走通看商品这条路：首页推荐、分类筛选、商品详情，再补发布流程和我的页面。移动端先定骨架，比先堆页面重要。"] },
+        { id: "admin", heading: "奶娃管理：后台的壳和表单", body: ["奶娃信息管理系统用 Element Plus：侧边菜单、面包屑、条件查询、分页表格，再加弹窗表单校验和状态反馈。学到的是 CRUD 不是增删改查四个按钮，而是每一步都要让用户看得出成功还是失败。"] },
+        { id: "mall", heading: "商城后台：变量和嵌套路由", body: ["奶娃商城后台把颜色间距收进 Less 变量，用 Vue Router 4 嵌套路由分商品、订单、运营配置。三个项目都是前端练习，没有另写后端，如实标注，不冒充上线产品。"] }
+      ]
+    },
+    {
+      slug: "blog-redesign-notes",
+      index: "05",
+      title: "博客改版复盘：从翻转头像到液态玻璃 AI LAB",
+      category: "项目复盘",
+      date: "2027-01-02",
+      readTime: "约 4 分钟",
+      featured: true,
+      tags: ["HTML", "CSS", "液态玻璃", "交互设计"],
+      summary: "这个博客改过好几版：第一版科幻液态玻璃有翻转头像和可拖作品轮盘，试过苹果风 Cupertino，最后定成现在的 AI LAB。记下每版为什么留、为什么弃。",
+      sections: [
+        { id: "v1", heading: "第一版：好玩，但内容撑不住", body: ["第一版有电影感首屏、右上角时钟、可翻转的方块头像、左下角可拖动的作品轮盘。互动是真有，但文章只有一篇，越花哨越显得空。"] },
+        { id: "cupertino", heading: "苹果风试过：干净，但不像我", body: ["照 Apple Newsroom 风格的 Cupertino 主题搭过预览：大留白、圆角卡、排版干净。问题是太像模板，首屏没有个人信息和项目，一眼看不出这是谁的站。"] },
+        { id: "liquid", heading: "最后定版：AI LAB + 液态玻璃", body: ["现在这版把个人信息卡、旗舰项目、文章档案、知识地图和实验终端放进一个站，样式用液态玻璃：backdrop-filter 毛玻璃模糊加高饱和，卡片顶部一条 inset 高光像玻璃边缘，鼠标划过有流光扫过，背景极光透出来才有层次。"], code: { lang: "css", label: "liquid-glass.css", content: ".liquid{\n  background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(255,255,255,.04));\n  backdrop-filter:blur(22px) saturate(180%);\n  border:1px solid rgba(255,255,255,.22);\n  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 24px 60px rgba(0,0,0,.28);\n}" } }
+      ]
+    },
+    {
+      slug: "pytest-learning-notes",
+      index: "06",
+      title: "pytest 入门笔记：从主题格式校验到 33 个用例",
+      category: "学习笔记",
+      date: "2026-12-10",
+      readTime: "约 3 分钟",
+      featured: false,
+      tags: ["pytest", "软件测试", "Python", "SQLite"],
+      summary: "物联网项目里第一个自动化测试是 MQTT 主题格式校验，后来长到 33 个用例全过。记下参数化、SQLite 测试和一个真实的断言盲区。",
+      sections: [
+        { id: "first", heading: "第一个测试：主题格式对不对", body: ["设备上报的主题长这样：devices/esp32-001/telemetry。第一个测试只验格式：段数对不对、前缀对不对。写的时候发现一个盲区：只断言了前缀和最后一段，中间的设备 ID 段没保护，ID 写错测试也照样过。补上 assert parts[2] == \"esp32-001\" 才算真验住。"] },
+        { id: "parametrize", heading: "参数化：一组输入跑一遍", body: ["温度湿度边界值不用复制十个测试函数，parametrize 把输入和期望列成表，一行一个用例，失败时直接告诉你哪一行挂了。"], code: { lang: "python", label: "test_telemetry.py", content: "@pytest.mark.parametrize(\"temp,ok\",[(-10,True),(0,True),(50,True),(99,False)])\ndef test_temperature_range(temp,ok):\n    assert is_valid_temperature(temp) is ok" } },
+        { id: "sqlite", heading: "SQLite 测试：用临时库，别碰真数据", body: ["入库逻辑用 tmp_path 建临时 SQLite 文件测，跑完自动清掉。33 个用例全过之后才敢说链路是通的，而不是看起来通。"] }
+      ]
+    },
+    {
+      slug: "ai-tools-workflow",
+      index: "07",
+      title: "我的 AI 工具工作流：分工、复核、不盲信",
+      category: "AI 工具",
+      date: "2027-01-03",
+      readTime: "约 3 分钟",
+      featured: false,
+      tags: ["AI 工具", "工作流", "人工复核"],
+      summary: "同时用多个 AI 时最怕乱。我的办法是先分工：谁当主脑、谁评审、谁施工、谁查情报；生成结果一律人工复核，跑通了才算数。",
+      sections: [
+        { id: "roles", heading: "先分工，再开工", body: ["一个 AI 当主脑定方向，一个评审代码，一个负责施工改文件，一个查实时情报。分工写下来之后，不会出现两个 AI 同时改同一处、互相覆盖的情况。"] },
+        { id: "review", heading: "生成结果必须复核", body: ["测例工坊就是这个思路的产品化：AI 生成用例只是初稿，逐条人工审核、改步骤、标通过或驳回。博客文章也一样，AI 写的项目数据要逐条对仓库，数字对不上就改。"] },
+        { id: "verify", heading: "能演示不算做完，能真用才算", body: ["每个项目收尾都留一个验证动作：测试全过、CI 变绿、线上页面真打开看过。没有验证记录的完成，都只是感觉完成了。"] }
+      ]
     }
+
   ],
 
   knowledgeMap: [
-    { id: "01", title: "AI 工具与工作流", count: "2 篇", desc: "Prompt 结构化、阿里云百炼接入、生成结果人工复核机制。", tag: "AI 工具" },
-    { id: "02", title: "软件测试与 QA", count: "1 篇", desc: "等价类/边界值/判定表/场景法、pytest、HTTP 接口回归测试。", tag: "软件测试" },
+    { id: "01", title: "AI 工具与工作流", count: "3 篇", desc: "Prompt 结构化、阿里云百炼接入、生成结果人工复核机制。", tag: "AI 工具" },
+    { id: "02", title: "软件测试与 QA", count: "2 篇", desc: "等价类/边界值/判定表/场景法、pytest、HTTP 接口回归测试。", tag: "软件测试" },
     { id: "03", title: "Python 后端工程", count: "2 篇", desc: "Flask 本地服务、SQLite 轻量持久化、CSV 编码与导出。", tag: "Python" },
     { id: "04", title: "物联网与 MQTT", count: "1 篇", desc: "虚拟设备模拟、Topic 规范、异步入库与 Telegram 告警。", tag: "MQTT" },
-    { id: "05", title: "Vue 3 前端应用", count: "3 仓", desc: "Vant 4 移动端、Element Plus 后台、Vite 5 与组件化。", tag: "Vue 3" },
-    { id: "06", title: "创意交互与 Canvas", count: "1 篇", desc: "粒子力场、Float32Array 优化、手势与音频频谱可视化。", tag: "Canvas 2D" }
+    { id: "05", title: "Vue 3 前端应用", count: "3 仓 · 1 篇", desc: "Vant 4 移动端、Element Plus 后台、Vite 5 与组件化。", tag: "Vue 3" },
+    { id: "06", title: "创意交互与 Canvas", count: "2 篇", desc: "粒子力场、Float32Array 优化、手势与音频频谱可视化。", tag: "Canvas 2D" }
   ],
 
   toolbox: [
@@ -327,6 +454,7 @@ const vy = new Float32Array(COUNT);`
   ],
 
   timeline: [
+    { date: "2027-01-03", title: "文章与作品扩充", desc: "文章档案补到 7 篇、作品集补到 9 个，新增 Vue 复盘、博客改版、pytest 笔记与 AI 工作流。" },
     { date: "2027-01", title: "个人博客与作品集全面重构", desc: "融合战术蓝图 / 极客荧碳 / 星海墨夜 3 模主题、⌘K 命令面板、实时粒子实验室与统一 RSS。" },
     { date: "2026-12-27", title: "发布测例工坊（AI Testcase Studio）", desc: "完成四种经典测试方法生成、SQLite 审核流、Excel CSV 导出与接口调试台。" },
     { date: "2026-12-20", title: "完成无硬件 MQTT 监控平台", desc: "跑通模拟器 → Broker → SQLite → Vue 3 → Telegram 告警闭环。" },
@@ -454,7 +582,24 @@ const vy = new Float32Array(COUNT);`
         title: "按后台常见模块把页面补上",
         body: "这一版覆盖商品、订单和运营配置这几块常见页面，工程用 Vite 5。没有写成已经上线的商城。"
       }
+    ],
+    "personal-blog": [
+      { title: "第一版先把好玩做出来", body: "翻转头像、可拖作品轮盘、时钟和星空。互动有了，内容只有一篇，显得空。" },
+      { title: "苹果风预览搭过又放下", body: "Cupertino 主题干净，但太像模板，看不出是谁的站。" },
+      { title: "定版 AI LAB 加液态玻璃", body: "个人信息卡、旗舰项目、文章档案、实验终端进一个站，数据只维护 data.js 一份。" },
+      { title: "上线后逐条对数字", body: "文章数、项目数由数据自动算，不再手写，避免对不上。" }
+    ],
+    "ai-xianbao-guanjia": [
+      { title: "先定要盯什么", body: "开源新项目和真福利，不盯标题党。推之前 AI 先筛两道。" },
+      { title: "给自己划内存红线", body: "VPS 只有 1GB，不用无头浏览器，单服务限内存，密钥只进服务器环境变量。" },
+      { title: "入口先暂停", body: "Telegram 入口阶段暂停，等排期重新开始，不假装已经上线。" }
+    ],
+    "offline-campus-agent": [
+      { title: "先问普通笔记本跑不跑得动", body: "不先做界面，先验证本地模型在日常电脑上的速度和内存。" },
+      { title: "问答必须能追溯", body: "校园信息答错比不答更糟，来源要能点开核对。" },
+      { title: "还在验证阶段", body: "没有完成的功能不写成完成，验证结果出来再更新这一页。" }
     ]
+
   };
 
   window.SITE_DATA.projects.forEach((project) => {

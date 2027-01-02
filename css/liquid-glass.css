@@ -39,7 +39,11 @@
 .operator-card.liquid:hover,
 .hero-banner.liquid:hover,
 .flagship-card.liquid:hover,
-.panel.liquid:hover {
+.panel.liquid:hover,
+.article-card.liquid:hover,
+.project-card.liquid:hover,
+.k-card.liquid:hover,
+.tool-card.liquid:hover {
   transform: translateY(-4px);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.55),
@@ -52,14 +56,16 @@
     linear-gradient(135deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04) 45%, rgba(255, 255, 255, 0.1));
 }
 
-.flagship-card.liquid-rainbow {
+.flagship-card.liquid-rainbow,
+.project-card.liquid-rainbow {
   border: 1px solid transparent;
   background:
     linear-gradient(135deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04)) padding-box,
     linear-gradient(135deg, #38bdf8, #a78bfa, #f472b6, #2dd4bf) border-box;
 }
 
-.flagship-card.liquid-rainbow.is-hot {
+.flagship-card.liquid-rainbow.is-hot,
+.project-card.liquid-rainbow.is-hot {
   background:
     radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), rgba(125, 211, 252, 0.28), transparent 65%) padding-box,
     linear-gradient(135deg, #38bdf8, #a78bfa, #f472b6, #2dd4bf) border-box;
@@ -120,7 +126,9 @@ html[style*="color-scheme: light"] .corner-frame.liquid.liquid-glow.is-hot {
 }
 
 html[style*="color-scheme: light"] .flagship-card.liquid-rainbow,
-html[style*="color-scheme: light"] .flagship-card.liquid-rainbow.is-hot {
+html[style*="color-scheme: light"] .flagship-card.liquid-rainbow.is-hot,
+html[style*="color-scheme: light"] .project-card.liquid-rainbow,
+html[style*="color-scheme: light"] .project-card.liquid-rainbow.is-hot {
   border: 2px solid transparent;
   background:
     radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(56, 189, 248, 0.35), transparent 62%) padding-box,

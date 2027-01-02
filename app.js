@@ -531,12 +531,12 @@
     container.className = "archive-list" + (state.archiveMode === "grid" ? " grid-mode" : "");
 
     if (!list.length) {
-      container.innerHTML = `<div class="panel corner-frame" style="text-align:center;color:var(--text-muted);">没有匹配的文章，换个关键词或重置标签试试。</div>`;
+      container.innerHTML = `<div class="panel corner-frame liquid" style="text-align:center;color:var(--text-muted);">没有匹配的文章，换个关键词或重置标签试试。</div>`;
       return;
     }
 
     container.innerHTML = list.map((a) => `
-      <article class="article-card corner-frame" data-open-article="${a.slug}">
+      <article class="article-card corner-frame liquid liquid-glow" data-open-article="${a.slug}">
         <div class="article-card-top mono">
           <span><span class="article-cat">${a.index} · ${a.category}</span> · ${a.date}</span>
           <span>${a.readTime}</span>
@@ -563,8 +563,8 @@
     const featured = filtered.filter((p) => p.group === "featured");
     const course = filtered.filter((p) => p.group === "course");
 
-    const cardTpl = (p) => `
-      <div class="project-card corner-frame" data-open-project="${p.id}">
+    const cardTpl = (p, rainbow) => `
+      <div class="project-card corner-frame liquid liquid-glow${rainbow ? " liquid-rainbow" : ""}" data-open-project="${p.id}">
         ${renderVisualHTML(p.visual)}
         <div class="project-head mono">
           <span class="lang-chip">${p.lang}</span>
@@ -580,14 +580,14 @@
       </div>
     `;
 
-    $("#featuredProjectsGrid").innerHTML = featured.length ? featured.map(cardTpl).join("") : `<div class="panel corner-frame" style="color:var(--text-dim);">当前语言筛选下暂无代表项目</div>`;
-    $("#courseProjectsGrid").innerHTML = course.length ? course.map(cardTpl).join("") : `<div class="panel corner-frame" style="color:var(--text-dim);">当前语言筛选下暂无课程练习</div>`;
+    $("#featuredProjectsGrid").innerHTML = featured.length ? featured.map((p) => cardTpl(p, true)).join("") : `<div class="panel corner-frame liquid" style="color:var(--text-dim);">当前语言筛选下暂无代表项目</div>`;
+    $("#courseProjectsGrid").innerHTML = course.length ? course.map((p) => cardTpl(p, false)).join("") : `<div class="panel corner-frame liquid" style="color:var(--text-dim);">当前语言筛选下暂无课程练习</div>`;
   }
 
   // ---------------- 渲染知识地图 & 工具箱 & 关于 ----------------
   function renderKnowledgeToolboxAndAbout() {
     $("#fullKnowledgeGrid").innerHTML = DATA.knowledgeMap.map((k) => `
-      <button type="button" class="k-card corner-frame" data-jump-tag="${k.tag}">
+      <button type="button" class="k-card corner-frame liquid liquid-glow" data-jump-tag="${k.tag}">
         <div class="k-card-top mono"><span>DOMAIN // ${k.id}</span><span>${k.count}</span></div>
         <h3>${k.title}</h3>
         <p>${k.desc}</p>
@@ -595,7 +595,7 @@
     `).join("");
 
     $("#toolboxGrid").innerHTML = DATA.toolbox.map((t) => `
-      <div class="tool-card corner-frame">
+      <div class="tool-card corner-frame liquid">
         <span class="eyebrow mono">${t.group}</span>
         <h4>${t.name}</h4>
         <p>${t.desc}</p>

@@ -252,10 +252,10 @@
       vx: Math.cos(angle) * speed,
       vy: Math.sin(angle) * speed,
       life: 1,
-      len: 75 + Math.random() * 55
+      len: 115 + Math.random() * 75
     });
     // 添加星光散落
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 10; i++) {
       const a = Math.random() * Math.PI * 2;
       meteors.push({
         x,
@@ -330,7 +330,7 @@
       if (mt.spark) {
         aCtx.fillStyle = `rgba(${m}, ${mt.life})`;
         aCtx.beginPath();
-        aCtx.arc(mt.x, mt.y, 2.1 * mt.life, 0, Math.PI * 2);
+        aCtx.arc(mt.x, mt.y, 3.1 * mt.life, 0, Math.PI * 2);
         aCtx.fill();
       } else {
         const tailX = mt.x - (mt.vx / 12) * mt.len;
@@ -339,7 +339,7 @@
         grad.addColorStop(0, `rgba(${m}, ${mt.life})`);
         grad.addColorStop(1, `rgba(${p}, 0)`);
         aCtx.strokeStyle = grad;
-        aCtx.lineWidth = 2.4;
+        aCtx.lineWidth = 3.6;
         aCtx.beginPath();
         aCtx.moveTo(mt.x, mt.y);
         aCtx.lineTo(tailX, tailY);

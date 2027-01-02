@@ -9,7 +9,7 @@
   <meta property="og:description" content="AI 测试用例工作台 · 无硬件 MQTT 监控 · 十万粒子交互宇宙" />
   <link rel="alternate" type="application/rss+xml" title="痞帅 · AI 实践与作品集" href="./feed.xml" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='800' font-size='26' fill='white'%3EPS%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./styles.css?v=lab7" />
+  <link rel="stylesheet" href="./styles.css?v=pets1" />
   <link rel="stylesheet" href="./css/liquid-glass.css?v=glass3" />
 </head>
 <body>
@@ -459,10 +459,14 @@
     </div>
   </div>
 
-  <!-- 右下角网页宠物：这只狗，鼠标跟着动，点它会反应 -->
-  <div id="pet" class="pet">
-    <div id="petBubble" class="pet-bubble" hidden></div>
-    <img id="petImg" src="./assets/pet.png" alt="" draggable="false" />
+  <!-- 左右桌宠：跟着鼠标看，可拖动，点击换图冒泡 -->
+  <div class="pet pet-left" data-pet="left" data-start="1" aria-label="左侧桌宠">
+    <div class="pet-bubble" hidden></div>
+    <img src="./assets/pet.png" alt="钩针娃娃桌宠" draggable="false" />
+  </div>
+  <div class="pet pet-right" data-pet="right" data-start="0" aria-label="右侧桌宠">
+    <div class="pet-bubble" hidden></div>
+    <img src="./assets/pet.png" alt="小狗桌宠" draggable="false" />
   </div>
 
   <!-- Butterfly 右下角圆钮：齿轮展开夜间/单栏，箭头回顶并显示进度 -->
@@ -489,7 +493,7 @@
   <!-- 全局轻提示 -->
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
 
-  <script src="./data.js?v=lab7"></script>
-  <script src="./app.js?v=lab7"></script>
+  <script src="./data.js?v=pets1"></script>
+  <script src="./app.js?v=pets1"></script>
 </body>
 </html>

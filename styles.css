@@ -2748,3 +2748,11 @@ body.aside-single .lab-grid { grid-template-columns: 1fr; }
 .iot-empty{color:var(--text-muted);font-size:.82rem;list-style:none;margin-left:-1.1rem}
 .lab-demo .lab-bv{margin-top:auto;padding-top:.8rem}
 @media(max-width:860px){.lab-canvas{min-height:300px}.lab-panel.active{min-height:0}}
+
+/* 左右双桌宠 */
+.pet{width:150px;bottom:52px;z-index:72}
+.pet-left{left:16px;right:auto}
+.pet-right{right:16px;left:auto}
+.pet img{aspect-ratio:1;object-fit:cover;border-radius:26px;border:1px solid rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 18px 36px rgba(0,0,0,.30);background:rgba(255,255,255,.14);backdrop-filter:blur(14px) saturate(170%)}
+.pet-left .pet-bubble{left:auto;right:8px;border-radius:12px 12px 12px 4px}
+@media(max-width:860px){.pet{width:88px;bottom:76px}.pet-left{left:8px}.pet-right{right:8px}.pet img{border-radius:18px}.pet-bubble{font-size:.72rem;max-width:100px}}

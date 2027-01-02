@@ -107,7 +107,24 @@
           <a class="btn" href="./search.html">搜索</a>
         </div>
         <div class="post-list" id="post-list">
-          <p class="loading">正在加载文章…</p>
+          <article class="post-card hud-card post-card-lead">
+            <div class="post-card-body">
+              <div class="post-meta">
+                <span class="post-category">项目复盘</span>
+                <time datetime="2026-12-26">2026-12-26</time>
+                <span class="post-readtime">约 2 分钟</span>
+              </div>
+              <h3><a href="./post.html?slug=ai-testcase-studio-review">测例工坊（AI Testcase Studio）：把功能需求变成可复核测试用例的本地工作台</a></h3>
+              <p class="post-summary">用 Flask、SQLite 和阿里云百炼搭建的本地测试工作台：按四种经典测试方法生成并人工复核测试用例、导出 Excel 友好的 CSV，并支持轻量 HTTP 接口测试。</p>
+              <ul class="tag-list" aria-label="标签">
+                <li><a href="./tags.html?tag=%E8%BD%AF%E4%BB%B6%E6%B5%8B%E8%AF%95">#软件测试</a></li>
+                <li><a href="./tags.html?tag=Python">#Python</a></li>
+                <li><a href="./tags.html?tag=Flask">#Flask</a></li>
+                <li><a href="./tags.html?tag=AI%20%E5%B7%A5%E5%85%B7">#AI 工具</a></li>
+              </ul>
+            </div>
+            <span class="post-read" aria-hidden="true">阅读全文 <span>→</span></span>
+          </article>
         </div>
         <details class="template-fold" id="post-templates" hidden>
           <summary>
@@ -188,10 +205,10 @@
   </nav>
 
   <canvas class="click-spark" aria-hidden="true"></canvas>
-  <script src="./js/theme.js" defer></script>
-  <script src="./js/blog.js" defer></script>
-  <script src="./js/hero.js" defer></script>
-  <script src="./js/main.js" defer></script>
+  <script src="./js/theme.js?v=4" defer></script>
+  <script src="./js/blog.js?v=4" defer></script>
+  <script src="./js/hero.js?v=4" defer></script>
+  <script src="./js/main.js?v=4" defer></script>
   <script src="./js/glass.js?v=3" defer></script>
   <script src="./js/ios.js?v=3" defer></script>
   <script src="./js/orbit.js?v=2" defer></script>

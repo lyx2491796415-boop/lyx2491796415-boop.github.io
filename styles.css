@@ -2725,3 +2725,26 @@ body.aside-single .lab-grid { grid-template-columns: 1fr; }
 .lab-aside-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin:.7rem 0}
 .lab-aside-links{display:flex;flex-direction:column;gap:.5rem;margin-top:1rem}
 @media(max-width:860px){.lab-grid{grid-template-columns:1fr}.iot-cards{grid-template-columns:1fr}.lab-canvas{height:280px}.tc-table{font-size:.72rem}}
+
+/* 实验终端 v3：对比度/等高/撑满修复 */
+#view-lab .section-head{align-items:center}
+#view-lab .lab-fps{align-self:center;white-space:nowrap;color:var(--text);background:var(--bg-solid);border-color:var(--border-strong);font-weight:700}
+.lab-btn{color:var(--text);background:var(--bg-solid);border:1px solid var(--border-strong);cursor:pointer}
+.lab-btn:hover{border-color:var(--accent);color:var(--accent)}
+.lab-btn.active{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.lab-slider{color:var(--text-muted)}
+.lab-aside-tags .tag,.lab-aside-tags .lab-btn{background:var(--accent-soft);color:var(--text);border:1px solid var(--border-strong);font-weight:700;padding:.28rem .6rem;border-radius:999px;font-size:.74rem}
+.lab-tab{color:var(--text);background:var(--bg-solid)}
+.lab-tab.active{color:var(--accent-ink)}
+.lab-grid{align-items:stretch}
+.lab-main{display:flex;min-width:0}
+.lab-panel.active{display:flex;flex-direction:column;flex:1;width:100%}
+.lab-stage,.lab-demo{flex:1;display:flex;flex-direction:column}
+.lab-canvas{flex:1;height:auto;min-height:380px;width:100%}
+.lab-utility{height:100%}
+.lab-aside-links{margin-top:auto;padding-top:1rem}
+.tc-results{flex:1}
+.iot-alerts{margin-top:auto}
+.iot-empty{color:var(--text-muted);font-size:.82rem;list-style:none;margin-left:-1.1rem}
+.lab-demo .lab-bv{margin-top:auto;padding-top:.8rem}
+@media(max-width:860px){.lab-canvas{min-height:300px}.lab-panel.active{min-height:0}}

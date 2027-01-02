@@ -882,7 +882,7 @@
 
       const ratio = i / labParticles.length, R = Math.min(lW, lH);
       if (state.labMode === "orbit") {
-        const radius = R * (0.24 + (i % 4) * 0.055);
+        const radius = R * (0.30 + (i % 4) * 0.065);
         const angle = p.phase + labTime * (i % 2 === 0 ? 1 : -0.7);
         tx = cx + Math.cos(angle) * radius; ty = cy + Math.sin(angle) * radius * 0.62;
       } else if (state.labMode === "matrix") {
@@ -891,19 +891,19 @@
         tx = 64 + gx * (lW - 128); ty = 54 + gy * (lH - 110) + Math.sin(labTime * 2 + gx * 6) * 12;
       } else if (state.labMode === "sphere") {
         const th = Math.acos(1 - 2 * ratio), ph = p.phase * 8 + labTime * 0.8;
-        tx = cx + Math.sin(th) * Math.cos(ph) * R * 0.36; ty = cy + Math.cos(th) * R * 0.36;
+        tx = cx + Math.sin(th) * Math.cos(ph) * R * 0.46; ty = cy + Math.cos(th) * R * 0.46;
       } else if (state.labMode === "spiral") {
-        const a = ratio * Math.PI * 10 + labTime, r = ratio * R * 0.42;
+        const a = ratio * Math.PI * 10 + labTime, r = ratio * R * 0.48;
         tx = cx + Math.cos(a) * r; ty = cy + Math.sin(a) * r * 0.8;
       } else if (state.labMode === "heart") {
-        const t = p.phase, sc = R * 0.021;
+        const t = p.phase, sc = R * 0.027;
         tx = cx + 16 * Math.pow(Math.sin(t), 3) * sc;
         ty = cy - (13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t)) * sc + Math.sin(labTime*3)*4;
       } else if (state.labMode === "text") {
         const pts = labTextPoints(); const q = pts[i % pts.length] || [0.5, 0.5];
-        tx = cx + (q[0] - 0.5) * R * 0.95; ty = cy + (q[1] - 0.5) * R * 0.95;
+        tx = cx + (q[0] - 0.5) * R * 1.05; ty = cy + (q[1] - 0.5) * R * 1.05;
       } else if (state.labMode === "galaxy") {
-        const arm = i % 3, a = ratio * 7 + arm * 2.1 + labTime * 0.6, r = Math.pow(ratio, 0.7) * R * 0.44;
+        const arm = i % 3, a = ratio * 7 + arm * 2.1 + labTime * 0.6, r = Math.pow(ratio, 0.7) * R * 0.5;
         tx = cx + Math.cos(a) * r; ty = cy + Math.sin(a) * r * 0.55;
       } else if (state.labMode === "grid") {
         const gx = (i % cols) / Math.max(1, cols - 1), gy = Math.floor(i / cols) / Math.max(1, Math.ceil(labParticles.length / cols) - 1);
@@ -911,7 +911,7 @@
       } else if (state.labMode === "fireworks") {
         const cyc = (labTime * 0.55 + (i % 5) * 0.2) % 1, boom = cyc < 0.75 ? cyc / 0.75 : 1;
         const ox = cx + ((i % 5) - 2) * lW * 0.17, oy = cy - R * 0.08 + ((i % 3) - 1) * 26;
-        tx = ox + Math.cos(p.phase) * boom * R * 0.17; ty = oy + Math.sin(p.phase) * boom * R * 0.17 + boom * boom * 34;
+        tx = ox + Math.cos(p.phase) * boom * R * 0.22; ty = oy + Math.sin(p.phase) * boom * R * 0.22 + boom * boom * 34;
       } else {
         tx = 42 + ratio * (lW - 84);
         ty = cy + Math.sin(ratio * 10 + labTime * 3.2) * 80 * Math.cos(ratio * 3 - labTime);
@@ -940,7 +940,7 @@
         : state.theme === "stellar"
         ? `hsla(${195 + (i % 65)}, 95%, 68%, 0.9)`
         : `hsla(${205 + (i % 55)}, 95%, 68%, 0.9)`;
-      lCtx.fillRect(p.x, p.y, 2.5, 2.5);
+      lCtx.beginPath();lCtx.arc(p.x,p.y,2.1,0,7);lCtx.fill();
     }
   }
 
@@ -950,10 +950,10 @@
   function renderLabAside(id) {
     const proj = DATA.projects.find((x) => x.id === id); if (!proj) return;
     $("#labAside").innerHTML = `
-      <div class="eyebrow mono">${proj.badge || "LAB"}</div>
+      <div class="eyebrow mono">FLAGSHIP · 代表项目</div>
       <h3>${proj.title}</h3>
       <p class="section-desc" style="font-size:0.88rem;margin:0.5rem 0;">${proj.summary}</p>
-      <div class="lab-aside-tags">${(proj.tags || []).map((t) => `<span class="lab-btn">${t}</span>`).join("")}</div>
+      <div class="lab-aside-tags">${(proj.tags || []).map((t) => `<span class="tag">${t}</span>`).join("")}</div>
       <ul style="margin:0;padding-left:1.1rem;font-size:0.86rem;line-height:1.9;">${(proj.highlights || []).slice(0, 3).map((h) => `<li>${h}</li>`).join("")}</ul>
       <div class="lab-aside-links">
         <a class="btn btn-primary" href="${proj.repo}" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
@@ -966,6 +966,7 @@
     renderLabAside(id);
     if (id === "particle-ultra") requestAnimationFrame(resizeLabCanvas);
     if (id === "mqtt-demo") startIotSim();
+    if (id === "ai-testcase-studio" && !$("#tcResults .tc-table")) genTestCases();
   }
   // 测例工坊 mock
   let tcMethod = "等价类划分";
@@ -984,7 +985,7 @@
     $$(".tc-check").forEach((c) => c.addEventListener("change", () => c.closest("tr").classList.toggle("done", c.checked)));
   }
   // 物联网模拟
-  const iot = { timer: null, running: true, hist: [[], [], []], devs: [
+  const iot = { timer: null, running: true, hist: [0,1,2].map((k)=>Array.from({length:40},(_,j)=>26+k*1.4+Math.sin(j/5+k*2)*2.2+Math.random()*0.8)), devs: [
     { id: "sensor-01", t: 26.5, h: 58 }, { id: "sensor-02", t: 28.2, h: 61 }, { id: "sensor-03", t: 24.8, h: 55 }] };
   function iotTick() {
     iot.devs.forEach((d, i) => {
@@ -994,19 +995,26 @@
       if (d.t > 30) {
         const li = document.createElement("li");
         li.textContent = `${new Date().toLocaleTimeString("zh-CN", { hour12: false })} ${d.id} 温度 ${d.t.toFixed(1)}°C 超阈值`;
-        const ul = $("#iotAlerts"); ul.prepend(li); while (ul.children.length > 6) ul.lastChild.remove();
+        const ul = $("#iotAlerts"); const em=ul.querySelector(".iot-empty"); if(em) em.remove(); ul.prepend(li); while (ul.children.length > 6) ul.lastChild.remove();
       }
     });
     $("#iotCards").innerHTML = iot.devs.map((d) => `<div class="iot-card ${d.t > 30 ? "hot" : ""}"><span class="mono">${d.id}</span><b>${d.t.toFixed(1)}°C</b><span>湿度 ${d.h.toFixed(0)}% · ${d.t > 30 ? "告警" : "在线"}</span></div>`).join("");
     const cv = $("#iotChart"), g = cv.getContext("2d"), W = cv.width, H = cv.height;
-    g.clearRect(0, 0, W, H);
-    g.strokeStyle = "rgba(239,68,68,.7)"; g.setLineDash([5, 5]); g.beginPath();
-    const y30 = H - (30 - 15) / 25 * H; g.moveTo(0, y30); g.lineTo(W, y30); g.stroke(); g.setLineDash([]);
+    const L=38,Rr=12,T=24,B=24,pw=W-L-Rr,ph=H-T-B,lo=15,hi=40;
+    const Y=(v)=>T+ph-(v-lo)/(hi-lo)*ph, X=(j)=>L+j/39*pw;
+    g.clearRect(0, 0, W, H); g.font="11px monospace";
+    [15,20,25,30,35,40].forEach((v)=>{g.strokeStyle="rgba(148,163,184,.22)";g.beginPath();g.moveTo(L,Y(v));g.lineTo(W-Rr,Y(v));g.stroke();g.fillStyle="#94a3b8";g.fillText(v+"°",6,Y(v)+4);});
+    g.fillStyle="#94a3b8";g.fillText("近 48 秒 →",W-92,H-6);
+    g.strokeStyle = "rgba(239,68,68,.85)"; g.setLineDash([5, 5]); g.beginPath();
+    g.moveTo(L, Y(30)); g.lineTo(W-Rr, Y(30)); g.stroke(); g.setLineDash([]);
+    g.fillStyle="#ef4444";g.fillText("阈值 30°C",L+4,Y(30)-5);
     ["#38bdf8", "#a78bfa", "#2dd4bf"].forEach((color, i) => {
-      g.strokeStyle = color; g.lineWidth = 2; g.beginPath();
-      iot.hist[i].forEach((v, j) => { const x = j / 39 * W, y = H - (v - 15) / 25 * H; j ? g.lineTo(x, y) : g.moveTo(x, y); });
+      g.strokeStyle = color; g.lineWidth = 2.2; g.beginPath();
+      iot.hist[i].forEach((v, j) => { j ? g.lineTo(X(j), Y(v)) : g.moveTo(X(j), Y(v)); });
       g.stroke();
+      g.fillStyle=color;g.fillRect(L+i*118,7,14,4);g.fillStyle="#cbd5e1";g.fillText(iot.devs[i].id,L+i*118+19,13);
     });
+    const ul0=$("#iotAlerts"); if(ul0 && !ul0.querySelector("li:not(.iot-empty)")) ul0.innerHTML='<li class="iot-empty">暂无告警，温度都在阈值内</li>';
   }
   function startIotSim() { if (!iot.timer) { iotTick(); iot.timer = setInterval(() => { if (iot.running) iotTick(); }, 1200); } }
 

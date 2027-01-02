@@ -9,7 +9,7 @@ import * as THREE from "./vendor/three.module.min.js";
 
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const phone = matchMedia("(max-width: 720px)").matches || matchMedia("(pointer: coarse)").matches;
-  const count = phone ? 800 : 3000;
+  const count = phone ? 180 : 520;
 
   let renderer;
   try {
@@ -54,7 +54,7 @@ import * as THREE from "./vendor/three.module.min.js";
     transparent: true,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
-    opacity: 0.9,
+    opacity: 0.48,
   });
   const stars = new THREE.Points(geometry, material);
   scene.add(stars);
@@ -64,7 +64,7 @@ import * as THREE from "./vendor/three.module.min.js";
     renderer.setClearColor(dark ? 0x070b14 : 0xe8eef2, 1);
     material.color.set(dark ? 0xd7f6ff : 0x1f5f5b);
     material.blending = dark ? THREE.AdditiveBlending : THREE.NormalBlending;
-    material.opacity = dark ? 0.92 : 0.55;
+    material.opacity = dark ? 0.48 : 0.28;
     material.needsUpdate = true;
   }
 

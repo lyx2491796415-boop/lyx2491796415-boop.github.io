@@ -1,44 +1,83 @@
-(function () {
-  const input = document.getElementById("search-input");
-  const listEl = document.getElementById("search-results");
-  const status = document.getElementById("search-status");
-  const blog = window.LYXBlog;
-  const el = blog.el;
-  let posts = [];
+;(() => {
+  var searchIndex = []
+  const searchForm = document.getElementById('search-form')
+  const searchBox = document.getElementById('searchbox')
+  const searchResults = document.getElementById('search-results')
 
-  function norm(s) {
-    return String(s || "").toLowerCase();
-  }
+  searchBox.select()
 
-  function draw(q) {
-    const query = q.trim();
-    const shown = !query ? posts : posts.filter((p) => {
-      const hay = norm([p.title, p.summary, p.category, (p.tags || []).join(" "), p.searchText].join(" "));
-      return hay.includes(norm(query));
-    });
-    listEl.replaceChildren(...(shown.length ? shown.map(blog.postCard) : [el("p", { class: "empty", text: query ? "没有找到匹配的文章。" : "输入关键词开始搜索。" })]));
-    if (status) status.textContent = query ? "找到 " + shown.length + " 篇" : "可搜索标题、摘要、标签和正文";
-  }
+  const doSearch = keyword => {
+    var results = []
+    var resultsEl = []
 
-  async function init() {
-    try {
-      const data = await blog.loadJSON("./data/posts.json");
-      posts = blog.published(data.posts || []);
-      const initial = new URLSearchParams(location.search).get("q") || "";
-      if (input) input.value = initial;
-      draw(initial);
-      input.addEventListener("input", () => {
-        const q = input.value;
-        const url = new URL(location.href);
-        if (q) url.searchParams.set("q", q);
-        else url.searchParams.delete("q");
-        history.replaceState(null, "", url);
-        draw(q);
-      });
-    } catch (err) {
-      console.error(err);
-      listEl.replaceChildren(el("p", { class: "notice", text: "搜索索引加载失败，请稍后刷新。" }));
+    for (let i = 0; i < searchIndex.length; i++) {
+      const currentItem = searchIndex[i]
+
+      if (JSON.stringify(currentItem).search(keyword) !== -1) {
+        results.push(currentItem)
+      }
+    }
+
+    if (results.length > 0) {
+      for (let i = 0; i < results.length; i++) {
+        const currentResult = results[i]
+        const currentResultEl = document.createElement('article')
+        currentResultEl.classList.add('post-list-item')
+        currentResultEl.innerHTML = `
+<a href="${currentResult.url}">
+  <div class="content">
+    ${(() => {
+      if (currentResult.categories) {
+        return `<div class="categories${
+          document.body.attributes['data-uppercase-categories'].value
+            ? ' text-uppercase'
+            : ''
+        }">${(() => {
+          let categories = ''
+          for (let i = 0; i < currentResult.categories.length; i++) {
+            const currentCategory = currentResult.categories[i]
+            categories += `<span>${currentCategory}</span>`
+          }
+          return categories
+        })()}</div>`
+      } else {
+        return ''
+      }
+    })()}
+    <div class="title">${currentResult.title}</div>
+  </div>
+</a>
+`
+        resultsEl.push(currentResultEl)
+      }
+    } else {
+      const el = document.createElement('div')
+      el.className = 'no-results'
+      el.innerHTML = 'No results found.'
+      resultsEl.push(el)
+    }
+
+    searchResults.innerHTML = ''
+    for (let i = 0; i < resultsEl.length; i++) {
+      const element = resultsEl[i]
+      searchResults.appendChild(element)
     }
   }
-  init();
-})();
+
+  searchForm.addEventListener('submit', ev => {
+    ev.preventDefault()
+    if (searchIndex != '') {
+      doSearch(searchBox.value)
+    } else {
+      fetch(
+        document.body.attributes['data-config-root'].value +
+          document.body.attributes['data-search-path'].value,
+      )
+        .then(res => res.json())
+        .then(data => {
+          searchIndex = data
+          doSearch(searchBox.value)
+        })
+    }
+  })
+})()

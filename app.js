@@ -1003,7 +1003,7 @@
       }
 
       // 点击空白背景发射流星
-      if (!e.target.closest("button, a, input, select, .corner-frame, .topbar-inner, .statusbar, .mobile-tabbar, .modal, #rightside, #live2d-widget, #live2dcanvas")) {
+      if (!e.target.closest("button, a, input, select, .corner-frame, .topbar-inner, .statusbar, .mobile-tabbar, .modal, #rightside, .pet")) {
         spawnMeteor(e.clientX, e.clientY);
       }
     });
@@ -1181,6 +1181,45 @@
     });
   }
 
+  function initPet() {
+    const pet = $("#pet");
+    const img = $("#petImg");
+    const bubble = $("#petBubble");
+    if (!pet || !img || !bubble) return;
+
+    const lines = ["汪。", "看我。", "别戳脸。", "爪子给你。"];
+    let i = 0;
+    let timer = null;
+
+    window.addEventListener("mousemove", (e) => {
+      const r = img.getBoundingClientRect();
+      if (!r.width) return;
+      const dx = (e.clientX - (r.left + r.width * 0.62)) / 260;
+      const dy = (e.clientY - (r.top + r.height * 0.42)) / 280;
+      const cx = Math.max(-1, Math.min(1, dx));
+      const cy = Math.max(-1, Math.min(1, dy));
+      img.style.transform = `translate(${cx * 14}px, ${cy * 8}px) rotate(${cx * 8}deg)`;
+    });
+
+    img.addEventListener("click", (e) => {
+      const r = img.getBoundingClientRect();
+      const onPaw = e.clientX < r.left + r.width * 0.48 && e.clientY > r.top + r.height * 0.42;
+      bubble.hidden = false;
+      bubble.textContent = onPaw ? "汪，拍到了。" : lines[i % lines.length];
+      if (!onPaw) i += 1;
+      clearTimeout(timer);
+      timer = setTimeout(() => { bubble.hidden = true; }, 1600);
+      pet.animate(
+        [
+          { transform: "translateY(0) rotate(0deg)" },
+          { transform: "translateY(-18px) rotate(-3deg)" },
+          { transform: "translateY(0) rotate(0deg)" }
+        ],
+        { duration: 420, easing: "cubic-bezier(.2,.8,.2,1)" }
+      );
+    });
+  }
+
   // ---------------- 启动 ----------------
   function init() {
     applyTheme(state.theme);
@@ -1191,6 +1230,7 @@
     updateBoundaryValues();
     bindEvents();
     initRightside();
+    initPet();
     startTypewriter();
     startClock();
     resizeAmbient();

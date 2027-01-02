@@ -4,7 +4,7 @@
   "role": "AI 实践型大学生",
   "siteTitle": "痞帅 · AI 实践与作品集",
   "description": "痞帅的个人网站：AI 实践型大学生，关注 AI 工具与 Agent、软件测试、前端开发、物联网（IoT）和数码产品。这里展示 GitHub 作品集和 AI 实测文章。",
-  "intro": "在校大学生，平时主要做 AI 工具与 Agent 实践、软件测试、Vue 前端和物联网小项目，也常折腾数码产品。这里放我写过能跑的代码和实践记录，平时在 X（@LYXhwx）和 GitHub（lyx2491796415-boop）更新。",
+  "intro": "平时主要做 AI 工具与 Agent 实践、软件测试、Vue 前端和物联网小项目，也常折腾数码产品。这里放我写过能跑的代码和实践记录。",
   "focus": [
     "AI 工具与 Agent",
     "软件测试",
@@ -18,12 +18,6 @@
       "label": "GitHub",
       "handle": "lyx2491796415-boop",
       "url": "https://github.com/lyx2491796415-boop"
-    },
-    {
-      "id": "x",
-      "label": "X",
-      "handle": "@LYXhwx",
-      "url": "https://x.com/LYXhwx"
     }
   ],
   "headline": "写代码、跑测试，也折腾 AI 工具和物联网。"

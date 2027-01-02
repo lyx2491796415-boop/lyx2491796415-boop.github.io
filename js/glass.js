@@ -308,18 +308,18 @@
     scene.height = h;
     const dark = root.dataset.theme === "dark";
     sctx.setTransform(1, 0, 0, 1, 0, 0);
-    sctx.fillStyle = dark ? "#101214" : "#f7f4ee";
+    sctx.fillStyle = dark ? "#070b14" : "#eef2f4";
     sctx.fillRect(0, 0, w, h);
     if (!dark) {
       const vg = sctx.createLinearGradient(0, 0, 0, h);
-      vg.addColorStop(0, "#f7f4ee");
-      vg.addColorStop(1, "#e6dfd2");
+      vg.addColorStop(0, "#eef2f4");
+      vg.addColorStop(1, "#d9e3e6");
       sctx.fillStyle = vg;
       sctx.fillRect(0, 0, w, h);
     }
     const blobs = dark
-      ? [[w * 0.96, -0.1 * h, 640, "#2f6f68"], [-0.12 * w, 0.08 * h, 560, "#6a4a28"]]
-      : [[w * 1.08, -0.3 * h, 560, "#7dccc3"], [-0.18 * w, -0.1 * h, 520, "#f2d39a"], [w * 0.5, h * 1.15, 700, "rgba(31,95,91,0.28)"]];
+      ? [[w * 0.96, -0.1 * h, 640, "#1b4f5c"], [-0.12 * w, 0.08 * h, 560, "#16324a"]]
+      : [[w * 1.08, -0.3 * h, 560, "#7dccc3"], [-0.18 * w, -0.1 * h, 520, "#9fd4e0"], [w * 0.5, h * 1.15, 700, "rgba(31,95,91,0.22)"]];
     for (const [x, y, rad, color] of blobs) {
       const g = sctx.createRadialGradient(x, y, rad * 0.3, x, y, rad);
       g.addColorStop(0, color);
@@ -328,8 +328,8 @@
       sctx.fillStyle = g;
       sctx.fillRect(0, 0, w, h);
     }
-    sctx.fillStyle = dark ? "#1b1e20" : "#fffcf8";
-    document.querySelectorAll(".project-card, .post-card, .link-card, .hero-panel, .template-item").forEach((el) => {
+    sctx.fillStyle = dark ? "#121820" : "#f7fbfc";
+    document.querySelectorAll(".project-card, .post-card, .link-card, .hero-panel, .template-item, .hud-card").forEach((el) => {
       const r = el.getBoundingClientRect();
       if (r.bottom < -40 || r.top > innerHeight + 40) return;
       const rad = 18;

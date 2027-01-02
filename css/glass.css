@@ -102,7 +102,7 @@ body::before {
 
 .site-header {
   position: sticky;
-  top: 12px;
+  top: max(12px, env(safe-area-inset-top));
   width: min(1080px, calc(100% - 28px));
   margin: 12px auto 0;
   border-radius: 28px;
@@ -428,7 +428,7 @@ html.lg-webgl .btn.is-hot:not(:active):not(.is-pressed) { --press: 1.045; }
 @keyframes lg-beam { to { --beam: 360deg; } }
 
 .tabbar {
-  display: flex;
+  display: none;
   position: fixed;
   z-index: 60;
   left: 50%;
@@ -515,13 +515,21 @@ html.lg-webgl .tabbar::before,
 html.lg-webgl .tabbar::after { content: none; }
 html.lg-webgl .tab-lens { background: transparent; box-shadow: none; }
 
-body { padding-bottom: calc(88px + env(safe-area-inset-bottom)); }
+body { padding-bottom: 0; }
 @media (max-width: 720px) {
   .tabbar { display: flex; }
-  body { padding-bottom: calc(86px + env(safe-area-inset-bottom)); }
+  body { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
   .site-nav { display: none; }
   .brand-text { display: inline; max-width: 160px; opacity: 1; }
   .site-header.is-compact .brand-text { max-width: 160px; opacity: 1; }
+}
+.tabbar {
+  transition: transform 0.28s ease, opacity 0.28s ease;
+}
+.tabbar.is-hidden {
+  transform: translateX(-50%) translateY(calc(120% + env(safe-area-inset-bottom)));
+  opacity: 0;
+  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

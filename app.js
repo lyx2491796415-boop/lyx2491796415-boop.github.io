@@ -230,15 +230,15 @@
 
   function initAmbientParticles() {
     ambientParticles.length = 0;
-    const count = Math.min(72, Math.floor((window.innerWidth * window.innerHeight) / 18000));
+    const count = Math.min(170, Math.floor((window.innerWidth * window.innerHeight) / 9000));
     for (let i = 0; i < count; i++) {
       ambientParticles.push({
         x: Math.random() * window.innerWidth,
         y: Math.random() * window.innerHeight,
         vx: (Math.random() - 0.5) * 0.32,
         vy: (Math.random() - 0.5) * 0.32,
-        r: Math.random() * 1.9 + 0.7,
-        alpha: Math.random() * 0.45 + 0.18
+        r: Math.random() * 2.8 + 1.6,
+        alpha: Math.random() * 0.5 + 0.45
       });
     }
   }
@@ -290,19 +290,32 @@
       const dx = pt.x - pointer.x;
       const dy = pt.y - pointer.y;
       const dist = Math.hypot(dx, dy);
-      if (dist < 130 && dist > 1) {
-        aCtx.strokeStyle = `rgba(${p}, ${(1 - dist / 130) * 0.28})`;
-        aCtx.lineWidth = 0.8;
+      if (dist < 230 && dist > 1) {
+        aCtx.strokeStyle = `rgba(${p}, ${(1 - dist / 230) * 0.75})`;
+        aCtx.lineWidth = 1.9;
         aCtx.beginPath();
         aCtx.moveTo(pt.x, pt.y);
         aCtx.lineTo(pointer.x, pointer.y);
         aCtx.stroke();
       }
 
-      aCtx.fillStyle = `rgba(${p}, ${pt.alpha})`;
+      for (let j = i + 1; j < ambientParticles.length; j++) {
+        const q = ambientParticles[j];
+        const ddx = pt.x - q.x, ddy = pt.y - q.y;
+        const dd = Math.hypot(ddx, ddy);
+        if (dd < 120) {
+          aCtx.strokeStyle = `rgba(${p}, ${(1 - dd / 120) * 0.30})`;
+          aCtx.lineWidth = 1.1;
+          aCtx.beginPath(); aCtx.moveTo(pt.x, pt.y); aCtx.lineTo(q.x, q.y); aCtx.stroke();
+        }
+      }
+      aCtx.shadowColor = `rgba(${p}, 0.9)`;
+      aCtx.shadowBlur = dist < 230 ? 14 : 7;
+      aCtx.fillStyle = `rgba(${p}, ${Math.min(1, pt.alpha + (dist < 230 ? 0.35 : 0))})`;
       aCtx.beginPath();
-      aCtx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+      aCtx.arc(pt.x, pt.y, dist < 230 ? pt.r * 1.45 : pt.r, 0, Math.PI * 2);
       aCtx.fill();
+      aCtx.shadowBlur = 0;
     }
 
     for (let i = meteors.length - 1; i >= 0; i--) {

@@ -440,3 +440,91 @@ main, .site-footer { position: relative; z-index: 2; }
 @media (prefers-reduced-transparency: reduce) {
   body::after { display: none; }
 }
+
+body::after { opacity: 0.08; }
+.hud-card::before,
+.project-card::before,
+.post-card::before,
+.link-card::before,
+.archive-year::before,
+.search-box::before,
+.page-post #post-article::before { display: none; }
+
+.hero-cine {
+  min-height: 100svh;
+  padding: calc(108px + env(safe-area-inset-top)) 4vw 28px;
+  align-items: stretch;
+}
+.hero-clock {
+  position: absolute;
+  top: calc(96px + env(safe-area-inset-top));
+  right: 4vw;
+  left: auto;
+  align-items: flex-end;
+}
+.hero-clock-time { font-size: clamp(1.6rem, 3vw, 2.4rem); }
+.stage {
+  display: grid;
+  grid-template-columns: minmax(260px, 0.78fr) minmax(0, 1.22fr);
+  gap: 36px 48px;
+  align-items: center;
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  min-height: calc(100svh - 160px);
+  padding: 24px 0 120px;
+}
+.hero-center {
+  margin: 0;
+  max-width: none;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 18px;
+}
+.hero-name { letter-spacing: 0.04em; }
+.stage-story-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.stage-story .section-kicker { margin: 0; }
+.stage-story .blog-toolbar { margin: 0; }
+.stage-story .post-card-lead {
+  padding: 28px 28px 24px;
+  background: color-mix(in srgb, var(--surface) 78%, transparent);
+  backdrop-filter: blur(16px);
+}
+.stage-story .post-card-lead h3 {
+  font-size: clamp(1.35rem, 2vw, 1.85rem);
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+.project-tier-featured .project-card { border-top: 0; }
+.project-tier-featured .project-card h3 { font-size: 1.35rem; letter-spacing: -0.02em; }
+
+.hero-cine .orbit-dock {
+  position: absolute;
+  left: max(18px, env(safe-area-inset-left));
+  bottom: 22px;
+  width: 168px;
+  height: 168px;
+}
+
+@media (max-width: 860px) {
+  .stage {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding-bottom: 24px;
+  }
+  .hero-center { align-items: center; text-align: center; }
+  .hero-clock { position: static; align-items: center; margin-bottom: 8px; }
+  .hero-cine { min-height: 0; }
+  .hero-cine .orbit-dock {
+    position: relative;
+    left: auto;
+    bottom: auto;
+    margin: 18px auto 0;
+  }
+}

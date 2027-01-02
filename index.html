@@ -29,7 +29,7 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./css/style.css">
   <link rel="stylesheet" href="./css/glass.css?v=2.2">
-  <link rel="stylesheet" href="./css/blog.css?v=4">
+  <link rel="stylesheet" href="./css/blog.css?v=5">
   <link rel="stylesheet" href="./css/orbit.css?v=3">
   <link rel="stylesheet" href="./css/avatar.css?v=2">
   <script>
@@ -73,77 +73,85 @@
         <time class="hero-clock-date" data-clock-date></time>
         <time class="hero-clock-time" data-clock-time></time>
       </div>
-      <div class="hero-center">
-        <button class="avatar-flip" type="button" aria-label="痞帅的头像，悬停或点击后方块向外翻转">
-          <span class="avatar-stage" data-src="./assets/avatar.jpg"></span>
-          <span class="avatar-caption"><strong>痞帅</strong><small>AI 实践</small></span>
-        </button>
-        <div class="hero-copy">
-          <p class="hero-greeting" data-greeting>你好，</p>
-          <h1 class="hero-name" id="hero-title" data-profile="name">痞帅</h1>
-          <p class="hero-line"><span data-profile="headline">写代码、跑测试，也折腾 AI 工具和物联网。</span><span class="caret" aria-hidden="true"></span></p>
-          <p class="hero-tally" data-tally></p>
-        </div>
-      </div>
-      <a class="hero-scroll" href="#posts">
-        <span>下滑查看</span>
-        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 6l5 5 5-5"/></svg>
-      </a>
-    </section>
-
-    <section class="section" id="posts" aria-labelledby="posts-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">Notes</p>
-            <h2 id="posts-title">文章</h2>
-            <p class="section-desc">AI 工具、软件测试与项目实践的记录和复盘。</p>
+      <div class="stage">
+        <div class="hero-center">
+          <button class="avatar-flip" type="button" aria-label="痞帅的头像，悬停或点击后方块向外翻转">
+            <span class="avatar-stage" data-src="./assets/avatar.jpg"></span>
+            <span class="avatar-caption"><strong>痞帅</strong><small>AI 实践</small></span>
+          </button>
+          <div class="hero-copy">
+            <p class="hero-greeting" data-greeting>你好，</p>
+            <h1 class="hero-name" id="hero-title" data-profile="name">痞帅</h1>
+            <p class="hero-line"><span data-profile="headline">写代码、跑测试，也折腾 AI 工具和物联网。</span><span class="caret" aria-hidden="true"></span></p>
+            <p class="hero-tally" data-tally>1 篇记录 · 6 个仓库</p>
           </div>
-          <div class="filter-tabs" role="group" aria-label="按分类筛选文章" id="post-filters"></div>
         </div>
-        <div class="blog-toolbar">
-          <a class="btn" href="./archive.html">归档</a>
-          <a class="btn" href="./tags.html">标签</a>
-          <a class="btn" href="./search.html">搜索</a>
-        </div>
-        <div class="post-list" id="post-list">
-          <article class="post-card hud-card post-card-lead">
-            <div class="post-card-body">
-              <div class="post-meta">
-                <span class="post-category">项目复盘</span>
-                <time datetime="2026-12-26">2026-12-26</time>
-                <span class="post-readtime">约 2 分钟</span>
-              </div>
-              <h3><a href="./post.html?slug=ai-testcase-studio-review">测例工坊（AI Testcase Studio）：把功能需求变成可复核测试用例的本地工作台</a></h3>
-              <p class="post-summary">用 Flask、SQLite 和阿里云百炼搭建的本地测试工作台：按四种经典测试方法生成并人工复核测试用例、导出 Excel 友好的 CSV，并支持轻量 HTTP 接口测试。</p>
-              <ul class="tag-list" aria-label="标签">
-                <li><a href="./tags.html?tag=%E8%BD%AF%E4%BB%B6%E6%B5%8B%E8%AF%95">#软件测试</a></li>
-                <li><a href="./tags.html?tag=Python">#Python</a></li>
-                <li><a href="./tags.html?tag=Flask">#Flask</a></li>
-                <li><a href="./tags.html?tag=AI%20%E5%B7%A5%E5%85%B7">#AI 工具</a></li>
-              </ul>
+        <div class="stage-story" id="posts">
+          <div class="stage-story-head">
+            <p class="section-kicker">最新</p>
+            <div class="blog-toolbar">
+              <a class="btn" href="./archive.html">归档</a>
+              <a class="btn" href="./tags.html">标签</a>
+              <a class="btn" href="./search.html">搜索</a>
             </div>
-            <span class="post-read" aria-hidden="true">阅读全文 <span>→</span></span>
-          </article>
+          </div>
+          <div class="post-list" id="post-list">
+            <article class="post-card hud-card post-card-lead">
+              <div class="post-card-body">
+                <div class="post-meta">
+                  <span class="post-category">项目复盘</span>
+                  <time datetime="2026-12-26">2026-12-26</time>
+                  <span class="post-readtime">约 2 分钟</span>
+                </div>
+                <h3><a href="./post.html?slug=ai-testcase-studio-review">测例工坊（AI Testcase Studio）：把功能需求变成可复核测试用例的本地工作台</a></h3>
+                <p class="post-summary">用 Flask、SQLite 和阿里云百炼搭建的本地测试工作台：按四种经典测试方法生成并人工复核测试用例、导出 Excel 友好的 CSV，并支持轻量 HTTP 接口测试。</p>
+                <ul class="tag-list" aria-label="标签">
+                  <li><a href="./tags.html?tag=%E8%BD%AF%E4%BB%B6%E6%B5%8B%E8%AF%95">#软件测试</a></li>
+                  <li><a href="./tags.html?tag=Python">#Python</a></li>
+                  <li><a href="./tags.html?tag=Flask">#Flask</a></li>
+                  <li><a href="./tags.html?tag=AI%20%E5%B7%A5%E5%85%B7">#AI 工具</a></li>
+                </ul>
+              </div>
+              <span class="post-read" aria-hidden="true">阅读全文 <span>→</span></span>
+            </article>
+          </div>
+          <details class="template-fold" id="post-templates" hidden>
+            <summary>
+              <span class="template-fold-title">写作模板（尚未进行本机实测）</span>
+              <span class="template-fold-count" id="template-count"></span>
+            </summary>
+            <div class="post-list template-list" id="template-list"></div>
+          </details>
         </div>
-        <details class="template-fold" id="post-templates" hidden>
-          <summary>
-            <span class="template-fold-title">写作模板（尚未进行本机实测）</span>
-            <span class="template-fold-count" id="template-count"></span>
-          </summary>
-          <div class="post-list template-list" id="template-list"></div>
-        </details>
-        <noscript><p class="notice">文章列表需要启用 JavaScript。</p></noscript>
       </div>
+      <aside class="orbit-dock" aria-label="作品轮盘">
+        <p class="orbit-hint">拖动旋转</p>
+        <div class="orbit-disc">
+          <canvas aria-hidden="true"></canvas>
+          <button class="orbit-core" type="button" aria-label="打开当前作品">
+            <span class="orbit-kicker">作品</span>
+            <span class="orbit-name">测例</span>
+          </button>
+          <button class="orbit-fold" type="button" aria-label="收起轮盘">–</button>
+        </div>
+        <button class="orbit-gem" type="button" aria-label="展开作品轮盘">盘</button>
+        <article class="orbit-card" hidden>
+          <p class="orbit-card-kicker">仓库</p>
+          <h2 class="orbit-card-title"></h2>
+          <p class="orbit-card-text"></p>
+          <a class="orbit-card-link" href="https://github.com/lyx2491796415-boop" target="_blank" rel="noopener noreferrer">打开仓库</a>
+          <button class="orbit-card-x" type="button" aria-label="关闭">×</button>
+        </article>
+      </aside>
     </section>
 
     <section class="section section-alt" id="projects" aria-labelledby="projects-title">
       <div class="container">
         <div class="section-head">
           <div>
-            <p class="section-kicker">Portfolio</p>
-            <h2 id="projects-title">GitHub 作品集</h2>
-            <p class="section-desc">介绍来自各仓库的 README 或源码。「最近推送」是最后一次推送代码的日期。</p>
+            <p class="section-kicker">仓库</p>
+            <h2 id="projects-title">作品</h2>
+            <p class="section-desc">介绍来自各仓库的说明或源码。日期是最后一次推送。</p>
           </div>
           <div class="filter-tabs" role="group" aria-label="按主要语言筛选作品" id="project-filters"></div>
         </div>
@@ -167,26 +175,6 @@
       </nav>
     </div>
   </footer>
-
-  <aside class="orbit-dock" aria-label="作品轮盘">
-    <p class="orbit-hint">拖动旋转</p>
-    <div class="orbit-disc">
-      <canvas aria-hidden="true"></canvas>
-      <button class="orbit-core" type="button" aria-label="打开当前作品">
-        <span class="orbit-kicker">作品</span>
-        <span class="orbit-name">测例</span>
-      </button>
-      <button class="orbit-fold" type="button" aria-label="收起轮盘">–</button>
-    </div>
-    <button class="orbit-gem" type="button" aria-label="展开作品轮盘">盘</button>
-    <article class="orbit-card" hidden>
-      <p class="orbit-card-kicker">仓库</p>
-      <h2 class="orbit-card-title"></h2>
-      <p class="orbit-card-text"></p>
-      <a class="orbit-card-link" href="https://github.com/lyx2491796415-boop" target="_blank" rel="noopener noreferrer">打开仓库</a>
-      <button class="orbit-card-x" type="button" aria-label="关闭">×</button>
-    </article>
-  </aside>
 
   <nav class="tabbar" aria-label="页面分区">
     <span class="tab-lens" aria-hidden="true"></span>

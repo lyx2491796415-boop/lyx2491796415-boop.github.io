@@ -1,207 +1,432 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="blueprint">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>痞帅 · AI 实践与作品集</title>
-  <meta name="description" content="痞帅的个人网站：AI 实践型大学生，关注 AI 工具与 Agent、软件测试、前端开发、物联网（IoT）和数码产品。这里展示 GitHub 作品集和 AI 实测文章。">
-  <meta name="author" content="痞帅">
-  <meta name="theme-color" content="#eef2f4">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="zh_CN">
-  <meta property="og:site_name" content="痞帅 · AI 实践与作品集">
-  <meta property="og:title" content="痞帅 · AI 实践与作品集">
-  <meta property="og:description" content="AI 实践型大学生 痞帅的个人网站：GitHub 作品集与 AI 实测文章。">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:creator" content="@LYXhwx">
-  <link rel="canonical" href="https://lyx2491796415-boop.github.io/">
-  <meta property="og:url" content="https://lyx2491796415-boop.github.io/">
-  <link rel="alternate" type="application/rss+xml" title="痞帅文章" href="./feed.xml">
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "痞帅",
-    "url": "https://lyx2491796415-boop.github.io/",
-    "sameAs": ["https://github.com/lyx2491796415-boop"]
-  }
-  </script>
-  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./css/style.css">
-  <link rel="stylesheet" href="./css/glass.css?v=2.2">
-  <link rel="stylesheet" href="./css/blog.css?v=5">
-  <link rel="stylesheet" href="./css/orbit.css?v=3">
-  <link rel="stylesheet" href="./css/avatar.css?v=2">
-  <script>
-    try {
-      var saved = localStorage.getItem("lyx-theme");
-      var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
-      if (dark) document.documentElement.dataset.theme = "dark";
-    } catch (e) {}
-  </script>
+  <meta name="description" content="写代码、跑测试，也折腾 AI 工具和物联网。痞帅的个人技术博客与开源作品集。" />
+  <meta property="og:title" content="痞帅 · AI 实践与作品集" />
+  <meta property="og:description" content="AI 测试用例工作台 · 无硬件 MQTT 监控 · 十万粒子交互宇宙" />
+  <link rel="alternate" type="application/rss+xml" title="痞帅 · AI 实践与作品集" href="./feed.xml" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='800' font-size='26' fill='white'%3EPS%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <canvas id="starfield" aria-hidden="true"></canvas>
-  <a class="skip-link" href="#main">跳到主要内容</a>
+  <!-- 顶部滚动阅读进度条 -->
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="./index.html" aria-label="痞帅首页">
-        <span class="brand-mark" aria-hidden="true">LY</span>
-        <span class="brand-text">痞帅<span class="brand-sub"> · AI 实践</span></span>
-      </a>
-      <nav class="site-nav" aria-label="主导航">
-        <a href="#home">首页</a>
-        <a href="#posts">文章</a>
-        <a href="./archive.html">归档</a>
-        <a href="./tags.html">标签</a>
-        <a href="#projects">作品集</a>
-      </nav>
-      <a class="header-search" href="./search.html" aria-label="搜索文章">
-        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M11 18a7 7 0 1 0 0-14 7 7 0 0 0 0 14Zm9 2-4-4"/></svg>
-      </a>
-      <button class="theme-toggle" type="button" aria-label="切换到深色模式" aria-pressed="false">
-        <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
+  <!-- 背景交互画布（网格粒子 + 点击放流星） -->
+  <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- 开场共鸣加载动画（可点击跳过、可重播） -->
+  <div id="bootOverlay" class="boot-overlay" role="dialog" aria-label="站点加载动画">
+    <div class="boot-card">
+      <div class="boot-kicker">PISHUAI // AI PRACTICE TERMINAL</div>
+      <div class="boot-brand">PS <span>痞帅</span></div>
+      <div class="boot-wave" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="boot-meta">
+        <span id="bootLabel">SYSTEM SYNCHRONIZING</span>
+        <span id="bootPercent" class="mono">000%</span>
+      </div>
+      <div class="boot-track"><div id="bootBar" class="boot-bar"></div></div>
+      <button id="bootSkip" class="boot-skip" type="button">点击任意位置跳过 · CLICK TO SKIP</button>
+    </div>
+  </div>
+
+  <!-- 顶部命令导航栏 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" type="button" data-nav="overview" aria-label="返回总览">
+        <span class="brand-mark">PS</span>
+        <span class="brand-text">
+          <strong>痞帅</strong>
+          <small class="mono">AI LAB</small>
+        </span>
       </button>
+
+      <nav class="nav-links" aria-label="主导航">
+        <button type="button" class="nav-item active" data-nav="overview">总览</button>
+        <button type="button" class="nav-item" data-nav="intel">文章档案</button>
+        <button type="button" class="nav-item" data-nav="projects">作品集</button>
+        <button type="button" class="nav-item" data-nav="toolbox">知识工具</button>
+        <button type="button" class="nav-item" data-nav="lab">实验终端</button>
+        <button type="button" class="nav-item" data-nav="about">关于我</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button id="cmdTrigger" class="cmd-btn" type="button" title="打开命令面板 (Ctrl+K)">
+          <span class="cmd-icon">⌕</span>
+          <span class="cmd-text">搜索 / 命令</span>
+          <kbd>⌘K</kbd>
+        </button>
+
+        <div class="palette-wrap">
+          <button id="paletteTrigger" class="palette-trigger" type="button" title="切换外观配色（16 套主题）" aria-expanded="false" aria-haspopup="dialog">
+            <span id="paletteTriggerSwatch" class="palette-trigger-dot"></span>
+            <span class="palette-trigger-label">外观</span>
+          </button>
+          <div id="palettePopover" class="palette-popover corner-frame" role="dialog" aria-label="外观配色">
+            <div class="palette-pop-head">
+              <span class="mono">PALETTE · <span id="paletteActiveName">蓝图</span></span>
+              <button id="paletteResetBtn" class="palette-reset mono" type="button">恢复默认</button>
+            </div>
+            <div class="palette-group-label mono">LIGHT · 浅色主题 (8)</div>
+            <div id="paletteLightGrid" class="palette-grid"></div>
+            <div class="palette-group-label mono" style="margin-top:0.65rem;">DARK · 深色主题 (8)</div>
+            <div id="paletteDarkGrid" class="palette-grid"></div>
+          </div>
+        </div>
+
+        <button id="fullscreenBtn" class="icon-btn" type="button" title="切换全屏" aria-label="切换全屏">⛶</button>
+      </div>
     </div>
   </header>
 
-  <main id="main">
-    <section class="hero-cine" id="home" aria-labelledby="hero-title">
-      <div class="hero-clock">
-        <time class="hero-clock-date" data-clock-date></time>
-        <time class="hero-clock-time" data-clock-time></time>
-      </div>
-      <div class="stage">
-        <div class="hero-center">
-          <button class="avatar-flip" type="button" aria-label="痞帅的头像，悬停或点击后方块向外翻转">
-            <span class="avatar-stage" data-src="./assets/avatar.jpg"></span>
-            <span class="avatar-caption"><strong>痞帅</strong><small>AI 实践</small></span>
-          </button>
-          <div class="hero-copy">
-            <p class="hero-greeting" data-greeting>你好，</p>
-            <h1 class="hero-name" id="hero-title" data-profile="name">痞帅</h1>
-            <p class="hero-line"><span data-profile="headline">写代码、跑测试，也折腾 AI 工具和物联网。</span><span class="caret" aria-hidden="true"></span></p>
-            <p class="hero-tally" data-tally>1 篇记录 · 6 个仓库</p>
+  <!-- 主内容区 -->
+  <main class="shell">
+    <!-- 01 总览 -->
+    <section id="view-overview" class="view active" aria-label="总览">
+      <div class="hero-grid">
+        <!-- 左侧操作员名片（裁切角标 + 星轨圆环头像） -->
+        <aside class="operator-card corner-frame">
+          <div class="operator-head mono">
+            <span>OPERATOR // PISHUAI</span>
+            <span class="live-dot">ONLINE</span>
           </div>
-        </div>
-        <div class="stage-story" id="posts">
-          <div class="stage-story-head">
-            <p class="section-kicker">最新</p>
-            <div class="blog-toolbar">
-              <a class="btn" href="./archive.html">归档</a>
-              <a class="btn" href="./tags.html">标签</a>
-              <a class="btn" href="./search.html">搜索</a>
+
+          <div class="avatar-orbit-wrap">
+            <div class="orbit-ring ring-outer"></div>
+            <div class="orbit-ring ring-inner"></div>
+            <span class="orbit-sat sat-1"></span>
+            <span class="orbit-sat sat-2"></span>
+            <button id="avatarPulseBtn" class="avatar-core" type="button" title="点击发射星光脉冲">
+              <img src="./assets/avatar.jpg" alt="痞帅头像" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+              <span class="avatar-fallback" style="display:none;">PS</span>
+            </button>
+          </div>
+
+          <div class="operator-identity">
+            <h2 id="profileGreeting">晚上好，痞帅</h2>
+            <p class="mono operator-role" id="profileSubtitle"></p>
+            <p class="operator-bio" id="profileBio"></p>
+          </div>
+
+          <div class="stats-grid" id="heroStats"></div>
+
+          <div class="operator-meta mono">
+            <span id="profileCoords"></span>
+            <span>轻点空白放流星</span>
+          </div>
+
+          <div class="operator-actions">
+            <a id="githubProfileLink" class="btn btn-primary" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            <button id="copyEmailBtnHero" class="btn btn-ghost" type="button">复制邮箱</button>
+          </div>
+        </aside>
+
+        <!-- 右侧主视觉 -->
+        <div class="hero-main">
+          <div class="hero-banner corner-frame">
+            <div class="hero-slash" aria-hidden="true"></div>
+            <div class="hero-eyebrow mono">
+              <span class="pulse-badge">AI · QA · IOT</span>
+              <span>INDEX 2027.01</span>
+            </div>
+            <h1 class="hero-title">
+              <span id="typewriterText"></span><span class="caret" aria-hidden="true">_</span>
+            </h1>
+            <p class="hero-sub">
+              不堆花架子，专注做真正能跑起来的工具：AI 测试用例工作台、无硬件物联网监控平台，以及高帧率浏览器粒子宇宙。
+            </p>
+
+            <!-- 内联快速搜索框 -->
+            <div class="hero-search-wrap">
+              <span class="hero-search-icon">⌕</span>
+              <input id="heroSearchInput" type="search" placeholder="搜索文章、项目、技术栈或标签…（回车直达 / ⌘K 全局命令）" autocomplete="off" />
+              <button id="heroSearchClear" type="button" class="hero-search-clear" aria-label="清空搜索">×</button>
+            </div>
+
+            <div class="hero-cta-row">
+              <button type="button" class="btn btn-primary" data-nav="projects">探索代表作品 →</button>
+              <button type="button" class="btn btn-outline" data-nav="lab">进入粒子实验终端 ✦</button>
+              <button type="button" class="btn btn-ghost" data-nav="intel">文章档案</button>
             </div>
           </div>
-          <div class="post-list" id="post-list">
-            <article class="post-card hud-card post-card-lead">
-              <div class="post-card-body">
-                <div class="post-meta">
-                  <span class="post-category">项目复盘</span>
-                  <time datetime="2026-12-26">2026-12-26</time>
-                  <span class="post-readtime">约 2 分钟</span>
-                </div>
-                <h3><a href="./post.html?slug=ai-testcase-studio-review">测例工坊（AI Testcase Studio）：把功能需求变成可复核测试用例的本地工作台</a></h3>
-                <p class="post-summary">用 Flask、SQLite 和阿里云百炼搭建的本地测试工作台：按四种经典测试方法生成并人工复核测试用例、导出 Excel 友好的 CSV，并支持轻量 HTTP 接口测试。</p>
-                <ul class="tag-list" aria-label="标签">
-                  <li><a href="./tags.html?tag=%E8%BD%AF%E4%BB%B6%E6%B5%8B%E8%AF%95">#软件测试</a></li>
-                  <li><a href="./tags.html?tag=Python">#Python</a></li>
-                  <li><a href="./tags.html?tag=Flask">#Flask</a></li>
-                  <li><a href="./tags.html?tag=AI%20%E5%B7%A5%E5%85%B7">#AI 工具</a></li>
-                </ul>
-              </div>
-              <span class="post-read" aria-hidden="true">阅读全文 <span>→</span></span>
-            </article>
-          </div>
-          <details class="template-fold" id="post-templates" hidden>
-            <summary>
-              <span class="template-fold-title">写作模板（尚未进行本机实测）</span>
-              <span class="template-fold-count" id="template-count"></span>
-            </summary>
-            <div class="post-list template-list" id="template-list"></div>
-          </details>
+
+          <!-- 精选旗舰项目卡片 -->
+          <div id="flagshipCard" class="flagship-card corner-frame"></div>
         </div>
       </div>
-      <aside class="orbit-dock" aria-label="作品轮盘">
-        <p class="orbit-hint">拖动旋转</p>
-        <div class="orbit-disc">
-          <canvas aria-hidden="true"></canvas>
-          <button class="orbit-core" type="button" aria-label="打开当前作品">
-            <span class="orbit-kicker">作品</span>
-            <span class="orbit-name">测例</span>
-          </button>
-          <button class="orbit-fold" type="button" aria-label="收起轮盘">–</button>
+
+      <!-- 极客高对比滚动跑马灯 -->
+      <div class="marquee-strip" aria-hidden="true">
+        <div class="marquee-track" id="marqueeTrack"></div>
+      </div>
+
+      <!-- 总览下方的快速预览双栏 -->
+      <div class="overview-split">
+        <div class="panel corner-frame">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow mono">LATEST ARCHIVE // 01</span>
+              <h3>最新技术记录</h3>
+            </div>
+            <button type="button" class="link-btn" data-nav="intel">全部档案 →</button>
+          </div>
+          <div id="overviewArticles" class="compact-list"></div>
         </div>
-        <button class="orbit-gem" type="button" aria-label="展开作品轮盘">盘</button>
-        <article class="orbit-card" hidden>
-          <p class="orbit-card-kicker">仓库</p>
-          <h2 class="orbit-card-title"></h2>
-          <p class="orbit-card-text"></p>
-          <a class="orbit-card-link" href="https://github.com/lyx2491796415-boop" target="_blank" rel="noopener noreferrer">打开仓库</a>
-          <button class="orbit-card-x" type="button" aria-label="关闭">×</button>
-        </article>
-      </aside>
+
+        <div class="panel corner-frame">
+          <div class="panel-head">
+            <div>
+              <span class="eyebrow mono">KNOWLEDGE MAP // 02</span>
+              <h3>核心知识地图</h3>
+            </div>
+            <button type="button" class="link-btn" data-nav="toolbox">工具与专题 →</button>
+          </div>
+          <div id="overviewKnowledge" class="mini-knowledge-grid"></div>
+        </div>
+      </div>
     </section>
 
-    <section class="section section-alt" id="projects" aria-labelledby="projects-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="section-kicker">仓库</p>
-            <h2 id="projects-title">作品</h2>
-            <p class="section-desc">介绍来自各仓库的说明或源码。日期是最后一次推送。</p>
+    <!-- 02 文章档案 -->
+    <section id="view-intel" class="view" aria-label="文章档案">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow mono">KNOWLEDGE ARCHIVE // 02</span>
+          <h2>文章档案</h2>
+          <p class="section-desc">项目复盘、架构笔记与前端交互拆解。支持实时检索、排序、列表/网格切换与多标签筛选。</p>
+        </div>
+        <div class="archive-count mono" id="archiveCount">03 份记录</div>
+      </div>
+
+      <div class="archive-toolbar corner-frame">
+        <div class="toolbar-row">
+          <div class="search-field">
+            <span>⌕</span>
+            <input id="archiveSearch" type="search" placeholder="检索标题、摘要或技术标签…" />
           </div>
-          <div class="filter-tabs" role="group" aria-label="按主要语言筛选作品" id="project-filters"></div>
+          <select id="archiveSort" class="select-field" aria-label="排序方式">
+            <option value="newest">最新优先</option>
+            <option value="oldest">最早优先</option>
+          </select>
+          <div class="view-toggle" role="group" aria-label="视图切换">
+            <button type="button" class="vt-btn active" data-archive-view="list">≡ 列表</button>
+            <button type="button" class="vt-btn" data-archive-view="grid">⊞ 网格</button>
+          </div>
         </div>
-        <p class="sr-only" role="status" id="project-filter-status"></p>
-        <div class="project-tiers" id="project-grid" aria-live="polite">
-          <p class="loading">正在加载作品集…</p>
+        <div id="archiveTags" class="tag-filter-row"></div>
+      </div>
+
+      <div id="archiveContainer" class="archive-list"></div>
+    </section>
+
+    <!-- 03 作品集 -->
+    <section id="view-projects" class="view" aria-label="作品集">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow mono">REPOSITORIES // 03</span>
+          <h2>开源作品集</h2>
+          <p class="section-desc">3 个核心代表作 + 3 个 Vue 3 工程练习。点击任意卡片可查看架构亮点与快速入口。</p>
         </div>
-        <noscript><p class="notice">作品集列表需要启用 JavaScript。也可以直接访问 <a href="https://github.com/lyx2491796415-boop">GitHub 主页</a>。</p></noscript>
+        <div id="projectLangFilters" class="filter-pills"></div>
+      </div>
+
+      <div class="sub-section-label mono">FEATURED SYSTEMS · 代表项目</div>
+      <div id="featuredProjectsGrid" class="projects-grid featured-grid"></div>
+
+      <div class="sub-section-label mono" style="margin-top:2rem;">COURSE &amp; LAB · 课程练习</div>
+      <div id="courseProjectsGrid" class="projects-grid course-grid"></div>
+    </section>
+
+    <!-- 04 知识地图 & 工具箱 -->
+    <section id="view-toolbox" class="view" aria-label="知识与工具箱">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow mono">KNOWLEDGE &amp; TOOLBOX // 04</span>
+          <h2>知识地图与常用工具箱</h2>
+          <p class="section-desc">按领域整理的技术路线与高频生产力栈，点击知识卡片可直接筛选相关文章。</p>
+        </div>
+      </div>
+
+      <div id="fullKnowledgeGrid" class="knowledge-grid"></div>
+
+      <div class="sub-section-label mono" style="margin-top:2rem;">CURATED STACK · 常用工具链</div>
+      <div id="toolboxGrid" class="toolbox-grid"></div>
+    </section>
+
+    <!-- 05 交互实验终端（内置迷你粒子宇宙 + 边界值小工具） -->
+    <section id="view-lab" class="view" aria-label="实验终端">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow mono">INTERACTIVE LAB // 05</span>
+          <h2>实验终端</h2>
+          <p class="section-desc">致敬我的开源项目 <code>particle-ultra</code>：直接在浏览器里拖拽引力、切换形态、点击触发粒子爆裂。</p>
+        </div>
+        <div class="mono lab-fps" id="labTelemetry">FPS -- · NODES 0</div>
+      </div>
+
+      <div class="lab-grid">
+        <div class="lab-stage corner-frame">
+          <canvas id="labCanvas" class="lab-canvas"></canvas>
+          <div class="lab-overlay-hud mono">
+            <span>MOUSE: ATTRACT / CLICK: BURST</span>
+            <span id="labModeLabel">MODE: ORBIT</span>
+          </div>
+          <div class="lab-controls">
+            <button type="button" class="lab-btn active" data-lab-mode="orbit">星环</button>
+            <button type="button" class="lab-btn" data-lab-mode="matrix">矩阵</button>
+            <button type="button" class="lab-btn" data-lab-mode="wave">波浪</button>
+            <button type="button" class="lab-btn" id="labBurstBtn">✦ 引爆脉冲</button>
+            <label class="lab-slider">
+              <span class="mono">密度</span>
+              <input id="labCountRange" type="range" min="180" max="900" step="60" value="480" />
+            </label>
+          </div>
+        </div>
+
+        <div class="lab-utility corner-frame">
+          <div class="eyebrow mono">QA MINI TOOL // 01</div>
+          <h3>边界值用例速算器</h3>
+          <p class="section-desc" style="font-size:0.86rem;margin:0.35rem 0 0.9rem;">结合「测例工坊」思路：输入有效整数区间，秒出经典边界值测试点（可直接复制）。</p>
+          <div class="bv-inputs">
+            <label>
+              <span class="mono">最小值 MIN</span>
+              <input id="bvMin" type="number" value="1" />
+            </label>
+            <label>
+              <span class="mono">最大值 MAX</span>
+              <input id="bvMax" type="number" value="100" />
+            </label>
+          </div>
+          <div id="bvResults" class="bv-results mono"></div>
+          <button id="bvCopyBtn" type="button" class="btn btn-primary" style="width:100%;margin-top:0.8rem;">复制边界值清单</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 关于我 -->
+    <section id="view-about" class="view" aria-label="关于我">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow mono">PROFILE &amp; CONTACT // 06</span>
+          <h2>关于我 &amp; 更新轨迹</h2>
+          <p class="section-desc">热爱把测试方法论、AI 大模型和交互视觉揉进实用小工具里。</p>
+        </div>
+      </div>
+
+      <div class="about-grid">
+        <div class="panel corner-frame">
+          <span class="eyebrow mono">CAPABILITIES</span>
+          <h3 style="margin:0.25rem 0 1rem;">技术栈与熟练度</h3>
+          <div id="skillsContainer" class="skills-list"></div>
+
+          <div class="contact-card">
+            <div>
+              <span class="mono eyebrow">CONTACT</span>
+              <div class="contact-email mono" id="aboutEmail"></div>
+            </div>
+            <div class="contact-btns">
+              <button type="button" class="btn btn-primary" id="aboutCopyEmail">复制邮箱</button>
+              <a class="btn btn-outline" id="aboutGithub" target="_blank" rel="noopener noreferrer">GitHub</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel corner-frame">
+          <span class="eyebrow mono">CHANGELOG</span>
+          <h3 style="margin:0.25rem 0 1rem;">项目时间线</h3>
+          <div id="timelineContainer" class="timeline"></div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <p class="footer-brand">痞帅 · AI 实践与作品集</p>
-      <nav class="footer-links" aria-label="页脚链接">
-        <a href="./archive.html">归档</a>
-        <a href="./tags.html">标签</a>
-        <a href="./search.html">搜索</a>
-        <a href="./feed.xml">RSS</a>
-      </nav>
+  <!-- 桌面端底部常驻战术状态栏 -->
+  <footer class="statusbar" aria-label="底部状态栏">
+    <div class="status-left mono">
+      <span class="status-dot"></span>
+      <span id="statusClock">--:--:--</span>
+      <span class="status-sep">|</span>
+      <span id="cursorHud">X 0000 · Y 0000</span>
+    </div>
+
+    <div class="status-center">
+      <div class="music-deck" aria-label="环境音效播放器">
+        <button id="musicPlayBtn" class="music-btn" type="button" title="播放/暂停环境 synth 音频">▶</button>
+        <select id="musicTrackSelect" class="music-select mono" aria-label="选择音轨">
+          <option value="blueprint">蓝图脉冲</option>
+          <option value="cyber">深夜终端</option>
+          <option value="stellar">星海漫游</option>
+        </select>
+        <input id="musicVolume" class="music-vol" type="range" min="0" max="1" step="0.05" value="0.25" aria-label="音量" />
+      </div>
+    </div>
+
+    <div class="status-right mono">
+      <button id="replayIntroBtn" type="button" class="status-link">重播开场</button>
+      <button id="statusCopyEmail" type="button" class="status-link">邮箱</button>
+      <a href="./feed.xml" target="_blank" class="status-link">RSS</a>
+      <button id="nextViewBtn" type="button" class="status-next">NEXT →</button>
     </div>
   </footer>
 
-  <nav class="tabbar" aria-label="页面分区">
-    <span class="tab-lens" aria-hidden="true"></span>
-    <a href="#home" data-section="home">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4.2 10.6 12 4.2l7.8 6.4V20a1 1 0 0 1-1 1h-4.6v-6.2h-4.4V21H5.2a1 1 0 0 1-1-1z"/></svg>
-      <span>首页</span>
-    </a>
-    <a href="#posts" data-section="posts">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M7 3.2h6.4c.3 0 .6.1.8.3l3.3 3.3c.2.2.3.5.3.8V19.8c0 .9-.7 1.6-1.6 1.6H7c-.9 0-1.6-.7-1.6-1.6V4.8c0-.9.7-1.6 1.6-1.6zm6 1.6v3.4h3.4M8.2 12.2h7.6v1.5H8.2zm0 3.3h5.2v1.5H8.2z"/></svg>
-      <span>文章</span>
-    </a>
-    <a href="#projects" data-section="projects">
-      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 5.5A1.5 1.5 0 0 1 5.5 4h5A1.5 1.5 0 0 1 12 5.5v5A1.5 1.5 0 0 1 10.5 12h-5A1.5 1.5 0 0 1 4 10.5zm8 0A1.5 1.5 0 0 1 13.5 4h5A1.5 1.5 0 0 1 20 5.5v5a1.5 1.5 0 0 1-1.5 1.5h-5A1.5 1.5 0 0 1 12 10.5zM4 13.5A1.5 1.5 0 0 1 5.5 12h5a1.5 1.5 0 0 1 1.5 1.5v5A1.5 1.5 0 0 1 10.5 20h-5A1.5 1.5 0 0 1 4 18.5zm8 0a1.5 1.5 0 0 1 1.5-1.5h5a1.5 1.5 0 0 1 1.5 1.5v5a1.5 1.5 0 0 1-1.5 1.5h-5a1.5 1.5 0 0 1-1.5-1.5z"/></svg>
-      <span>作品</span>
-    </a>
+  <!-- 移动端底部快捷导航栏（主容器已预留足够 padding-bottom，绝不遮挡内容） -->
+  <nav class="mobile-tabbar" aria-label="移动端导航">
+    <button type="button" class="mtab active" data-nav="overview">总览</button>
+    <button type="button" class="mtab" data-nav="intel">档案</button>
+    <button type="button" class="mtab" data-nav="projects">作品</button>
+    <button type="button" class="mtab" data-nav="lab">实验</button>
+    <button type="button" class="mtab" data-nav="about">关于</button>
   </nav>
 
-  <canvas class="click-spark" aria-hidden="true"></canvas>
-  <script src="./js/theme.js?v=4" defer></script>
-  <script src="./js/blog.js?v=4" defer></script>
-  <script src="./js/hero.js?v=4" defer></script>
-  <script src="./js/main.js?v=4" defer></script>
-  <script src="./js/glass.js?v=3" defer></script>
-  <script src="./js/ios.js?v=3" defer></script>
-  <script src="./js/orbit.js?v=2" defer></script>
-  <script src="./js/avatar.js?v=1" defer></script>
-  <script src="./js/craft.js?v=1" defer></script>
-  <script type="module" src="./js/starfield.js"></script>
+  <!-- ⌘K 命令面板 -->
+  <div id="cmdModal" class="modal" aria-hidden="true" role="dialog" aria-label="命令面板">
+    <div class="modal-backdrop" data-close="cmdModal"></div>
+    <div class="cmd-dialog corner-frame">
+      <div class="cmd-input-row">
+        <span>⌕</span>
+        <input id="cmdInput" type="text" placeholder="输入关键词搜索文章、作品、切换主题或执行命令…" autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div id="cmdResults" class="cmd-results"></div>
+    </div>
+  </div>
+
+  <!-- 文章阅读抽屉 / 弹窗（含阅读进度条、自动 TOC、一键复制代码） -->
+  <div id="articleModal" class="modal" aria-hidden="true" role="dialog" aria-label="文章阅读">
+    <div class="modal-backdrop" data-close="articleModal"></div>
+    <div class="article-dialog corner-frame">
+      <div class="article-progress-track"><div id="articleProgressBar" class="article-progress-bar"></div></div>
+      <div class="article-dialog-head">
+        <div id="articleModalMeta" class="mono"></div>
+        <button type="button" class="icon-btn" data-close="articleModal" aria-label="关闭阅读">×</button>
+      </div>
+      <div class="article-dialog-body" id="articleScrollBody">
+        <article class="article-prose" id="articleContent"></article>
+        <aside class="article-toc" id="articleToc"></aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- 作品详情弹窗 -->
+  <div id="projectModal" class="modal" aria-hidden="true" role="dialog" aria-label="作品详情">
+    <div class="modal-backdrop" data-close="projectModal"></div>
+    <div class="project-dialog corner-frame">
+      <div class="project-dialog-head">
+        <span id="projectModalBadge" class="mono"></span>
+        <button type="button" class="icon-btn" data-close="projectModal" aria-label="关闭详情">×</button>
+      </div>
+      <div id="projectModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 全局轻提示 -->
+  <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
 </body>
 </html>

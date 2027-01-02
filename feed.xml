@@ -1,21 +1,31 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>LYX · AI 实践与作品集</title>
+    <title>痞帅 · AI 实践与作品集</title>
     <link>https://lyx2491796415-boop.github.io/</link>
-    <description>LYX 的个人网站：AI 实践型大学生，关注 AI 工具与 Agent、软件测试、前端开发、物联网（IoT）和数码产品。这里展示 GitHub 作品集和 AI 实测文章。</description>
+    <description>写代码、跑测试，也折腾 AI 工具和物联网。痞帅的个人技术博客与开源作品集。</description>
     <language>zh-CN</language>
-    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 +0000</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 21:50:00 +0800</lastBuildDate>
     <item>
       <title>测例工坊（AI Testcase Studio）：把功能需求变成可复核测试用例的本地工作台</title>
-      <link>https://lyx2491796415-boop.github.io/post.html?slug=ai-testcase-studio-review</link>
-      <guid isPermaLink="true">https://lyx2491796415-boop.github.io/post.html?slug=ai-testcase-studio-review</guid>
-      <pubDate>Sat, 26 Dec 2026 00:00:00 +0000</pubDate>
+      <link>https://lyx2491796415-boop.github.io/#intel/ai-testcase-studio-review</link>
+      <guid>ai-testcase-studio-review</guid>
+      <pubDate>Sat, 26 Dec 2026 12:00:00 +0800</pubDate>
       <description>用 Flask、SQLite 和阿里云百炼搭建的本地测试工作台：按四种经典测试方法生成并人工复核测试用例、导出 Excel 友好的 CSV，并支持轻量 HTTP 接口测试。</description>
-      <category>软件测试</category>
-      <category>Python</category>
-      <category>Flask</category>
-      <category>AI 工具</category>
+    </item>
+    <item>
+      <title>不用硬件的物联网设备监控平台：MQTT + SQLite + Vue 3 实践笔记</title>
+      <link>https://lyx2491796415-boop.github.io/#intel/mqtt-demo-notes</link>
+      <guid>mqtt-demo-notes</guid>
+      <pubDate>Sun, 20 Dec 2026 12:00:00 +0800</pubDate>
+      <description>通过虚拟设备模拟器上报 MQTT 遥测数据，完成数据入库、实时可视化大屏与 Telegram 阈值告警的完整闭环。</description>
+    </item>
+    <item>
+      <title>粒子掌门（particle-ultra）：Canvas 2D 十万粒子交互性能拆解</title>
+      <link>https://lyx2491796415-boop.github.io/#intel/particle-ultra-perf</link>
+      <guid>particle-ultra-perf</guid>
+      <pubDate>Mon, 07 Dec 2026 12:00:00 +0800</pubDate>
+      <description>如何在纯 HTML/Canvas 2D 环境下结合 TypedArray、离屏渲染、手势与音频频谱驱动高帧率粒子宇宙。</description>
     </item>
   </channel>
 </rss>

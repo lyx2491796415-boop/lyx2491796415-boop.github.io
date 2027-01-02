@@ -9,7 +9,7 @@ window.SITE_DATA = {
     bio: "写代码、跑测试，也折腾 AI 工具和物联网。把想法拆解成可运行、可复核、可交互的本地工具与可视化实验。",
     location: "CHINA · UTC+8",
     coords: "31°14' N · 121°28' E",
-    email: "2491796415@qq.com",
+    email: "lyx2491796415@gmail.com",
     github: "https://github.com/lyx2491796415-boop",
     launchDate: "2026-11-18",
     status: "正在打磨 AI 测试与交互作品集",

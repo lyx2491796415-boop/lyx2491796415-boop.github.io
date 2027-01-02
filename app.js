@@ -1177,7 +1177,7 @@
 
       // 点击空白背景发射流星
       if (!e.target.closest("button, a, input, select, .corner-frame, .topbar-inner, .statusbar, .mobile-tabbar, .modal, #rightside, .pet")) {
-        spawnMeteor(e.clientX, e.clientY);
+        for (let i = 0; i < 4; i++) spawnMeteor(e.clientX + (Math.random() - 0.5) * 160, e.clientY + (Math.random() - 0.5) * 90);
       }
     });
 

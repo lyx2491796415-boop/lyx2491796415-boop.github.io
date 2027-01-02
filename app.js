@@ -1003,7 +1003,7 @@
       }
 
       // 点击空白背景发射流星
-      if (!e.target.closest("button, a, input, select, .corner-frame, .topbar-inner, .statusbar, .mobile-tabbar, .modal, .mascot-dock, .mascot-show")) {
+      if (!e.target.closest("button, a, input, select, .corner-frame, .topbar-inner, .statusbar, .mobile-tabbar, .modal, #rightside, #live2d-widget, #live2dcanvas")) {
         spawnMeteor(e.clientX, e.clientY);
       }
     });
@@ -1143,8 +1143,8 @@
       const doc = document.documentElement;
       const pct = doc.scrollHeight > doc.clientHeight ? (window.scrollY / (doc.scrollHeight - doc.clientHeight)) * 100 : 0;
       $("#scrollProgress").style.width = pct.toFixed(1) + "%";
-      const mp = $("#mascotPct");
-      if (mp) mp.textContent = Math.round(pct) + "%";
+      const sp = $("#scrollPercent");
+      if (sp) sp.textContent = String(Math.round(pct));
     });
 
     window.addEventListener("resize", () => {
@@ -1153,133 +1153,32 @@
     });
   }
 
-  // ---------------- 右下角互动看板狗 ----------------
-  function initMascot() {
-    const dock = $("#mascotDock");
-    const stage = $("#mascotStage");
-    const img = $("#mascotImg");
-    const bubble = $("#mascotBubble");
-    const showBtn = $("#mascotShow");
-    if (!dock || !stage || !img) return;
+  // ---------------- 右下角：Live2D + Butterfly 圆钮 ----------------
+  function initRightside() {
+    const hide = $("#rightside-config-hide");
+    const gear = $("#rightside-config");
+    const up = $("#go-up");
+    if (!hide || !gear || !up) return;
 
-    const lines = ["汪。", "爪子给你。", "别戳脸。", "点空白可以放流星。", "我看着呢。"];
-    let lineIdx = 0;
-    let bubbleTimer = null;
-    let drag = null;
-
-    const saved = localStorage.getItem("ps-mascot-pos");
-    if (saved) {
-      try {
-        const pos = JSON.parse(saved);
-        if (pos.right) dock.style.right = pos.right;
-        if (pos.bottom) dock.style.bottom = pos.bottom;
-      } catch { /* ignore */ }
-    }
-    if (localStorage.getItem("ps-mascot-hide") === "1") {
-      dock.classList.add("is-hidden");
-      showBtn.hidden = false;
-    }
-
-    const syncThemeIcon = () => {
-      const btn = $("#mascotTheme");
-      if (!btn) return;
-      const dark = getActivePalette().mode === "dark";
-      btn.textContent = dark ? "☀" : "☾";
-      btn.title = dark ? "换成浅色" : "换成深色";
-    };
-    syncThemeIcon();
-
-    function say(text) {
-      bubble.hidden = false;
-      bubble.textContent = text;
-      clearTimeout(bubbleTimer);
-      bubbleTimer = setTimeout(() => { bubble.hidden = true; }, 2200);
-    }
-
-    function poke(clientX) {
-      const rect = stage.getBoundingClientRect();
-      const onPaw = clientX < rect.left + rect.width * 0.42;
-      say(onPaw ? "爪子给你。" : lines[lineIdx % lines.length]);
-      if (!onPaw) lineIdx += 1;
-      stage.animate(
-        [{ transform: "translateY(0) scale(1)" }, { transform: "translateY(-16px) scale(1.04)" }, { transform: "translateY(0) scale(1)" }],
-        { duration: 420, easing: "cubic-bezier(.2,.8,.2,1)" }
-      );
-    }
-
-    window.addEventListener("mousemove", (e) => {
-      if (drag) return;
-      const rect = img.getBoundingClientRect();
-      if (!rect.width) return;
-      const dx = (e.clientX - (rect.left + rect.width * 0.55)) / 220;
-      const dy = (e.clientY - (rect.top + rect.height * 0.35)) / 220;
-      const cx = Math.max(-1, Math.min(1, dx));
-      const cy = Math.max(-1, Math.min(1, dy));
-      img.style.transform = `translate(${cx * 12}px, ${cy * 8}px) rotate(${cx * 9}deg)`;
+    gear.addEventListener("click", () => {
+      const open = hide.classList.toggle("show");
+      gear.classList.toggle("is-open", open);
+      gear.setAttribute("aria-expanded", String(open));
     });
 
-    stage.addEventListener("pointerdown", (e) => {
-      if (e.target.closest("#mascotHide")) return;
-      const rect = dock.getBoundingClientRect();
-      drag = {
-        id: e.pointerId,
-        sx: e.clientX,
-        sy: e.clientY,
-        right: window.innerWidth - rect.right,
-        bottom: window.innerHeight - rect.bottom,
-        moved: false
-      };
-      stage.setPointerCapture(e.pointerId);
-    });
-
-    stage.addEventListener("pointermove", (e) => {
-      if (!drag || e.pointerId !== drag.id) return;
-      const dx = e.clientX - drag.sx;
-      const dy = e.clientY - drag.sy;
-      if (Math.hypot(dx, dy) > 6) drag.moved = true;
-      if (!drag.moved) return;
-      const right = Math.max(4, Math.min(window.innerWidth - 90, drag.right - dx));
-      const bottom = Math.max(48, Math.min(window.innerHeight - 120, drag.bottom - dy));
-      dock.style.right = right + "px";
-      dock.style.bottom = bottom + "px";
-    });
-
-    stage.addEventListener("pointerup", (e) => {
-      if (!drag || e.pointerId !== drag.id) return;
-      if (drag.moved) {
-        localStorage.setItem("ps-mascot-pos", JSON.stringify({ right: dock.style.right, bottom: dock.style.bottom }));
-      } else {
-        poke(e.clientX);
-      }
-      drag = null;
-    });
-
-    $("#mascotHide").addEventListener("click", (e) => {
-      e.stopPropagation();
-      dock.classList.add("is-hidden");
-      showBtn.hidden = false;
-      localStorage.setItem("ps-mascot-hide", "1");
-    });
-
-    showBtn.addEventListener("click", () => {
-      dock.classList.remove("is-hidden");
-      showBtn.hidden = true;
-      localStorage.removeItem("ps-mascot-hide");
-      say("汪。");
-    });
-
-    $("#mascotTop").addEventListener("click", () => {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    });
-
-    $("#mascotTheme").addEventListener("click", () => {
+    $("#darkmode").addEventListener("click", () => {
       const dark = getActivePalette().mode === "dark";
       applyTheme(dark ? "blueprint" : "cyber");
-      syncThemeIcon();
     });
 
-    const themeObs = new MutationObserver(syncThemeIcon);
-    themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    $("#hide-aside-btn").addEventListener("click", () => {
+      const on = document.body.classList.toggle("aside-single");
+      $("#hide-aside-btn").classList.toggle("is-on", on);
+    });
+
+    up.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
   }
 
   // ---------------- 启动 ----------------
@@ -1291,7 +1190,7 @@
     renderKnowledgeToolboxAndAbout();
     updateBoundaryValues();
     bindEvents();
-    initMascot();
+    initRightside();
     startTypewriter();
     startClock();
     resizeAmbient();

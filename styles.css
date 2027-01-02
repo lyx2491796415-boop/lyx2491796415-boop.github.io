@@ -2318,135 +2318,107 @@ code {
   .statusbar { display: none; }
   .mobile-tabbar { display: flex; }
   .toast { bottom: 72px; }
-  .mascot-dock { bottom: 70px; right: 6px; }
-  .mascot-stage { width: 118px; }
+  #rightside { bottom: 72px; }
+  #live2d-widget { bottom: 58px !important; }
 }
 
-/* 右下角互动看板狗 */
-.mascot-dock {
+body.aside-single .operator-card { display: none; }
+body.aside-single .hero-grid,
+body.aside-single .overview-split,
+body.aside-single .about-grid,
+body.aside-single .lab-grid { grid-template-columns: 1fr; }
+
+/* Butterfly #rightside：齿轮 + 回顶，叠在看板娘脚边 */
+#rightside {
   position: fixed;
-  right: 10px;
+  right: 12px;
   bottom: 52px;
-  z-index: 70;
-  display: flex;
-  align-items: flex-end;
-  gap: 8px;
-  user-select: none;
-  touch-action: none;
-}
-
-.mascot-dock.is-hidden {
-  display: none;
-}
-
-.mascot-tools {
+  z-index: 80;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  margin-bottom: 8px;
+  align-items: center;
 }
 
-.mascot-tools button {
-  width: 36px;
-  height: 36px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--bg-elev);
-  color: var(--text);
-  box-shadow: var(--shadow);
-  backdrop-filter: blur(12px);
-  font-size: 0.72rem;
-  font-weight: 800;
+#rightside-config-hide {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transform: translateY(6px);
+  pointer-events: none;
+  transition: max-height 0.35s ease, opacity 0.35s ease, transform 0.35s ease;
+}
+
+#rightside-config-hide.show {
+  max-height: 86px;
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+  margin-bottom: 5px;
+}
+
+#rightside-config-show {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+#rightside button {
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  border: none;
+  border-radius: 5px;
+  background: var(--accent);
+  color: var(--accent-ink);
   display: grid;
   place-items: center;
-  padding: 0;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.16);
 }
 
-.mascot-tools button:hover {
-  border-color: var(--border-strong);
-  color: var(--accent);
+#rightside button svg {
+  width: 16px;
+  height: 16px;
 }
 
-.mascot-stage {
-  position: relative;
-  width: 168px;
-  cursor: grab;
-  filter: drop-shadow(0 14px 16px rgba(0, 0, 0, 0.28));
-  animation: mascotFloat 3.4s ease-in-out infinite;
+#rightside button:hover {
+  filter: brightness(1.08);
 }
 
-.mascot-stage:active { cursor: grabbing; }
-
-.mascot-stage img {
-  display: block;
-  width: 100%;
-  height: auto;
-  pointer-events: none;
-  transform-origin: 50% 70%;
-  transition: transform 0.12s linear;
+#rightside-config .gear {
+  transform-origin: 50% 50%;
 }
 
-.mascot-bubble {
-  position: absolute;
-  left: -8px;
-  bottom: 78%;
-  width: max-content;
-  max-width: 148px;
-  padding: 0.32rem 0.55rem;
-  border-radius: 12px 12px 12px 4px;
-  background: var(--bg-solid);
-  color: var(--text);
-  border: 1px solid var(--border-strong);
-  font-size: 0.75rem;
+#rightside-config.is-open .gear {
+  animation: gearSpin 4s linear infinite;
+}
+
+@keyframes gearSpin {
+  to { transform: rotate(360deg); }
+}
+
+#go-up {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 0.68rem;
   font-weight: 800;
-  line-height: 1.35;
-  box-shadow: var(--shadow);
-  z-index: 2;
 }
 
-.mascot-bubble[hidden] { display: none; }
+#go-up .go-up-icon { display: none; font-size: 0.95rem; }
+#go-up:hover #scrollPercent { display: none; }
+#go-up:hover .go-up-icon { display: block; }
 
-.mascot-hide {
-  position: absolute;
-  top: 18%;
-  right: 8px;
-  width: 18px;
-  height: 18px;
-  border: none;
-  border-radius: 50%;
-  background: var(--bg-solid);
-  color: var(--text-dim);
-  font-size: 0.7rem;
-  line-height: 18px;
-  opacity: 0;
-  box-shadow: var(--shadow);
+#hide-aside-btn.is-on {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: -3px;
 }
 
-.mascot-stage:hover .mascot-hide { opacity: 1; }
-
-.mascot-show {
-  position: fixed;
-  right: 10px;
-  bottom: 56px;
-  z-index: 70;
-  width: 36px;
-  height: 36px;
-  border-radius: 50%;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-elev);
-  color: var(--accent);
-  font-weight: 900;
-  box-shadow: var(--shadow);
+#live2d-widget {
+  z-index: 40 !important;
+  pointer-events: none;
 }
 
-.mascot-show[hidden] { display: none; }
-
-@keyframes mascotFloat {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-7px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .mascot-stage { animation: none; }
-  .mascot-stage img { transition: none; }
+#live2dcanvas {
+  pointer-events: auto;
 }

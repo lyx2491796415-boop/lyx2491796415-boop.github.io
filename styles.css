@@ -2245,13 +2245,126 @@ code {
 }
 
 /* 作品详情弹窗 */
-.project-dialog {
-  position: relative;
-  width: min(620px, 95vw);
-  max-height: 85vh;
-  overflow-y: auto;
+.project-dialog.walk-dialog {
+  width: min(980px, 96vw);
+  height: min(86vh, 820px);
+  max-height: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
   background: var(--bg-solid);
-  padding: 1.25rem 1.4rem;
+}
+
+.project-dialog.walk-dialog .project-dialog-head {
+  margin: 0;
+  padding: 0.8rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.walk-kicker {
+  margin: 0 0 0.35rem;
+  color: var(--accent);
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+}
+
+.walk-title {
+  margin: 0 0 0.55rem;
+  font-size: 1.55rem;
+  line-height: 1.3;
+}
+
+.walk-summary {
+  margin: 0 0 0.8rem;
+  color: var(--text-muted);
+}
+
+.walk-steps {
+  margin-top: 1.2rem;
+}
+
+.walk-step {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 0.75rem;
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--border);
+  scroll-margin-top: 12px;
+}
+
+.walk-no {
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--accent);
+}
+
+.walk-step h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+}
+
+.walk-step p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.walk-error {
+  margin-top: 0.75rem;
+  padding: 0.75rem 0.85rem;
+  border-left: 3px solid #e11d48;
+  border-radius: 0 12px 12px 0;
+  background: rgba(225, 29, 72, 0.08);
+}
+
+.walk-error strong {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: #e11d48;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+}
+
+.walk-end {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-top: 0.4rem;
+}
+
+.walk-pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.4rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+}
+
+.walk-pager button {
+  max-width: 46%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text);
+  text-align: left;
+  font-weight: 700;
+}
+
+.walk-pager button:last-child {
+  text-align: right;
+}
+
+.article-toc a.is-active {
+  color: var(--accent);
+  font-weight: 700;
+}
+
+@media (max-width: 760px) {
+  .walk-step { grid-template-columns: 36px 1fr; }
+  .walk-pager { flex-direction: column; }
+  .walk-pager button, .walk-pager button:last-child { max-width: none; text-align: left; }
 }
 
 .project-dialog-head {

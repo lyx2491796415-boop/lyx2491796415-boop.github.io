@@ -9,7 +9,7 @@
   <meta property="og:description" content="AI 测试用例工作台 · 无硬件 MQTT 监控 · 十万粒子交互宇宙" />
   <link rel="alternate" type="application/rss+xml" title="痞帅 · AI 实践与作品集" href="./feed.xml" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='800' font-size='26' fill='white'%3EPS%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./styles.css?v=glass3" />
+  <link rel="stylesheet" href="./styles.css?v=steps1" />
   <link rel="stylesheet" href="./css/liquid-glass.css?v=glass3" />
 </head>
 <body>
@@ -231,7 +231,7 @@
         <div>
           <span class="eyebrow mono">REPOSITORIES // 03</span>
           <h2>开源作品集</h2>
-          <p class="section-desc">3 个核心代表作 + 3 个 Vue 3 工程练习。点击任意卡片可查看架构亮点与快速入口。</p>
+          <p class="section-desc">点开任意一张卡片，从上滑到下看它是怎么做完的。每一步写做了什么；真遇到的问题会单独标出来。以后新项目按同样的步骤往下加。</p>
         </div>
         <div id="projectLangFilters" class="filter-pills"></div>
       </div>
@@ -414,14 +414,18 @@
   </div>
 
   <!-- 作品详情弹窗 -->
-  <div id="projectModal" class="modal" aria-hidden="true" role="dialog" aria-label="作品详情">
+  <div id="projectModal" class="modal" aria-hidden="true" role="dialog" aria-label="项目步骤">
     <div class="modal-backdrop" data-close="projectModal"></div>
-    <div class="project-dialog corner-frame liquid">
+    <div class="project-dialog walk-dialog corner-frame liquid">
+      <div class="article-progress-track"><div id="projectProgressBar" class="article-progress-bar"></div></div>
       <div class="project-dialog-head">
         <span id="projectModalBadge" class="mono"></span>
-        <button type="button" class="icon-btn" data-close="projectModal" aria-label="关闭详情">×</button>
+        <button type="button" class="icon-btn" data-close="projectModal" aria-label="关闭">×</button>
       </div>
-      <div id="projectModalBody"></div>
+      <div class="article-dialog-body" id="projectScrollBody">
+        <div id="projectModalBody"></div>
+        <aside class="article-toc" id="projectToc"></aside>
+      </div>
     </div>
   </div>
 
@@ -455,7 +459,7 @@
   <!-- 全局轻提示 -->
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
 
-  <script src="./data.js?v=mail1"></script>
-  <script src="./app.js?v=glass3"></script>
+  <script src="./data.js?v=steps1"></script>
+  <script src="./app.js?v=steps1"></script>
 </body>
 </html>

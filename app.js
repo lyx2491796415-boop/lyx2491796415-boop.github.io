@@ -575,7 +575,7 @@
         <div class="tags-row">${p.tags.slice(0, 4).map((t) => `<span class="tag">${t}</span>`).join("")}</div>
         <div class="project-foot mono">
           <span>${p.name}</span>
-          <span style="color:var(--accent);font-weight:700;">详情 →</span>
+          <span style="color:var(--accent);font-weight:700;">按步骤看完 →</span>
         </div>
       </div>
     `;
@@ -656,24 +656,64 @@
 
   // ---------------- 弹窗：作品详情 ----------------
   function openProject(id) {
-    const p = DATA.projects.find((x) => x.id === id);
+    const list = DATA.projects;
+    const index = list.findIndex((x) => x.id === id);
+    const p = list[index];
     if (!p) return;
-    $("#projectModalBadge").textContent = `${p.badge} · ${p.lang} · UPDATED ${p.pushed}`;
+    const steps = p.steps || [];
+    const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&", "<": "<", ">": ">" }[c]));
+    const prev = list[index - 1];
+    const next = list[index + 1];
+
+    $("#projectModalBadge").textContent = `${p.badge} · ${steps.length} 步 · ${p.pushed}`;
+    $("#projectToc").innerHTML = `
+      <h4 class="mono">本页步骤</h4>
+      ${steps.map((step, i) => `<a href="#step-${p.id}-${i}" data-step-link="step-${p.id}-${i}">${String(i + 1).padStart(2, "0")} ${esc(step.title)}</a>`).join("")}
+    `;
     $("#projectModalBody").innerHTML = `
-      ${renderVisualHTML(p.visual)}
-      <h2 style="margin:0.85rem 0 0.45rem;">${p.title}</h2>
-      <p style="margin:0;color:var(--text-muted);font-size:0.9rem;">${p.summary}</p>
-      <ul class="project-highlights">
-        ${p.highlights.map((h) => `<li>${h}</li>`).join("")}
-      </ul>
-      <div class="tags-row" style="margin-bottom:1.1rem;">${p.tags.map((t) => `<span class="tag">${t}</span>`).join("")}</div>
-      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
-        <a class="btn btn-primary" href="${p.repo}" target="_blank" rel="noopener noreferrer">打开 GitHub 仓库 ↗</a>
-        ${p.articleSlug ? `<button type="button" class="btn btn-outline" data-open-article-close="${p.articleSlug}">阅读相关复盘</button>` : ""}
+      <p class="mono walk-kicker">${esc(p.name)}</p>
+      <h2 class="walk-title">${esc(p.title)}</h2>
+      <p class="walk-summary">${esc(p.summary)}</p>
+      <div class="tags-row">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
+      <div class="walk-steps">
+        ${steps.map((step, i) => `
+          <section class="walk-step" id="step-${p.id}-${i}">
+            <div class="walk-no mono">${String(i + 1).padStart(2, "0")}</div>
+            <div>
+              <h3>${esc(step.title)}</h3>
+              <p>${esc(step.body)}</p>
+              ${step.error ? `<div class="walk-error"><strong>做到这里遇到的问题</strong><p>${esc(step.error)}</p></div>` : ""}
+            </div>
+          </section>
+        `).join("")}
+      </div>
+      <div class="walk-end">
+        <a class="btn btn-primary" href="${p.repo}" target="_blank" rel="noopener noreferrer">打开仓库 ↗</a>
+        ${p.articleSlug ? `<button type="button" class="btn btn-outline liquid-btn" data-open-article-close="${p.articleSlug}">相关笔记</button>` : ""}
+      </div>
+      <div class="walk-pager">
+        ${prev ? `<button type="button" data-open-project="${prev.id}">← ${esc(prev.title)}</button>` : `<span></span>`}
+        ${next ? `<button type="button" data-open-project="${next.id}">${esc(next.title)} →</button>` : `<span></span>`}
       </div>
     `;
+    const box = $("#projectScrollBody");
+    box.scrollTop = 0;
+    $("#projectProgressBar").style.width = "0%";
     $("#projectModal").classList.add("open");
     $("#projectModal").setAttribute("aria-hidden", "false");
+    markStep(box);
+  }
+
+  function markStep(box) {
+    const links = $$("#projectToc a");
+    const sections = $$("#projectModalBody .walk-step");
+    if (!links.length || !sections.length) return;
+    const top = box.getBoundingClientRect().top + 24;
+    let current = sections[0].id;
+    sections.forEach((sec) => {
+      if (sec.getBoundingClientRect().top <= top) current = sec.id;
+    });
+    links.forEach((a) => a.classList.toggle("is-active", a.dataset.stepLink === current));
   }
 
   function closeModal(id) {
@@ -1065,6 +1105,20 @@
       const box = e.currentTarget;
       const pct = box.scrollHeight > box.clientHeight ? (box.scrollTop / (box.scrollHeight - box.clientHeight)) * 100 : 100;
       $("#articleProgressBar").style.width = pct.toFixed(1) + "%";
+    });
+
+    $("#projectScrollBody").addEventListener("scroll", (e) => {
+      const box = e.currentTarget;
+      const pct = box.scrollHeight > box.clientHeight ? (box.scrollTop / (box.scrollHeight - box.clientHeight)) * 100 : 100;
+      $("#projectProgressBar").style.width = pct.toFixed(1) + "%";
+      markStep(box);
+    });
+    $("#projectToc").addEventListener("click", (e) => {
+      const link = e.target.closest("[data-step-link]");
+      if (!link) return;
+      e.preventDefault();
+      const target = document.getElementById(link.dataset.stepLink);
+      if (target) target.scrollIntoView({ block: "start", behavior: "smooth" });
     });
 
     // 全屏

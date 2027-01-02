@@ -9,13 +9,15 @@
   <meta property="og:description" content="AI 测试用例工作台 · 无硬件 MQTT 监控 · 十万粒子交互宇宙" />
   <link rel="alternate" type="application/rss+xml" title="痞帅 · AI 实践与作品集" href="./feed.xml" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4ed8'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='800' font-size='26' fill='white'%3EPS%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./styles.css?v=pet3" />
+  <link rel="stylesheet" href="./styles.css?v=glass1" />
+  <link rel="stylesheet" href="./css/liquid-glass.css?v=glass1" />
 </head>
 <body>
   <!-- 顶部滚动阅读进度条 -->
   <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
 
   <!-- 背景交互画布（网格粒子 + 点击放流星） -->
+  <div class="liquid-aurora" aria-hidden="true"></div>
   <canvas id="ambientCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
 
   <!-- 开场共鸣加载动画（可点击跳过、可重播） -->
@@ -37,7 +39,7 @@
 
   <!-- 顶部命令导航栏 -->
   <header class="topbar">
-    <div class="topbar-inner">
+    <div class="topbar-inner liquid-nav">
       <button class="brand" type="button" data-nav="overview" aria-label="返回总览">
         <span class="brand-mark">PS</span>
         <span class="brand-text">
@@ -90,7 +92,7 @@
     <section id="view-overview" class="view active" aria-label="总览">
       <div class="hero-grid">
         <!-- 左侧操作员名片（裁切角标 + 星轨圆环头像） -->
-        <aside class="operator-card corner-frame">
+        <aside class="operator-card corner-frame liquid">
           <div class="operator-head mono">
             <span>OPERATOR // PISHUAI</span>
             <span class="live-dot">ONLINE</span>
@@ -122,13 +124,13 @@
 
           <div class="operator-actions">
             <a id="githubProfileLink" class="btn btn-primary" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-            <button id="copyEmailBtnHero" class="btn btn-ghost" type="button">复制邮箱</button>
+            <button id="copyEmailBtnHero" class="btn btn-ghost liquid-btn" type="button">复制邮箱</button>
           </div>
         </aside>
 
         <!-- 右侧主视觉 -->
         <div class="hero-main">
-          <div class="hero-banner corner-frame">
+          <div class="hero-banner corner-frame liquid liquid-glow">
             <div class="hero-slash" aria-hidden="true"></div>
             <div class="hero-eyebrow mono">
               <span class="pulse-badge">AI · QA · IOT</span>
@@ -150,13 +152,13 @@
 
             <div class="hero-cta-row">
               <button type="button" class="btn btn-primary" data-nav="projects">探索代表作品 →</button>
-              <button type="button" class="btn btn-outline" data-nav="lab">进入粒子实验终端 ✦</button>
-              <button type="button" class="btn btn-ghost" data-nav="intel">文章档案</button>
+              <button type="button" class="btn btn-outline liquid-btn" data-nav="lab">进入粒子实验终端 ✦</button>
+              <button type="button" class="btn btn-ghost liquid-btn" data-nav="intel">文章档案</button>
             </div>
           </div>
 
           <!-- 精选旗舰项目卡片 -->
-          <div id="flagshipCard" class="flagship-card corner-frame"></div>
+          <div id="flagshipCard" class="flagship-card corner-frame liquid liquid-glow liquid-rainbow"></div>
         </div>
       </div>
 
@@ -167,7 +169,7 @@
 
       <!-- 总览下方的快速预览双栏 -->
       <div class="overview-split">
-        <div class="panel corner-frame">
+        <div class="panel corner-frame liquid">
           <div class="panel-head">
             <div>
               <span class="eyebrow mono">LATEST ARCHIVE // 01</span>
@@ -178,7 +180,7 @@
           <div id="overviewArticles" class="compact-list"></div>
         </div>
 
-        <div class="panel corner-frame">
+        <div class="panel corner-frame liquid">
           <div class="panel-head">
             <div>
               <span class="eyebrow mono">KNOWLEDGE MAP // 02</span>
@@ -318,7 +320,7 @@
       </div>
 
       <div class="about-grid">
-        <div class="panel corner-frame">
+        <div class="panel corner-frame liquid">
           <span class="eyebrow mono">CAPABILITIES</span>
           <h3 style="margin:0.25rem 0 1rem;">技术栈与熟练度</h3>
           <div id="skillsContainer" class="skills-list"></div>
@@ -330,12 +332,12 @@
             </div>
             <div class="contact-btns">
               <button type="button" class="btn btn-primary" id="aboutCopyEmail">复制邮箱</button>
-              <a class="btn btn-outline" id="aboutGithub" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a class="btn btn-outline liquid-btn" id="aboutGithub" target="_blank" rel="noopener noreferrer">GitHub</a>
             </div>
           </div>
         </div>
 
-        <div class="panel corner-frame">
+        <div class="panel corner-frame liquid">
           <span class="eyebrow mono">CHANGELOG</span>
           <h3 style="margin:0.25rem 0 1rem;">项目时间线</h3>
           <div id="timelineContainer" class="timeline"></div>
@@ -398,7 +400,7 @@
   <!-- 文章阅读抽屉 / 弹窗（含阅读进度条、自动 TOC、一键复制代码） -->
   <div id="articleModal" class="modal" aria-hidden="true" role="dialog" aria-label="文章阅读">
     <div class="modal-backdrop" data-close="articleModal"></div>
-    <div class="article-dialog corner-frame">
+    <div class="article-dialog corner-frame liquid">
       <div class="article-progress-track"><div id="articleProgressBar" class="article-progress-bar"></div></div>
       <div class="article-dialog-head">
         <div id="articleModalMeta" class="mono"></div>
@@ -414,7 +416,7 @@
   <!-- 作品详情弹窗 -->
   <div id="projectModal" class="modal" aria-hidden="true" role="dialog" aria-label="作品详情">
     <div class="modal-backdrop" data-close="projectModal"></div>
-    <div class="project-dialog corner-frame">
+    <div class="project-dialog corner-frame liquid">
       <div class="project-dialog-head">
         <span id="projectModalBadge" class="mono"></span>
         <button type="button" class="icon-btn" data-close="projectModal" aria-label="关闭详情">×</button>
@@ -453,7 +455,7 @@
   <!-- 全局轻提示 -->
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
 
-  <script src="./data.js?v=pet3"></script>
-  <script src="./app.js?v=pet3"></script>
+  <script src="./data.js?v=glass1"></script>
+  <script src="./app.js?v=glass1"></script>
 </body>
 </html>

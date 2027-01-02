@@ -1287,6 +1287,20 @@
     setTimeout(() => say("点我，也能拖着走"), 900);
   }
 
+  function initGlassGlow() {
+    let hot = null;
+    document.addEventListener("pointermove", (e) => {
+      const el = e.target.closest(".liquid-glow");
+      if (hot && hot !== el) hot.classList.remove("is-hot");
+      hot = el;
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", (e.clientX - r.left) + "px");
+      el.style.setProperty("--my", (e.clientY - r.top) + "px");
+      el.classList.add("is-hot");
+    });
+  }
+
   // ---------------- 启动 ----------------
   function init() {
     applyTheme(state.theme);
@@ -1298,6 +1312,7 @@
     bindEvents();
     initRightside();
     initPet();
+    initGlassGlow();
     startTypewriter();
     startClock();
     resizeAmbient();

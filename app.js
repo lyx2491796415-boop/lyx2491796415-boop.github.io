@@ -845,6 +845,19 @@
     });
   }
 
+
+  let _labTextPts = null;
+  function labTextPoints() {
+    if (_labTextPts) return _labTextPts;
+    const c = document.createElement("canvas"); c.width = c.height = 160;
+    const g = c.getContext("2d"); g.font = "bold 128px sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillText("帅", 80, 86);
+    const d = g.getImageData(0, 0, 160, 160).data, pts = [];
+    for (let y = 0; y < 160; y += 3) for (let x = 0; x < 160; x += 3)
+      if (d[(y * 160 + x) * 4 + 3] > 120) pts.push([x / 160, y / 160]);
+    _labTextPts = pts.length ? pts : [[0.5, 0.5]];
+    return _labTextPts;
+  }
   function tickLab(now) {
     requestAnimationFrame(tickLab);
     if (state.view !== "lab" || !lW) return;
@@ -867,20 +880,41 @@
       const p = labParticles[i];
       let tx = cx, ty = cy;
 
+      const ratio = i / labParticles.length, R = Math.min(lW, lH);
       if (state.labMode === "orbit") {
-        const radius = Math.min(lW, lH) * (0.24 + (i % 4) * 0.055);
+        const radius = R * (0.24 + (i % 4) * 0.055);
         const angle = p.phase + labTime * (i % 2 === 0 ? 1 : -0.7);
-        tx = cx + Math.cos(angle) * radius;
-        ty = cy + Math.sin(angle) * radius * 0.62;
+        tx = cx + Math.cos(angle) * radius; ty = cy + Math.sin(angle) * radius * 0.62;
       } else if (state.labMode === "matrix") {
         const gx = (i % cols) / Math.max(1, cols - 1);
         const gy = Math.floor(i / cols) / Math.max(1, Math.ceil(labParticles.length / cols) - 1);
-        tx = 64 + gx * (lW - 128);
-        ty = 64 + gy * (lH - 135) + Math.sin(labTime * 2 + gx * 6) * 14;
+        tx = 64 + gx * (lW - 128); ty = 54 + gy * (lH - 110) + Math.sin(labTime * 2 + gx * 6) * 12;
+      } else if (state.labMode === "sphere") {
+        const th = Math.acos(1 - 2 * ratio), ph = p.phase * 8 + labTime * 0.8;
+        tx = cx + Math.sin(th) * Math.cos(ph) * R * 0.36; ty = cy + Math.cos(th) * R * 0.36;
+      } else if (state.labMode === "spiral") {
+        const a = ratio * Math.PI * 10 + labTime, r = ratio * R * 0.42;
+        tx = cx + Math.cos(a) * r; ty = cy + Math.sin(a) * r * 0.8;
+      } else if (state.labMode === "heart") {
+        const t = p.phase, sc = R * 0.021;
+        tx = cx + 16 * Math.pow(Math.sin(t), 3) * sc;
+        ty = cy - (13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t)) * sc + Math.sin(labTime*3)*4;
+      } else if (state.labMode === "text") {
+        const pts = labTextPoints(); const q = pts[i % pts.length] || [0.5, 0.5];
+        tx = cx + (q[0] - 0.5) * R * 0.95; ty = cy + (q[1] - 0.5) * R * 0.95;
+      } else if (state.labMode === "galaxy") {
+        const arm = i % 3, a = ratio * 7 + arm * 2.1 + labTime * 0.6, r = Math.pow(ratio, 0.7) * R * 0.44;
+        tx = cx + Math.cos(a) * r; ty = cy + Math.sin(a) * r * 0.55;
+      } else if (state.labMode === "grid") {
+        const gx = (i % cols) / Math.max(1, cols - 1), gy = Math.floor(i / cols) / Math.max(1, Math.ceil(labParticles.length / cols) - 1);
+        tx = 50 + gx * (lW - 100); ty = 44 + gy * (lH - 88) + Math.sin(labTime * 2.4 + gx * 9 + gy * 7) * 7;
+      } else if (state.labMode === "fireworks") {
+        const cyc = (labTime * 0.55 + (i % 5) * 0.2) % 1, boom = cyc < 0.75 ? cyc / 0.75 : 1;
+        const ox = cx + ((i % 5) - 2) * lW * 0.17, oy = cy - R * 0.08 + ((i % 3) - 1) * 26;
+        tx = ox + Math.cos(p.phase) * boom * R * 0.17; ty = oy + Math.sin(p.phase) * boom * R * 0.17 + boom * boom * 34;
       } else {
-        const ratio = i / labParticles.length;
         tx = 42 + ratio * (lW - 84);
-        ty = cy + Math.sin(ratio * 10 + labTime * 3.2) * 85 * Math.cos(ratio * 3 - labTime);
+        ty = cy + Math.sin(ratio * 10 + labTime * 3.2) * 80 * Math.cos(ratio * 3 - labTime);
       }
 
       p.vx += (tx - p.x) * 0.032;
@@ -909,6 +943,72 @@
       lCtx.fillRect(p.x, p.y, 2.5, 2.5);
     }
   }
+
+
+  // ---------------- 实验终端：三项目切换 + 演示 ----------------
+  const LAB_PROJECTS = ["particle-ultra", "ai-testcase-studio", "mqtt-demo"];
+  function renderLabAside(id) {
+    const proj = DATA.projects.find((x) => x.id === id); if (!proj) return;
+    $("#labAside").innerHTML = `
+      <div class="eyebrow mono">${proj.badge || "LAB"}</div>
+      <h3>${proj.title}</h3>
+      <p class="section-desc" style="font-size:0.88rem;margin:0.5rem 0;">${proj.summary}</p>
+      <div class="lab-aside-tags">${(proj.tags || []).map((t) => `<span class="lab-btn">${t}</span>`).join("")}</div>
+      <ul style="margin:0;padding-left:1.1rem;font-size:0.86rem;line-height:1.9;">${(proj.highlights || []).slice(0, 3).map((h) => `<li>${h}</li>`).join("")}</ul>
+      <div class="lab-aside-links">
+        <a class="btn btn-primary" href="${proj.repo}" target="_blank" rel="noopener">GitHub 仓库 ↗</a>
+        ${proj.articleSlug ? `<button type="button" class="btn btn-outline" data-open-article="${proj.articleSlug}">读对应文章 →</button>` : ""}
+      </div>`;
+  }
+  function switchLabProject(id) {
+    $$("[data-lab-project]").forEach((b) => b.classList.toggle("active", b.dataset.labProject === id));
+    $$("[data-lab-panel]").forEach((pn) => pn.classList.toggle("active", pn.dataset.labPanel === id));
+    renderLabAside(id);
+    if (id === "particle-ultra") requestAnimationFrame(resizeLabCanvas);
+    if (id === "mqtt-demo") startIotSim();
+  }
+  // 测例工坊 mock
+  let tcMethod = "等价类划分";
+  function genTestCases() {
+    const req = ($("#tcReq").value || "未命名需求").trim().slice(0, 40);
+    const bank = {
+      "等价类划分": [["有效输入正常提交","填入合法参数并提交","提交成功，进入下一步","P0"],["无效输入被拦截","填入非法参数并提交","提示错误，不提交","P0"],["空输入校验","留空直接提交","提示必填","P1"],["超长输入截断/报错","输入超长文本","按规则截断或报错","P1"],["特殊字符处理","输入符号与空格组合","正确转义或提示","P2"]],
+      "边界值分析": [["下边界值","取最小允许值提交","正常通过","P0"],["下边界-1","取最小值减一","被拦截并提示","P0"],["上边界值","取最大值提交","正常通过","P0"],["上边界+1","取最大值加一","被拦截并提示","P0"],["临界时间点","在过期临界秒提交","按规则判定有效/失效","P1"],["次数临界","第 3 次失败后重试","触发锁定","P1"]],
+      "判定表": [["条件全满足","所有条件为真时提交","执行主动作","P0"],["单条件不满足","逐一置假其余为真","给出对应提示","P0"],["多条件不满足","两个以上条件为假","提示优先级正确","P1"],["条件互斥组合","构造互斥条件","不崩溃，提示明确","P1"]],
+      "场景法": [["主流程走通","按正常路径完整操作","全流程成功","P0"],["中途放弃再回来","操作一半退出重进","状态恢复或明确重置","P1"],["重复提交","连点提交按钮","只生效一次","P1"],["网络中断恢复","断网操作后恢复","有重试且数据不丢","P2"],["异常分支","触发锁定/过期分支","进入异常流程并可恢复","P0"]]
+    };
+    const rows = bank[tcMethod] || bank["等价类划分"];
+    $("#tcResults").innerHTML = `<p class="lab-note">需求：${req}… · 方法：${tcMethod} · 演示数据</p>
+      <table class="tc-table"><thead><tr><th>复核</th><th>用例标题</th><th>步骤</th><th>预期</th><th>优先级</th></tr></thead>
+      <tbody>${rows.map((r) => `<tr><td><input type="checkbox" class="tc-check" aria-label="复核通过"></td><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join("")}</tbody></table>`;
+    $$(".tc-check").forEach((c) => c.addEventListener("change", () => c.closest("tr").classList.toggle("done", c.checked)));
+  }
+  // 物联网模拟
+  const iot = { timer: null, running: true, hist: [[], [], []], devs: [
+    { id: "sensor-01", t: 26.5, h: 58 }, { id: "sensor-02", t: 28.2, h: 61 }, { id: "sensor-03", t: 24.8, h: 55 }] };
+  function iotTick() {
+    iot.devs.forEach((d, i) => {
+      d.t = Math.max(18, Math.min(36, d.t + (Math.random() - 0.46) * 1.6));
+      d.h = Math.max(30, Math.min(85, d.h + (Math.random() - 0.5) * 4));
+      iot.hist[i].push(d.t); if (iot.hist[i].length > 40) iot.hist[i].shift();
+      if (d.t > 30) {
+        const li = document.createElement("li");
+        li.textContent = `${new Date().toLocaleTimeString("zh-CN", { hour12: false })} ${d.id} 温度 ${d.t.toFixed(1)}°C 超阈值`;
+        const ul = $("#iotAlerts"); ul.prepend(li); while (ul.children.length > 6) ul.lastChild.remove();
+      }
+    });
+    $("#iotCards").innerHTML = iot.devs.map((d) => `<div class="iot-card ${d.t > 30 ? "hot" : ""}"><span class="mono">${d.id}</span><b>${d.t.toFixed(1)}°C</b><span>湿度 ${d.h.toFixed(0)}% · ${d.t > 30 ? "告警" : "在线"}</span></div>`).join("");
+    const cv = $("#iotChart"), g = cv.getContext("2d"), W = cv.width, H = cv.height;
+    g.clearRect(0, 0, W, H);
+    g.strokeStyle = "rgba(239,68,68,.7)"; g.setLineDash([5, 5]); g.beginPath();
+    const y30 = H - (30 - 15) / 25 * H; g.moveTo(0, y30); g.lineTo(W, y30); g.stroke(); g.setLineDash([]);
+    ["#38bdf8", "#a78bfa", "#2dd4bf"].forEach((color, i) => {
+      g.strokeStyle = color; g.lineWidth = 2; g.beginPath();
+      iot.hist[i].forEach((v, j) => { const x = j / 39 * W, y = H - (v - 15) / 25 * H; j ? g.lineTo(x, y) : g.moveTo(x, y); });
+      g.stroke();
+    });
+  }
+  function startIotSim() { if (!iot.timer) { iotTick(); iot.timer = setInterval(() => { if (iot.running) iotTick(); }, 1200); } }
 
   // ---------------- QA 小工具：边界值速算器 ----------------
   function updateBoundaryValues() {
@@ -1185,6 +1285,18 @@
     labCanvas.addEventListener("mouseleave", () => { labMouse.active = false; });
     labCanvas.addEventListener("click", triggerLabBurst);
 
+
+    $$("[data-lab-project]").forEach((btn) => btn.addEventListener("click", () => switchLabProject(btn.dataset.labProject)));
+    $$("[data-tc-method]").forEach((btn) => btn.addEventListener("click", () => {
+      tcMethod = btn.dataset.tcMethod;
+      $$("[data-tc-method]").forEach((b) => b.classList.toggle("active", b === btn));
+    }));
+    $("#tcGenBtn").addEventListener("click", genTestCases);
+    $("#iotToggleBtn").addEventListener("click", (e) => {
+      iot.running = !iot.running;
+      e.currentTarget.textContent = iot.running ? "暂停" : "开始";
+    });
+    renderLabAside("particle-ultra");
     // 边界值计算器
     ["#bvMin", "#bvMax"].forEach((sel) => $(sel).addEventListener("input", updateBoundaryValues));
     $("#bvCopyBtn").addEventListener("click", () => {

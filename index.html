@@ -265,47 +265,70 @@
         <div>
           <span class="eyebrow mono">INTERACTIVE LAB // 05</span>
           <h2>实验终端</h2>
-          <p class="section-desc">致敬我的开源项目 <code>particle-ultra</code>：直接在浏览器里拖拽引力、切换形态、点击触发粒子爆裂。</p>
+          <p class="section-desc">三个代表项目都能在这里直接玩：粒子宇宙、测例工坊、物联网监控，点上方按钮切换成果。</p>
         </div>
         <div class="mono lab-fps" id="labTelemetry">FPS -- · NODES 0</div>
       </div>
 
+      <div class="lab-tabs" role="tablist" aria-label="实验项目切换">
+        <button type="button" class="lab-tab active" data-lab-project="particle-ultra">✦ 粒子宇宙</button>
+        <button type="button" class="lab-tab" data-lab-project="ai-testcase-studio">✓ 测例工坊</button>
+        <button type="button" class="lab-tab" data-lab-project="mqtt-demo">⌁ 物联网监控</button>
+      </div>
       <div class="lab-grid">
-        <div class="lab-stage corner-frame liquid">
-          <canvas id="labCanvas" class="lab-canvas"></canvas>
-          <div class="lab-overlay-hud mono">
-            <span>MOUSE: ATTRACT / CLICK: BURST</span>
-            <span id="labModeLabel">MODE: ORBIT</span>
+        <div class="lab-main">
+          <div class="lab-panel active" data-lab-panel="particle-ultra">
+            <div class="lab-stage corner-frame liquid">
+              <canvas id="labCanvas" class="lab-canvas"></canvas>
+              <div class="lab-overlay-hud mono"><span>MOUSE: ATTRACT / CLICK: BURST</span><span id="labModeLabel">MODE: ORBIT</span></div>
+            </div>
+            <div class="lab-controls-bar">
+              <button type="button" class="lab-btn active" data-lab-mode="orbit">星环</button>
+              <button type="button" class="lab-btn" data-lab-mode="matrix">矩阵</button>
+              <button type="button" class="lab-btn" data-lab-mode="wave">波浪</button>
+              <button type="button" class="lab-btn" data-lab-mode="sphere">球体</button>
+              <button type="button" class="lab-btn" data-lab-mode="spiral">螺旋</button>
+              <button type="button" class="lab-btn" data-lab-mode="heart">爱心</button>
+              <button type="button" class="lab-btn" data-lab-mode="text">文字·帅</button>
+              <button type="button" class="lab-btn" data-lab-mode="galaxy">银河</button>
+              <button type="button" class="lab-btn" data-lab-mode="grid">网格</button>
+              <button type="button" class="lab-btn" data-lab-mode="fireworks">烟花</button>
+              <button type="button" class="lab-btn" id="labBurstBtn">✦ 引爆脉冲</button>
+              <label class="lab-slider"><span class="mono">密度</span><input id="labCountRange" type="range" min="180" max="900" step="60" value="480" /></label>
+            </div>
+            <p class="lab-note mono">本地模拟 · 10 种形态，鼠标吸引、点击爆裂</p>
           </div>
-          <div class="lab-controls">
-            <button type="button" class="lab-btn active" data-lab-mode="orbit">星环</button>
-            <button type="button" class="lab-btn" data-lab-mode="matrix">矩阵</button>
-            <button type="button" class="lab-btn" data-lab-mode="wave">波浪</button>
-            <button type="button" class="lab-btn" id="labBurstBtn">✦ 引爆脉冲</button>
-            <label class="lab-slider">
-              <span class="mono">密度</span>
-              <input id="labCountRange" type="range" min="180" max="900" step="60" value="480" />
-            </label>
+          <div class="lab-panel" data-lab-panel="ai-testcase-studio">
+            <div class="lab-demo corner-frame liquid">
+              <label class="lab-field"><span class="mono">功能需求（演示）</span><textarea id="tcReq" rows="2">用户登录：手机号+验证码，验证码 6 位，5 分钟过期，输错 3 次锁定 10 分钟</textarea></label>
+              <div class="lab-method-row" id="tcMethods">
+                <button type="button" class="lab-btn active" data-tc-method="等价类划分">等价类划分</button>
+                <button type="button" class="lab-btn" data-tc-method="边界值分析">边界值分析</button>
+                <button type="button" class="lab-btn" data-tc-method="判定表">判定表</button>
+                <button type="button" class="lab-btn" data-tc-method="场景法">场景法</button>
+                <button type="button" class="btn btn-primary" id="tcGenBtn">生成用例</button>
+              </div>
+              <div id="tcResults" class="tc-results"><p class="lab-note">点「生成用例」看本地 mock 生成的结构化用例，可勾选复核。</p></div>
+              <details class="lab-bv"><summary>附：边界值速算器</summary>
+                <div class="bv-inputs"><label><span class="mono">最小值 MIN</span><input id="bvMin" type="number" value="1" /></label>
+                <label><span class="mono">最大值 MAX</span><input id="bvMax" type="number" value="100" /></label></div>
+                <div id="bvResults" class="bv-results mono"></div>
+                <button id="bvCopyBtn" type="button" class="btn btn-primary" style="width:100%;margin-top:0.8rem;">复制边界值清单</button>
+              </details>
+            </div>
+            <p class="lab-note mono">本地模拟演示数据 · 不调用任何 API，真实版见 GitHub</p>
+          </div>
+          <div class="lab-panel" data-lab-panel="mqtt-demo">
+            <div class="lab-demo corner-frame liquid">
+              <div class="iot-head"><strong>3 台虚拟设备 · 温湿度</strong><button type="button" class="btn btn-primary" id="iotToggleBtn">暂停</button></div>
+              <div class="iot-cards" id="iotCards"></div>
+              <canvas id="iotChart" class="iot-chart" width="640" height="180"></canvas>
+              <div class="iot-alerts"><div class="mono lab-note">告警列表（温度 &gt; 30°C）</div><ul id="iotAlerts"></ul></div>
+            </div>
+            <p class="lab-note mono">纯前端模拟 · 真实版走 MQTT + SQLite + Telegram 告警</p>
           </div>
         </div>
-
-        <div class="lab-utility corner-frame liquid">
-          <div class="eyebrow mono">QA MINI TOOL // 01</div>
-          <h3>边界值用例速算器</h3>
-          <p class="section-desc" style="font-size:0.86rem;margin:0.35rem 0 0.9rem;">结合「测例工坊」思路：输入有效整数区间，秒出经典边界值测试点（可直接复制）。</p>
-          <div class="bv-inputs">
-            <label>
-              <span class="mono">最小值 MIN</span>
-              <input id="bvMin" type="number" value="1" />
-            </label>
-            <label>
-              <span class="mono">最大值 MAX</span>
-              <input id="bvMax" type="number" value="100" />
-            </label>
-          </div>
-          <div id="bvResults" class="bv-results mono"></div>
-          <button id="bvCopyBtn" type="button" class="btn btn-primary" style="width:100%;margin-top:0.8rem;">复制边界值清单</button>
-        </div>
+        <aside class="lab-utility corner-frame liquid" id="labAside"></aside>
       </div>
     </section>
 

@@ -423,6 +423,20 @@
     </div>
   </div>
 
+  <!-- 右下角互动看板狗 -->
+  <div id="mascotDock" class="mascot-dock">
+    <div class="mascot-tools">
+      <button id="mascotTheme" type="button" title="切换深色 / 浅色">☾</button>
+      <button id="mascotTop" type="button" title="回到顶部"><span id="mascotPct">0%</span></button>
+    </div>
+    <div id="mascotStage" class="mascot-stage">
+      <div id="mascotBubble" class="mascot-bubble" hidden></div>
+      <button id="mascotHide" class="mascot-hide" type="button" title="先收起来" aria-label="收起">×</button>
+      <img id="mascotImg" src="./assets/mascot.png" alt="" draggable="false" />
+    </div>
+  </div>
+  <button id="mascotShow" class="mascot-show" type="button" hidden title="把狗叫出来">狗</button>
+
   <!-- 全局轻提示 -->
   <div id="toast" class="toast mono" role="status" aria-live="polite"></div>
 

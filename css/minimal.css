@@ -206,3 +206,12 @@ body { background: var(--bg); color: var(--text); }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; animation-iteration-count:1!important; transition-duration:.01ms!important; }
 }
+
+/* Neutralize legacy HUD corners/neon overlays while retaining subtle glass navigation. */
+.hud-card::before,.project-card::before,.post-card::before,.link-card::before,
+.archive-year::before,.search-box::before,.page-post #post-article::before { display:none!important; }
+.site-header { box-shadow:none!important; }
+.project-tier-featured .project-card { border-top:1px solid var(--border); }
+.project-card-compact { box-shadow:none; }
+:root { --neon:var(--accent); --lg-shadow:none; }
+:root[data-theme="dark"] { --neon:var(--accent); --lg-shadow:none; }

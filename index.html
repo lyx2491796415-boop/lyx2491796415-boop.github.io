@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="./css/glass.css?v=2.2">
   <link rel="stylesheet" href="./css/blog.css?v=2">
   <link rel="stylesheet" href="./css/orbit.css?v=2">
+  <link rel="stylesheet" href="./css/avatar.css?v=1">
   <script>
     try {
       var saved = localStorage.getItem("lyx-theme");
@@ -74,6 +75,10 @@
         <time class="hero-clock-time" data-clock-time></time>
       </div>
       <div class="hero-center">
+        <button class="avatar-flip" type="button" aria-label="LYX 的头像，悬停或点击后方块向外翻转">
+          <span class="avatar-stage" data-src="./assets/avatar.jpg"></span>
+          <span class="avatar-caption"><strong>LYX</strong><small>AI 实践</small></span>
+        </button>
         <h1 class="hero-name" id="hero-title" data-profile="name">LYX</h1>
         <p class="hero-line"><span data-profile="headline">我是 LYX，写代码、跑测试，也折腾 AI 工具和物联网。</span><span class="caret" aria-hidden="true"></span></p>
       </div>
@@ -216,6 +221,7 @@
   <script src="./js/glass.js?v=3" defer></script>
   <script src="./js/ios.js?v=3" defer></script>
   <script src="./js/orbit.js?v=2" defer></script>
+  <script src="./js/avatar.js?v=1" defer></script>
   <script type="module" src="./js/starfield.js"></script>
 </body>
 </html>

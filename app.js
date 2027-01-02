@@ -655,31 +655,38 @@
   }
 
   // ---------------- 弹窗：作品详情 ----------------
+  function esc(s) {
+    return String(s).replace(/[&<>]/g, (c) => {
+      if (c === "&") return "&" + "amp;";
+      if (c === "<") return "&" + "lt;";
+      return "&" + "gt;";
+    });
+  }
+
   function openProject(id) {
     const list = DATA.projects;
     const index = list.findIndex((x) => x.id === id);
     const p = list[index];
     if (!p) return;
     const steps = p.steps || [];
-    const esc = (s) => String(s).replace(/[&<>]/g, (c) => ({ "&": "&", "<": "<", ">": ">" }[c]));
     const prev = list[index - 1];
     const next = list[index + 1];
 
-    $("#projectModalBadge").textContent = `${p.badge} · ${steps.length} 步 · ${p.pushed}`;
-    $("#projectToc").innerHTML = `
-      <h4 class="mono">本页步骤</h4>
-      ${steps.map((step, i) => `<a href="#step-${p.id}-${i}" data-step-link="step-${p.id}-${i}">${String(i + 1).padStart(2, "0")} ${esc(step.title)}</a>`).join("")}
+    $("#walkToc").innerHTML = `
+      <p class="mono">往下看 · ${steps.length} 步</p>
+      ${steps.map((step, i) => `<a href="#step-${p.id}-${i}" data-step-link="step-${p.id}-${i}"><b>${String(i + 1).padStart(2, "0")}</b> ${esc(step.title)}</a>`).join("")}
     `;
-    $("#projectModalBody").innerHTML = `
-      <p class="mono walk-kicker">${esc(p.name)}</p>
+    $("#walkArticle").innerHTML = `
+      <button type="button" class="walk-back" data-nav="projects">← 返回作品集</button>
+      <p class="mono walk-kicker">${esc(p.badge)} · ${esc(p.pushed)}</p>
       <h2 class="walk-title">${esc(p.title)}</h2>
       <p class="walk-summary">${esc(p.summary)}</p>
       <div class="tags-row">${p.tags.map((t) => `<span class="tag">${esc(t)}</span>`).join("")}</div>
-      <div class="walk-steps">
+      <div class="walk-rail">
         ${steps.map((step, i) => `
           <section class="walk-step" id="step-${p.id}-${i}">
             <div class="walk-no mono">${String(i + 1).padStart(2, "0")}</div>
-            <div>
+            <div class="walk-card corner-frame liquid">
               <h3>${esc(step.title)}</h3>
               <p>${esc(step.body)}</p>
               ${step.error ? `<div class="walk-error"><strong>做到这里遇到的问题</strong><p>${esc(step.error)}</p></div>` : ""}
@@ -689,29 +696,34 @@
       </div>
       <div class="walk-end">
         <a class="btn btn-primary" href="${p.repo}" target="_blank" rel="noopener noreferrer">打开仓库 ↗</a>
-        ${p.articleSlug ? `<button type="button" class="btn btn-outline liquid-btn" data-open-article-close="${p.articleSlug}">相关笔记</button>` : ""}
+        ${p.articleSlug ? `<button type="button" class="btn btn-outline liquid-btn" data-open-article="${p.articleSlug}">相关笔记</button>` : ""}
       </div>
       <div class="walk-pager">
         ${prev ? `<button type="button" data-open-project="${prev.id}">← ${esc(prev.title)}</button>` : `<span></span>`}
         ${next ? `<button type="button" data-open-project="${next.id}">${esc(next.title)} →</button>` : `<span></span>`}
       </div>
     `;
-    const box = $("#projectScrollBody");
-    box.scrollTop = 0;
-    $("#projectProgressBar").style.width = "0%";
-    $("#projectModal").classList.add("open");
-    $("#projectModal").setAttribute("aria-hidden", "false");
-    markStep(box);
+
+    $$(".view").forEach((v) => v.classList.toggle("active", v.id === "view-walk"));
+    $$("[data-nav]").forEach((btn) => {
+      if (btn.classList.contains("nav-item") || btn.classList.contains("mtab")) {
+        btn.classList.toggle("active", btn.dataset.nav === "projects");
+      }
+    });
+    state.view = "projects";
+    history.replaceState(null, "", "#project/" + id);
+    window.scrollTo(0, 0);
+    markWalk();
   }
 
-  function markStep(box) {
-    const links = $$("#projectToc a");
-    const sections = $$("#projectModalBody .walk-step");
+  function markWalk() {
+    if (!$("#view-walk")?.classList.contains("active")) return;
+    const links = $$("#walkToc a");
+    const sections = $$("#walkArticle .walk-step");
     if (!links.length || !sections.length) return;
-    const top = box.getBoundingClientRect().top + 24;
     let current = sections[0].id;
     sections.forEach((sec) => {
-      if (sec.getBoundingClientRect().top <= top) current = sec.id;
+      if (sec.getBoundingClientRect().top <= 140) current = sec.id;
     });
     links.forEach((a) => a.classList.toggle("is-active", a.dataset.stepLink === current));
   }
@@ -1113,12 +1125,11 @@
       $("#projectProgressBar").style.width = pct.toFixed(1) + "%";
       markStep(box);
     });
-    $("#projectToc").addEventListener("click", (e) => {
+    $("#walkToc").addEventListener("click", (e) => {
       const link = e.target.closest("[data-step-link]");
       if (!link) return;
       e.preventDefault();
-      const target = document.getElementById(link.dataset.stepLink);
-      if (target) target.scrollIntoView({ block: "start", behavior: "smooth" });
+      document.getElementById(link.dataset.stepLink)?.scrollIntoView({ behavior: "smooth", block: "start" });
     });
 
     // 全屏
@@ -1199,6 +1210,7 @@
       $("#scrollProgress").style.width = pct.toFixed(1) + "%";
       const sp = $("#scrollPercent");
       if (sp) sp.textContent = String(Math.round(pct));
+      markWalk();
     });
 
     window.addEventListener("resize", () => {
@@ -1375,8 +1387,9 @@
     requestAnimationFrame(tickLab);
 
     // 路由初始化
-    const hash = location.hash.replace("#", "").split("/")[0];
-    if (VIEWS.includes(hash)) navigateTo(hash, false);
+    const parts = location.hash.replace("#", "").split("/");
+    if (parts[0] === "project" && parts[1]) openProject(parts[1]);
+    else if (VIEWS.includes(parts[0])) navigateTo(parts[0], false);
 
     // 首次进入播放共鸣开场（可跳过、可重播）
     playBootIntro();

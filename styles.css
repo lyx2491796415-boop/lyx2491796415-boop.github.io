@@ -2417,40 +2417,42 @@ body.aside-single .lab-grid { grid-template-columns: 1fr; }
 /* 右下角网页宠物 */
 .pet {
   position: fixed;
-  right: 6px;
-  bottom: 28px;
+  right: 18px;
+  bottom: 48px;
   width: 220px;
-  z-index: 45;
-  pointer-events: none;
+  z-index: 72;
+  touch-action: none;
+  cursor: grab;
   filter: drop-shadow(0 18px 16px rgba(0, 0, 0, 0.28));
   animation: petIdle 3.2s ease-in-out infinite;
   transform-origin: 60% 100%;
 }
 
+.pet:active { cursor: grabbing; }
+
 .pet img {
   display: block;
   width: 100%;
   height: auto;
-  pointer-events: auto;
-  cursor: pointer;
+  pointer-events: none;
   transform-origin: 62% 72%;
-  transition: transform 0.12s linear;
+  transition: transform 0.08s linear;
 }
 
 .pet-bubble {
   position: absolute;
-  left: 6px;
-  top: 18%;
-  z-index: 2;
-  max-width: 120px;
-  padding: 0.28rem 0.5rem;
-  border-radius: 12px 12px 12px 4px;
-  background: var(--bg-solid);
-  color: var(--text);
-  border: 1px solid var(--border-strong);
-  font-size: 0.75rem;
+  left: 10px;
+  bottom: calc(100% - 28px);
+  z-index: 3;
+  max-width: 140px;
+  padding: 0.35rem 0.6rem;
+  border-radius: 12px 12px 4px 12px;
+  background: #fff;
+  color: #111;
+  border: 2px solid #111;
+  font-size: 0.84rem;
   font-weight: 800;
-  box-shadow: var(--shadow);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
   pointer-events: none;
 }
 

@@ -16,6 +16,12 @@
       timeEl.textContent = pad(now.getHours()) + ":" + pad(now.getMinutes());
       timeEl.setAttribute("datetime", pad(now.getHours()) + ":" + pad(now.getMinutes()));
     }
+    const greet = document.querySelector("[data-greeting]");
+    if (greet) {
+      const h = now.getHours();
+      const word = h < 5 ? "夜深了" : h < 11 ? "早上好" : h < 13 ? "中午好" : h < 18 ? "下午好" : "晚上好";
+      greet.textContent = word + "，";
+    }
   }
 
   if (dateEl || timeEl) {

@@ -137,7 +137,12 @@
     );
     const draw = (value) => {
       const shown = value === "all" ? list : list.filter((p) => p.category === value);
-      listEl.replaceChildren(...(shown.length ? shown.map(blog.postCard) : [el("p", { class: "empty", text: "这个分类下暂时没有文章。" })]));
+      const cards = shown.map((post, index) => {
+        const card = blog.postCard(post);
+        if (index === 0) card.classList.add("post-card-lead");
+        return card;
+      });
+      listEl.replaceChildren(...(cards.length ? cards : [el("p", { class: "empty", text: "这个分类下暂时没有文章。" })]));
     };
     if (cats.length > 1) buildFilters(filters, items, draw);
     draw("all");
@@ -167,6 +172,12 @@
     else {
       console.error(posts.reason);
       showError(document.getElementById("post-list"), "文章列表加载失败，请稍后刷新。");
+    }
+    const tally = document.querySelector("[data-tally]");
+    if (tally && projects.status === "fulfilled" && posts.status === "fulfilled") {
+      const writings = blog.published(posts.value.posts).length;
+      const repos = (projects.value.projects || []).length;
+      tally.textContent = writings + " 篇记录 · " + repos + " 个仓库";
     }
   }
 
